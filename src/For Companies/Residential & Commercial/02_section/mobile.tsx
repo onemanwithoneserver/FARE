@@ -12,7 +12,7 @@ export default function Mobile() {
 
   return (
     <Section tone="soft" orbs ariaLabel={data.title} mobile={true}>
-      <SectionHeader mobile eyebrow={data.overline} icon={AlertTriangle} accent={ACCENTS[4]} title={data.title} description={""} />
+      <SectionHeader mobile eyebrow={data.overline} icon={AlertTriangle} accent={ACCENTS[4]} title={data.title} description={data.headline} />
 
       <motion.div
         variants={staggerContainer(0.08)}
@@ -44,16 +44,22 @@ export default function Mobile() {
         })}
       </motion.div>
 
-      <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={VIEWPORT} className="max-w-[850px] mx-auto text-center rounded-[20px] p-10 luxury-shadow-float relative overflow-hidden" style={{ background: "linear-gradient(135deg, #16316A 0%, #0B1D3A 50%, #132D5F 100%)" }}>
-        <div className="absolute top-0 right-0 w-72 h-72 bg-[#C99A2E]/10 rounded-full blur-[60px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#60A5FA]/10 rounded-full blur-[60px] pointer-events-none" />
-        <h3 className="text-[24px] font-bold text-white mb-5 relative z-10 leading-snug">
-          {""}
-        </h3>
-        <p className="text-[18px] font-semibold text-[#C99A2E] flex items-center justify-center gap-3 relative z-10">
-          {""}
-        </p>
-      </motion.div>
+      {(data.transitionTitle || data.transitionSubtitle) && (
+        <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={VIEWPORT} className="max-w-[850px] mx-auto text-center rounded-[20px] p-10 luxury-shadow-float relative overflow-hidden" style={{ background: "linear-gradient(135deg, #16316A 0%, #0B1D3A 50%, #132D5F 100%)" }}>
+          <div className="absolute top-0 right-0 w-72 h-72 bg-[#C99A2E]/10 rounded-full blur-[60px] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#60A5FA]/10 rounded-full blur-[60px] pointer-events-none" />
+          {data.transitionTitle && (
+            <h3 className="text-[24px] font-bold text-white mb-5 relative z-10 leading-snug">
+              {data.transitionTitle}
+            </h3>
+          )}
+          {data.transitionSubtitle && (
+            <p className="text-[18px] font-semibold text-[#C99A2E] flex items-center justify-center gap-3 relative z-10">
+              {data.transitionSubtitle}
+            </p>
+          )}
+        </motion.div>
+      )}
     </Section>
   );
 }

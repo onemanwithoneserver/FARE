@@ -23,12 +23,12 @@ export default function Desktop() {
         initial="hidden"
         whileInView="show"
         viewport={VIEWPORT}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-[1200px] mx-auto mb-10"
+        className="flex flex-wrap justify-center items-stretch gap-6 max-w-[1200px] mx-auto mb-10"
       >
         {data.testAreas.map((area: string, i: number) => {
           const a = accentAt(i);
           return (
-            <motion.div key={i} variants={fadeUp} className={`${CARD_BASE} ${CARD_HOVER} p-6 flex items-center gap-4`}>
+            <motion.div key={i} variants={fadeUp} className={`w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] ${CARD_BASE} ${CARD_HOVER} p-6 flex items-center gap-4`}>
               <AccentHairline accent={a} />
               <HoverGlow accent={a} />
               <IconBadge icon={CheckCircle2} accent={a} size="sm" />

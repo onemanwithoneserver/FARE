@@ -10,6 +10,7 @@ import {
 } from "react-router-dom";
 import Home from "./Home";
 import Home02 from "./Home-02";
+import Home03 from "./Home-03";
 import OpenPlot from "./For Companies/Open Plots";
 import RE_Companies from "./For Companies/Residential & Commercial";
 import RE_Trainers_and_Coaches from "./RE_Trainers_and_Coaches";
@@ -287,6 +288,10 @@ export default function App() {
             <Route
               path="/:mode/home-02"
               element={<Home02 isMobile={isMobile} />}
+            />
+            <Route
+              path="/:mode/home-03"
+              element={<Home03 isMobile={isMobile} />}
             />
             <Route
               path="/:mode/open-plots"
