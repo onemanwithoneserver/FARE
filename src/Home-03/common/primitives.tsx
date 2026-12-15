@@ -12,41 +12,64 @@ import {
   useSpring,
 } from "motion/react";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
+import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import { GOLD, IN_VIEW, NAVY, reveal, revealScale, sequence } from "./tokens";
 import "./home03.css";
 
 export function Eyebrow({
   children,
+  icon,
   dark = false,
   center = false,
   telugu = false,
+  mobile = false,
 }: {
   children: ReactNode;
+  icon?: ReactNode;
   dark?: boolean;
   center?: boolean;
   telugu?: boolean;
+  mobile?: boolean;
 }) {
   return (
     <motion.div
       variants={reveal}
-      className={`flex items-center gap-2.5 mb-3 ${center ? "justify-center" : ""}`}
+      className={`flex ${center ? "justify-center" : "justify-start"}`}
     >
-      <motion.span
-        className="w-[20px] h-[2px] rounded-full shrink-0"
-        style={{ background: dark ? "#E2C068" : "#B48A34", transformOrigin: "left" }}
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-      />
       <span
-        className={`font-semibold ${
-          telugu
-            ? "text-[13px] tracking-normal"
-            : "text-[10.5px] tracking-[0.17em] uppercase"
-        } ${dark ? "text-white/75" : "text-[#6B737F]"}`}
+        className={`inline-flex items-center gap-2 rounded-full border ${
+          mobile ? "pl-1.5 pr-3.5 py-1" : "pl-1.5 pr-4 py-1.5"
+        } ${
+          dark
+            ? "bg-white/[0.07] border-white/15 backdrop-blur-md text-white/90"
+            : "bg-white border-[#E4EAF4] shadow-[0_2px_10px_rgba(11,29,58,0.05)] text-[#0B1D3A]/80"
+        }`}
       >
-        {children}
+        <span
+          aria-hidden="true"
+          className={`inline-flex items-center justify-center rounded-full text-white shrink-0 ${
+            mobile ? "w-5 h-5" : "w-6 h-6"
+          }`}
+          style={{
+            background: "linear-gradient(135deg, #E0B550 0%, #B8871F 100%)",
+            boxShadow: "0 4px 10px -2px rgba(201,154,46,0.45)",
+          }}
+        >
+          {icon ?? <AutoAwesomeRoundedIcon sx={{ fontSize: mobile ? 12 : 13 }} />}
+        </span>
+        <span
+          className={`font-bold leading-none ${
+            telugu
+              ? mobile
+                ? "text-[11.5px] tracking-normal"
+                : "text-[12.5px] tracking-normal"
+              : mobile
+                ? "text-[10px] tracking-[0.14em] uppercase"
+                : "text-[11px] tracking-[0.17em] uppercase"
+          }`}
+        >
+          {children}
+        </span>
       </span>
     </motion.div>
   );
@@ -61,7 +84,7 @@ export function GoldText({
 }) {
   return (
     <span
-      className={`font-extrabold bg-clip-text text-transparent animate-gradient-x ${
+      className={`font-black bg-clip-text text-transparent animate-gradient-x ${
         light
           ? "bg-gradient-to-r from-[#D5AA45] via-[#F5D98B] to-[#D5AA45]"
           : "bg-gradient-to-r from-[#AA7A20] via-[#D7AD58] to-[#AA7A20]"
@@ -93,34 +116,60 @@ export function GoldUnderline({
   );
 }
 
+export function GoldBar({
+  center = true,
+  mobile = false,
+}: {
+  center?: boolean;
+  mobile?: boolean;
+}) {
+  return (
+    <motion.span
+      aria-hidden="true"
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+      className={`block h-[3px] rounded-full bg-gradient-to-r from-[#C99A2E] via-[#E4C46A] to-[#C99A2E] ${
+        mobile ? "w-12" : "w-16"
+      } ${center ? "mx-auto origin-center" : "origin-left"}`}
+    />
+  );
+}
+
 export function SectionHeading({
   eyebrow,
+  icon,
   lead,
   accent,
-  subtitle,
   telugu = false,
   dark = false,
-  split = false,
   mobile = false,
-  center = false,
+  align = "center",
+  compact = false,
 }: {
   eyebrow: string;
+  icon?: ReactNode;
   lead: string;
   accent?: string;
-  subtitle?: string;
   telugu?: boolean;
   dark?: boolean;
-  split?: boolean;
   mobile?: boolean;
-  center?: boolean;
+  align?: "center" | "left";
+  compact?: boolean;
 }) {
+  const center = align === "center";
   const titleSize = mobile
     ? telugu
-      ? "text-[1.7rem] leading-[1.36]"
-      : "text-[2rem] leading-[1.12]"
-    : telugu
-      ? "text-[2.1rem] lg:text-[2.85rem] leading-[1.34]"
-      : "text-[2.4rem] lg:text-[3.25rem] leading-[1.09]";
+      ? "text-[1.6rem] leading-[1.34]"
+      : "text-[1.85rem] leading-[1.12]"
+    : compact
+      ? telugu
+        ? "text-[1.95rem] lg:text-[2.45rem] leading-[1.3]"
+        : "text-[2.15rem] lg:text-[2.75rem] leading-[1.1]"
+      : telugu
+        ? "text-[2.05rem] lg:text-[2.65rem] leading-[1.32]"
+        : "text-[2.25rem] lg:text-[2.95rem] leading-[1.1]";
 
   return (
     <motion.div
@@ -128,62 +177,195 @@ export function SectionHeading({
       initial="hidden"
       whileInView="visible"
       viewport={IN_VIEW}
-      className={`${
-        split && !mobile
-          ? "flex flex-col lg:flex-row lg:items-end justify-between gap-6"
-          : ""
-      } ${center ? "text-center flex flex-col items-center" : ""} ${
-        mobile ? "mb-7" : "mb-12"
-      }`}
+      className={`flex flex-col ${
+        center
+          ? "items-center text-center mx-auto max-w-[860px]"
+          : "items-start text-left max-w-[760px]"
+      } ${mobile ? "mb-7" : compact ? "mb-8" : "mb-10"}`}
     >
-      <div
-        className={
-          split && !mobile ? "max-w-[760px]" : center ? "max-w-[820px]" : ""
-        }
-      >
-        <Eyebrow dark={dark} center={center} telugu={telugu}>
+      <div className={mobile ? "mb-2.5" : "mb-3.5"}>
+        <Eyebrow
+          icon={icon}
+          dark={dark}
+          center={center}
+          telugu={telugu}
+          mobile={mobile}
+        >
           {eyebrow}
         </Eyebrow>
-        <motion.h2
-          variants={reveal}
-          className={`font-extrabold tracking-[-0.04em] ${titleSize} ${
-            dark ? "text-white" : "text-[#0B1D3A]"
-          }`}
-        >
-          {lead}
-          {accent && (
-            <span className="relative inline-block">
-              <GoldText light={dark}>{accent}</GoldText>
-              <GoldUnderline />
-            </span>
-          )}
-        </motion.h2>
-        {subtitle && !split && (
-          <motion.p
-            variants={reveal}
-            className={`font-medium leading-[1.68] mt-4 ${
-              mobile
-                ? "text-[14.5px]"
-                : "text-[17px] lg:text-[18.5px] max-w-[680px]"
-            } ${center ? "mx-auto" : ""} ${
-              dark ? "text-white/75" : "text-[#546175]"
+      </div>
+
+      <motion.h2
+        variants={reveal}
+        className={`font-black tracking-[-0.025em] ${titleSize} ${
+          dark ? "text-white" : "text-[#0B1D3A]"
+        } mb-3.5`}
+      >
+        {lead}
+        {accent && <GoldText light={dark}>{accent}</GoldText>}
+      </motion.h2>
+
+      <GoldBar center={center} mobile={mobile} />
+    </motion.div>
+  );
+}
+
+export function AccentHairline({
+  gradient = "linear-gradient(90deg, #1E3A74 0%, #C99A2E 50%, #2563EB 100%)",
+}: {
+  gradient?: string;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute top-0 left-0 right-0 h-[3px] pointer-events-none z-20"
+      style={{ background: gradient }}
+    />
+  );
+}
+
+/**
+ * Crafted speech-bubble message shape with seamless geometric pointer tails.
+ * - "down-left" / "down-right": speech tail points downward to a standing speaker below.
+ * - "chat-left" / "chat-right": speech tail sits on bottom corner for chat threads.
+ */
+export function MessageBubble({
+  children,
+  variant = "customer",
+  tail = "chat-left",
+  speaker,
+  icon,
+  className = "",
+  compact = false,
+}: {
+  children: ReactNode;
+  variant?: "customer" | "agent";
+  tail?: "down-left" | "down-right" | "chat-left" | "chat-right";
+  speaker?: string;
+  icon?: ReactNode;
+  className?: string;
+  compact?: boolean;
+}) {
+  const isAgent = variant === "agent";
+  const fill = isAgent ? "#E4C46A" : "#FFFFFF";
+  const stroke = isAgent ? "#C99A2E" : "#DCE5F2";
+
+  return (
+    <div
+      className={`relative ${className}`}
+      style={{
+        filter: isAgent
+          ? "drop-shadow(0 10px 22px rgba(11, 29, 58, 0.22))"
+          : "drop-shadow(0 8px 20px rgba(11, 29, 58, 0.14))",
+      }}
+    >
+      <div
+        className={`relative rounded-[4px] border ${
+          compact ? "px-3 py-2 text-[12.5px]" : "px-4 py-3 text-[14.5px] lg:text-[15.5px]"
+        } leading-snug ${
+          isAgent
+            ? "text-[#0B1D3A] font-extrabold border-[#C99A2E]"
+            : "bg-white text-[#0B1D3A] font-bold border-[#DCE5F2]"
+        }`}
+        style={
+          isAgent
+            ? {
+                background:
+                  "linear-gradient(135deg, #F3D98B 0%, #E4C46A 58%, #D8AF4B 100%)",
+              }
+            : undefined
+        }
+      >
+        {speaker && (
+          <span
+            className={`block text-[9.5px] font-extrabold uppercase tracking-[0.14em] mb-0.5 ${
+              isAgent ? "text-[#785106]" : "text-[#64748B]"
             }`}
           >
-            {subtitle}
-          </motion.p>
+            {speaker}
+          </span>
         )}
+        <div className="flex items-start gap-2">
+          {icon && <span className="shrink-0 mt-0.5">{icon}</span>}
+          <span>{children}</span>
+        </div>
       </div>
-      {subtitle && split && !mobile && (
-        <motion.p
-          variants={reveal}
-          className={`text-[17px] lg:text-[18.5px] font-medium leading-[1.68] max-w-[440px] ${
-            dark ? "text-white/75" : "text-[#546175]"
-          }`}
+
+      {/* Seamless SVG Speech Pointer Tails */}
+      {tail === "down-left" && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 22 13"
+          className="absolute left-7 -bottom-[12px] w-[22px] h-[13px] overflow-visible pointer-events-none"
         >
-          {subtitle}
-        </motion.p>
+          <path
+            d="M1 0 L5 12 L19 0 Z"
+            fill={fill}
+          />
+          <path
+            d="M1 0 L5 12 L19 0"
+            fill="none"
+            stroke={stroke}
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+        </svg>
       )}
-    </motion.div>
+
+      {tail === "down-right" && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 22 13"
+          className="absolute right-7 -bottom-[12px] w-[22px] h-[13px] overflow-visible pointer-events-none"
+        >
+          <path
+            d="M3 0 L17 12 L21 0 Z"
+            fill={fill}
+          />
+          <path
+            d="M3 0 L17 12 L21 0"
+            fill="none"
+            stroke={stroke}
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
+
+      {tail === "chat-left" && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 12 12"
+          className="absolute -left-[8px] bottom-2 w-[9px] h-[10px] overflow-visible pointer-events-none"
+        >
+          <path d="M10 1 L1 9 L10 10 Z" fill={fill} />
+          <path
+            d="M10 1 L1 9 L10 10"
+            fill="none"
+            stroke={stroke}
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
+
+      {tail === "chat-right" && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 12 12"
+          className="absolute -right-[8px] bottom-2 w-[9px] h-[10px] overflow-visible pointer-events-none"
+        >
+          <path d="M2 1 L11 9 L2 10 Z" fill={fill} />
+          <path
+            d="M2 1 L11 9 L2 10"
+            fill="none"
+            stroke={stroke}
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
+    </div>
   );
 }
 
@@ -423,6 +605,8 @@ export function TiltCard({
       onMouseMove={move}
       onMouseLeave={leave}
       onClick={onClick}
+      whileHover={off ? undefined : { y: -4 }}
+      transition={{ type: "spring", stiffness: 260, damping: 22 }}
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 1200, ...style }}
       className={`group relative ${className}`}
     >
@@ -501,7 +685,7 @@ export function NavyButton({
     <BtnShell
       href={href}
       onClick={onClick}
-      className={`relative overflow-hidden inline-flex items-center justify-center gap-2.5 rounded-[4px] font-semibold text-white bg-[#0B1D3A] hover:bg-[#19385E] shadow-[0_6px_16px_rgba(11,29,58,0.18)] hover:shadow-[0_10px_24px_rgba(11,29,58,0.28)] transition-colors cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
+      className={`relative overflow-hidden inline-flex items-center justify-center gap-2.5 rounded-[4px] font-semibold text-white bg-gradient-to-br from-[#16316A] to-[#0B1D3A] hover:from-[#1E3F85] hover:to-[#0F274D] shadow-[0_10px_26px_-8px_rgba(11,29,58,0.45),inset_0_1px_0_rgba(255,255,255,0.14)] hover:shadow-[0_14px_30px_-8px_rgba(11,29,58,0.58)] transition-all cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
         mobile ? "px-5 py-3.5 text-[14px]" : "px-6 py-3.5 text-[15px]"
       } ${full ? "w-full" : ""} ${className}`}
     >
@@ -531,7 +715,7 @@ export function GoldButton({
       href={href}
       onClick={onClick}
       className={`relative overflow-hidden inline-flex items-center justify-center gap-2.5 rounded-[4px] font-bold text-[#0B1D3A] shadow-[0_10px_28px_-8px_rgba(201,154,46,0.6)] cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-        mobile ? "px-5 py-3.5 text-[14px]" : "px-7 py-4 text-[15.5px]"
+        mobile ? "px-5 py-3.5 text-[14px]" : "px-7 py-3.5 text-[15.5px]"
       } ${full ? "w-full" : ""} ${className}`}
     >
       <span
@@ -570,19 +754,19 @@ export function GlassButton({
       className={`inline-flex items-center justify-center gap-2.5 rounded-[4px] font-semibold backdrop-blur-md border transition-all cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
         dark
           ? "text-white bg-white/[0.08] hover:bg-white/[0.15] border-white/20 hover:border-white/40"
-          : "text-[#0B1D3A] bg-white/85 hover:bg-white border-[#0B1D3A]/12 hover:border-[#C99A2E]/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_2px_8px_rgba(11,29,58,0.05)] hover:shadow-[0_8px_20px_rgba(11,29,58,0.09)]"
+          : "text-[#0B1D3A] bg-white/90 hover:bg-white border-[#DCE5F2] hover:border-[#C99A2E]/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_4px_12px_rgba(11,29,58,0.05)] hover:shadow-[0_10px_22px_rgba(11,29,58,0.1)]"
       } ${mobile ? "px-4 py-3 text-[13.5px]" : "px-5 py-3 text-[14.5px]"} ${
         full ? "w-full" : ""
       } ${className}`}
     >
       {icon && (
         <span
-          className={`relative flex items-center justify-center w-8 h-8 rounded-full shrink-0 group-hover:scale-105 transition-transform ${
+          className={`relative flex items-center justify-center w-7 h-7 rounded-full shrink-0 group-hover:scale-105 transition-transform ${
             dark ? "bg-white text-[#0B1D3A]" : "bg-[#0B1D3A] text-white"
           }`}
         >
           <span
-            className={`absolute -inset-1 rounded-full border animate-ping opacity-45 pointer-events-none ${
+            className={`absolute -inset-1 rounded-full border animate-ping opacity-40 pointer-events-none ${
               dark ? "border-white/40" : "border-[#0B1D3A]/30"
             }`}
           />

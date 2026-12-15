@@ -35,7 +35,6 @@ export interface PracticeSectionData {
   eyebrow: string;
   headlineLead: string;
   headlineAccent: string;
-  intro: string;
   contentCard: {
     kicker: string;
     title: string;
@@ -129,8 +128,6 @@ const DATA: Record<Language, PracticeSectionData> = {
     eyebrow: "HOW FARE WORKS",
     headlineLead: "Less theory. ",
     headlineAccent: "More practice.",
-    intro:
-      "Content for every segment, tools to practise with, and experts to guide you.",
     contentCard: {
       kicker: "Content",
       title: "Every segment. Every stage of the sale.",
@@ -290,8 +287,6 @@ const DATA: Record<Language, PracticeSectionData> = {
     eyebrow: "FARE ఎలా పనిచేస్తుంది",
     headlineLead: "Theory తక్కువ. ",
     headlineAccent: "Practice ఎక్కువ.",
-    intro:
-      "ప్రతి segment కి Content, practice కి Tools, guide చేయడానికి Experts.",
     contentCard: {
       kicker: "Content",
       title: "ప్రతి Segment. Sale లో ప్రతి Stage.",

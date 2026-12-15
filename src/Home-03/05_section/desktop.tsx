@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
 import EventNoteRoundedIcon from "@mui/icons-material/EventNoteRounded";
+import QuestionAnswerRoundedIcon from "@mui/icons-material/QuestionAnswerRounded";
 import { useLanguage } from "../../context/LanguageContext";
 import { FARE_LINKS, type PlanTabKey } from "../common/types";
 import { ClosingQaIllustrationSvg } from "../common/illustrations";
@@ -9,9 +10,10 @@ import {
   AmbientBackdrop,
   Eyebrow,
   GlassButton,
+  GoldBar,
   GoldButton,
   GoldText,
-  GoldUnderline,
+  MessageBubble,
 } from "../common/primitives";
 import { BG_NAVY, IN_VIEW, reveal, sequence } from "../common/tokens";
 import { getData } from "./data";
@@ -30,108 +32,126 @@ export default function Desktop({ onOpenPlan }: DesktopProps) {
   return (
     <section
       aria-label={`${data.headlineLead}${data.headlineAccent}`}
-      className="w-full pt-16 lg:pt-22 pb-0 text-white relative overflow-hidden font-['Outfit']"
+      className="w-full pt-14 lg:pt-18 pb-0 text-white relative overflow-hidden font-['Outfit']"
       style={{ background: BG_NAVY }}
     >
       <AmbientBackdrop dark grid arcs />
 
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 xl:px-14 relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] gap-10 items-end">
-        {/* Left Copy */}
+      <div className="max-w-[1380px] mx-auto px-6 sm:px-10 xl:px-14 relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 xl:gap-14 items-end">
+        {/* Left Heading + CTA Column (No Subtitle) */}
         <motion.div
           variants={sequence}
           initial="hidden"
           whileInView="visible"
           viewport={IN_VIEW}
-          className="self-center pb-14 lg:pb-20"
+          className="self-center pb-14 lg:pb-18"
         >
-          <Eyebrow dark telugu={language === "te"}>
-            {data.eyebrow}
-          </Eyebrow>
+          <div className="mb-4">
+            <Eyebrow
+              dark
+              icon={<QuestionAnswerRoundedIcon sx={{ fontSize: 13 }} />}
+              telugu={language === "te"}
+            >
+              {data.eyebrow}
+            </Eyebrow>
+          </div>
 
           <motion.h2
             variants={reveal}
-            className={`font-extrabold text-white tracking-[-0.04em] ${
+            className={`font-black text-white tracking-[-0.03em] ${
               language === "te"
-                ? "text-[2.1rem] lg:text-[2.95rem] leading-[1.32]"
-                : "text-[2.45rem] lg:text-[3.4rem] leading-[1.08]"
-            }`}
+                ? "text-[2.05rem] lg:text-[2.75rem] leading-[1.3]"
+                : "text-[2.35rem] lg:text-[3.15rem] leading-[1.1]"
+            } mb-4`}
           >
             {data.headlineLead}
-            <span className="relative inline-block">
-              <GoldText light>{data.headlineAccent}</GoldText>
-              <GoldUnderline width="60%" />
-            </span>
+            <GoldText light>{data.headlineAccent}</GoldText>
           </motion.h2>
 
-          <motion.p
-            variants={reveal}
-            className="text-[18px] lg:text-[20px] font-medium text-white/75 leading-[1.68] max-w-[500px] mt-5"
-          >
-            {data.subtitle}
-          </motion.p>
+          <GoldBar center={false} />
 
           <motion.div variants={reveal} className="flex flex-wrap items-center gap-4 mt-8">
             <GoldButton href={FARE_LINKS.quiz}>{data.ctaLabel}</GoldButton>
             <GlassButton
               dark
               onClick={() => onOpenPlan("professionals")}
-              icon={<EventNoteRoundedIcon sx={{ fontSize: 16 }} />}
+              icon={<EventNoteRoundedIcon sx={{ fontSize: 15 }} />}
             >
               {data.planCtaLabel}
             </GlassButton>
           </motion.div>
         </motion.div>
 
-        {/* Right Interactive Q&A Illustration */}
-        <div className="relative pt-28">
+        {/* Right Interactive Q&A Stage with True Downward-Pointing Message Shapes */}
+        <div className="flex flex-col">
           {/* Scenario Switcher Pills */}
-          <div className="absolute top-0 right-0 flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/15 rounded-full p-1 z-20">
-            {data.exchanges.map((ex, idx) => (
-              <button
-                key={ex.label}
-                type="button"
-                onClick={() => setQaIdx(idx)}
-                className={`px-3 py-1 rounded-full text-[11.5px] font-bold transition-colors cursor-pointer ${
-                  qaIdx === idx
-                    ? "bg-[#E4C46A] text-[#0B1D3A]"
-                    : "text-white/80 hover:text-white"
-                }`}
-              >
-                {ex.label}
-              </button>
-            ))}
+          <div className="flex justify-end mb-4">
+            <div className="inline-flex items-center gap-1 bg-white/[0.08] backdrop-blur-md border border-white/15 rounded-full p-1">
+              {data.exchanges.map((ex, idx) => (
+                <button
+                  key={ex.label}
+                  type="button"
+                  onClick={() => setQaIdx(idx)}
+                  className={`relative px-3.5 py-1 rounded-full text-[11.5px] font-bold transition-colors cursor-pointer ${
+                    qaIdx === idx
+                      ? "text-[#0B1D3A]"
+                      : "text-white/80 hover:text-white"
+                  }`}
+                >
+                  {qaIdx === idx && (
+                    <motion.span
+                      layoutId="h3-qa-pill"
+                      transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                      className="absolute inset-0 rounded-full bg-[#E4C46A]"
+                    />
+                  )}
+                  <span className="relative z-10">{ex.label}</span>
+                </button>
+              ))}
+            </div>
           </div>
 
+          {/* Non-overlapping 2-Column Speech Bubbles Aligned Above Each Speaker */}
           <AnimatePresence mode="wait">
             <motion.div
               key={qaIdx}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.22 }}
+              initial={{ opacity: 0, y: 10, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -6, scale: 0.97 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="grid grid-cols-2 gap-4 items-start mb-3 px-2"
             >
               <motion.div
                 animate={reduce ? undefined : { y: [0, -4, 0] }}
-                transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute left-[2%] top-6 max-w-[48%] bg-white text-[#0B1D3A] rounded-[14px] rounded-bl-[3px] px-4 py-3 font-bold text-[15.5px] lg:text-[17.5px] leading-snug shadow-[0_14px_32px_rgba(7,26,73,0.4)] z-10"
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               >
-                {activeQa.questionBubble}
+                <MessageBubble
+                  variant="customer"
+                  tail="down-left"
+                  speaker={language === "te" ? "Customer ప్రశ్న" : "Customer"}
+                >
+                  {activeQa.questionBubble}
+                </MessageBubble>
               </motion.div>
 
               <motion.div
                 animate={reduce ? undefined : { y: [0, -5, 0] }}
-                transition={{ duration: 6, delay: 0.7, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute right-[1%] top-16 max-w-[49%] bg-[#E4C46A] text-[#0B1D3A] rounded-[14px] rounded-br-[3px] px-4 py-3 font-extrabold text-[15.5px] lg:text-[17.5px] leading-snug shadow-[0_14px_32px_rgba(7,26,73,0.4)] z-10 flex items-start gap-2"
+                transition={{ duration: 5.5, delay: 0.5, repeat: Infinity, ease: "easeInOut" }}
+                className="mt-5"
               >
-                <VerifiedRoundedIcon
-                  sx={{ fontSize: 20, color: "#0B1D3A", marginTop: "2px" }}
-                />
-                <span>{activeQa.answerBubble}</span>
+                <MessageBubble
+                  variant="agent"
+                  tail="down-right"
+                  speaker={language === "te" ? "FARE-Trained సమాధానం" : "Your Answer"}
+                  icon={<VerifiedRoundedIcon sx={{ fontSize: 18, color: "#0B1D3A" }} />}
+                >
+                  {activeQa.answerBubble}
+                </MessageBubble>
               </motion.div>
             </motion.div>
           </AnimatePresence>
 
-          <ClosingQaIllustrationSvg className="w-full h-auto block" />
+          <ClosingQaIllustrationSvg className="w-full max-w-[520px] mx-auto h-auto block" />
         </div>
       </div>
     </section>

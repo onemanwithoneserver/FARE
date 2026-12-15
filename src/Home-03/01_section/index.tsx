@@ -2,12 +2,12 @@ import type { PlanTabKey } from "../common/types";
 import Desktop from "./desktop";
 import Mobile from "./mobile";
 
-interface Section02Props {
+interface Section01Props {
   isMobile: boolean;
   onOpenPlan: (tab: PlanTabKey) => void;
 }
 
-export default function Section02({ isMobile, onOpenPlan }: Section02Props) {
+export default function Section01({ isMobile, onOpenPlan }: Section01Props) {
   return isMobile ? (
     <Mobile onOpenPlan={onOpenPlan} />
   ) : (

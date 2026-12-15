@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
 import EventNoteRoundedIcon from "@mui/icons-material/EventNoteRounded";
+import QuestionAnswerRoundedIcon from "@mui/icons-material/QuestionAnswerRounded";
 import { useLanguage } from "../../context/LanguageContext";
 import { FARE_LINKS, type PlanTabKey } from "../common/types";
 import { ClosingQaIllustrationSvg } from "../common/illustrations";
@@ -9,9 +10,10 @@ import {
   AmbientBackdrop,
   Eyebrow,
   GlassButton,
+  GoldBar,
   GoldButton,
   GoldText,
-  GoldUnderline,
+  MessageBubble,
 } from "../common/primitives";
 import { BG_NAVY } from "../common/tokens";
 import { getData } from "./data";
@@ -35,27 +37,29 @@ export default function Mobile({ onOpenPlan }: MobileProps) {
       <AmbientBackdrop dark grid mobile arcs={false} />
 
       <div className="relative z-10">
-        <Eyebrow dark telugu={language === "te"}>
-          {data.eyebrow}
-        </Eyebrow>
+        <div className="mb-3">
+          <Eyebrow
+            dark
+            mobile
+            icon={<QuestionAnswerRoundedIcon sx={{ fontSize: 12 }} />}
+            telugu={language === "te"}
+          >
+            {data.eyebrow}
+          </Eyebrow>
+        </div>
 
         <h2
-          className={`font-extrabold text-white tracking-[-0.03em] ${
+          className={`font-black text-white tracking-[-0.025em] ${
             language === "te"
-              ? "text-[1.7rem] leading-[1.34]"
-              : "text-[1.95rem] leading-[1.12]"
-          }`}
+              ? "text-[1.65rem] leading-[1.34]"
+              : "text-[1.9rem] leading-[1.12]"
+          } mb-3`}
         >
           {data.headlineLead}
-          <span className="relative inline-block">
-            <GoldText light>{data.headlineAccent}</GoldText>
-            <GoldUnderline width="60%" />
-          </span>
+          <GoldText light>{data.headlineAccent}</GoldText>
         </h2>
 
-        <p className="text-[15px] font-medium text-white/75 leading-relaxed mt-3.5">
-          {data.subtitle}
-        </p>
+        <GoldBar center={false} mobile />
 
         <div className="mt-6 flex flex-col gap-3">
           <GoldButton href={FARE_LINKS.quiz} mobile full>
@@ -66,7 +70,7 @@ export default function Mobile({ onOpenPlan }: MobileProps) {
             mobile
             full
             onClick={() => onOpenPlan("professionals")}
-            icon={<EventNoteRoundedIcon sx={{ fontSize: 15 }} />}
+            icon={<EventNoteRoundedIcon sx={{ fontSize: 14 }} />}
           >
             {data.planCtaLabel}
           </GlassButton>
@@ -74,7 +78,7 @@ export default function Mobile({ onOpenPlan }: MobileProps) {
 
         {/* Scenario Switcher */}
         <div className="mt-7 flex justify-center">
-          <div className="inline-flex items-center gap-1 bg-white/10 border border-white/15 rounded-full p-1">
+          <div className="inline-flex items-center gap-1 bg-white/[0.08] border border-white/15 rounded-full p-1">
             {data.exchanges.map((ex, idx) => (
               <button
                 key={ex.label}
@@ -97,19 +101,30 @@ export default function Mobile({ onOpenPlan }: MobileProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.2 }}
-            className="mt-4 flex flex-col gap-2.5"
+            className="mt-4 grid grid-cols-2 gap-2.5 items-start"
           >
-            <div className="self-start max-w-[82%] bg-white text-[#0B1D3A] rounded-[12px] rounded-bl-[3px] px-3.5 py-2.5 font-bold text-[13.5px] leading-snug shadow-md">
+            <MessageBubble
+              variant="customer"
+              tail="down-left"
+              speaker="Customer"
+              compact
+            >
               {activeQa.questionBubble}
-            </div>
-            <div className="self-end max-w-[84%] bg-[#E4C46A] text-[#0B1D3A] rounded-[12px] rounded-br-[3px] px-3.5 py-2.5 font-extrabold text-[13.5px] leading-snug shadow-md flex items-start gap-1.5">
-              <VerifiedRoundedIcon sx={{ fontSize: 17, marginTop: "1px" }} />
-              <span>{activeQa.answerBubble}</span>
-            </div>
+            </MessageBubble>
+            <MessageBubble
+              variant="agent"
+              tail="down-right"
+              speaker="Your Answer"
+              compact
+              className="mt-4"
+              icon={<VerifiedRoundedIcon sx={{ fontSize: 15 }} />}
+            >
+              {activeQa.answerBubble}
+            </MessageBubble>
           </motion.div>
         </AnimatePresence>
 
-        <div className="w-full max-w-[350px] mx-auto mt-3">
+        <div className="w-full max-w-[330px] mx-auto mt-3">
           <ClosingQaIllustrationSvg className="w-full h-auto block" />
         </div>
       </div>

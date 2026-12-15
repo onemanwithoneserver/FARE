@@ -9,7 +9,6 @@ export interface HeroChatScenario {
 export interface HeroSectionData {
   eyebrow: string;
   headlineLines: [string, string, string];
-  subheadline: string;
   lead: string;
   launchStrip: {
     tag: string;
@@ -39,7 +38,6 @@ const DATA: Record<Language, HeroSectionData> = {
   en: {
     eyebrow: "For agents, channel partners, employees and freshers",
     headlineLines: ["Learn real estate.", "Practise it.", "Earn from it."],
-    subheadline: "All on one platform.",
     lead: "Get the content, tools and experts to prepare you for real customers, and the opportunities to use what you learn. Available in Telugu and English.",
     launchStrip: {
       tag: "FIRST WAVE · 23 DEC 2026",
@@ -82,7 +80,6 @@ const DATA: Record<Language, HeroSectionData> = {
       "Practice చేయండి.",
       "సంపాదించండి.",
     ],
-    subheadline: "అన్నీ ఒకే Platform లో.",
     lead: "Real customers తో మాట్లాడే ముందు ఇక్కడ practice చేయండి. Content, Tools, Experts, Opportunities అన్నీ మీకు ఒకే చోట. Telugu లో, English లో.",
     launchStrip: {
       tag: "మొదటి దశ · 23 DEC 2026",

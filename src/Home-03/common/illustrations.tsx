@@ -49,25 +49,20 @@ export function HeroTowersSvg({
 }) {
   const practiceLabel = language === "te" ? "Practice" : "Practise";
   return (
-    <svg viewBox="730 40 710 750" className={className} aria-hidden="true">
+    <svg viewBox="730 30 730 760" className={className} aria-hidden="true">
       <defs>
-        <radialGradient id="h3TowerHalo" cx="50%" cy="46%" r="50%">
-          <stop offset="0%" stopColor="#DDEAFF" stopOpacity="0.95" />
-          <stop offset="65%" stopColor="#EEF4FF" stopOpacity="0.6" />
-          <stop offset="100%" stopColor="#EEF4FF" stopOpacity="0" />
-        </radialGradient>
         <linearGradient id="h3TowerFace" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#E4C46A" />
-          <stop offset="52%" stopColor="#D5AA45" />
-          <stop offset="100%" stopColor="#B8871F" />
+          <stop offset="0%" stopColor="#DFB654" />
+          <stop offset="55%" stopColor="#D3A53E" />
+          <stop offset="100%" stopColor="#BC8C22" />
         </linearGradient>
         <linearGradient id="h3TowerSide" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#9E6E10" />
-          <stop offset="100%" stopColor="#724D05" />
+          <stop offset="0%" stopColor="#A57717" />
+          <stop offset="100%" stopColor="#855D0B" />
         </linearGradient>
       </defs>
-      <circle cx="1120" cy="380" r="340" fill="url(#h3TowerHalo)" />
-      <circle cx="1120" cy="380" r="228" fill="#DDEAFF" opacity="0.65" />
+      <circle cx="1115" cy="375" r="325" fill="#EEF4FF" />
+      <circle cx="1115" cy="375" r="232" fill="#E1ECFF" />
 
       {/* Tower 1: Learn */}
       <polygon points="902,560 938,538 938,800 902,800" fill="url(#h3TowerSide)" />
@@ -446,77 +441,99 @@ export function EcosystemLinesSvg({
   activeRole?: PlanTabKey | null;
   className?: string;
 }) {
-  const spokes: Array<{ role: PlanTabKey; d: string; cx: number; cy: number }> = [
-    { role: "companies", d: "M561 323Q486 228 394 203", cx: 493, cy: 254 },
-    { role: "trainers", d: "M561 513Q486 608 394 633", cx: 493, cy: 582 },
-    { role: "professionals", d: "M751 323Q826 228 918 203", cx: 819, cy: 254 },
-    { role: "experts", d: "M751 513Q826 608 918 633", cx: 819, cy: 582 },
+  const spokes: Array<{
+    role: PlanTabKey;
+    d: string;
+    cx: number;
+    cy: number;
+    endX: number;
+    endY: number;
+  }> = [
+    { role: "companies", d: "M516 218 Q436 164 352 128", cx: 424, cy: 162, endX: 352, endY: 128 },
+    { role: "trainers", d: "M516 302 Q436 356 352 392", cx: 424, cy: 358, endX: 352, endY: 392 },
+    { role: "professionals", d: "M624 218 Q704 164 788 128", cx: 716, cy: 162, endX: 788, endY: 128 },
+    { role: "experts", d: "M624 302 Q704 356 788 392", cx: 716, cy: 358, endX: 788, endY: 392 },
   ];
 
   return (
-    <svg className={className} viewBox="0 0 1312 836" aria-hidden="true">
-      {/* Outer golden loop + flowing pulse */}
-      <rect
-        x="220"
-        y="70"
-        width="872"
-        height="696"
-        rx="150"
+    <svg className={className} viewBox="0 0 1140 520" aria-hidden="true">
+      {/* Outer true circular orbital ring */}
+      <circle
+        cx="570"
+        cy="260"
+        r="196"
         fill="none"
         stroke="#C99A2E"
-        strokeWidth="2.5"
-        opacity="0.35"
+        strokeWidth="2"
+        opacity="0.32"
       />
-      <rect
-        x="220"
-        y="70"
-        width="872"
-        height="696"
-        rx="150"
+      <circle
+        cx="570"
+        cy="260"
+        r="196"
         fill="none"
         stroke="#D5AA45"
-        strokeWidth="2.5"
+        strokeWidth="2.2"
         className="h3-flow"
         opacity="0.85"
       />
 
-      {/* Inner orbital ellipse */}
-      <ellipse
-        cx="656"
-        cy="418"
-        rx="212"
-        ry="256"
+      {/* Inner concentric circle */}
+      <circle
+        cx="570"
+        cy="260"
+        r="112"
         fill="none"
         stroke="#A87A18"
-        strokeWidth="2"
+        strokeWidth="1.75"
         className="h3-flow-reverse"
         strokeLinecap="round"
-        opacity="0.55"
+        opacity="0.48"
       />
 
-      {/* 4 Spokes with active highlight */}
+      {/* Cardinal accent dots along the outer circle */}
+      {[
+        [570, 64],
+        [570, 456],
+        [374, 260],
+        [766, 260],
+      ].map(([nx, ny], idx) => (
+        <circle
+          key={idx}
+          cx={nx}
+          cy={ny}
+          r="5"
+          fill="#E4C46A"
+          stroke="#0B1D3A"
+          strokeWidth="1.5"
+          opacity="0.85"
+        />
+      ))}
+
+      {/* 4 Spokes connecting central hub symmetrically to compact cards */}
       {spokes.map((s) => {
         const isOn = activeRole === null || activeRole === s.role;
         const isHi = activeRole === s.role;
         return (
-          <g key={s.role} style={{ transition: "opacity 250ms ease", opacity: isOn ? 1 : 0.25 }}>
+          <g key={s.role} style={{ transition: "opacity 250ms ease", opacity: isOn ? 1 : 0.22 }}>
             <path
               d={s.d}
               fill="none"
               stroke={isHi ? "#E2C068" : "#C99A2E"}
-              strokeWidth={isHi ? 6.5 : 4.5}
-              opacity={isHi ? 1 : 0.75}
+              strokeWidth={isHi ? 5 : 3.2}
+              opacity={isHi ? 1 : 0.72}
             />
             <path
               d={s.d}
               fill="none"
               stroke="#FFF8E8"
-              strokeWidth="2.5"
+              strokeWidth="1.8"
               className="h3-flow"
               opacity={isHi ? 0.95 : 0.45}
             />
-            <circle cx={s.cx} cy={s.cy} r={isHi ? 20 : 15} fill="#D5AA45" opacity={isHi ? 0.45 : 0.25} />
-            <circle cx={s.cx} cy={s.cy} r={isHi ? 9 : 7.5} fill="#C99A2E" />
+            <circle cx={s.cx} cy={s.cy} r={isHi ? 14 : 10} fill="#D5AA45" opacity={isHi ? 0.42 : 0.22} />
+            <circle cx={s.cx} cy={s.cy} r={isHi ? 6.5 : 5} fill="#C99A2E" />
+            <circle cx={s.endX} cy={s.endY} r="5.5" fill={isHi ? "#E2C068" : "#0B1D3A"} stroke="#C99A2E" strokeWidth="2" />
           </g>
         );
       })}

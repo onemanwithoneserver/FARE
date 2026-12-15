@@ -277,6 +277,10 @@ export default function App() {
               element={<Navigate to={`/${defaultInitialMode}/dashboard-company-profile`} replace />}
             />
             <Route
+              path="/home-03"
+              element={<Navigate to={`/${defaultInitialMode}/home-03`} replace />}
+            />
+            <Route
               path="/company-profile"
               element={<Navigate to={`/${defaultInitialMode}/company-profile`} replace />}
             />

@@ -10,7 +10,6 @@ export interface ClosingCtaSectionData {
   eyebrow: string;
   headlineLead: string;
   headlineAccent: string;
-  subtitle: string;
   ctaLabel: string;
   planCtaLabel: string;
   exchanges: QaExchange[];
@@ -21,7 +20,6 @@ const DATA: Record<Language, ClosingCtaSectionData> = {
     eyebrow: "BE FIELD-READY",
     headlineLead: "Your next customer won’t ask for ",
     headlineAccent: "theory.",
-    subtitle: "They will ask real questions. Practise your answers here first.",
     ctaLabel: "Start with a free quiz",
     planCtaLabel: "View launch plan",
     exchanges: [
@@ -41,7 +39,6 @@ const DATA: Record<Language, ClosingCtaSectionData> = {
     eyebrow: "ఫీల్డ్ కోసం సిద్ధంగా ఉండండి",
     headlineLead: "మీ next customer అడిగేది ",
     headlineAccent: "theory కాదు.",
-    subtitle: "Real questions అడుగుతారు. మీ answers ముందుగా ఇక్కడ practice చేయండి.",
     ctaLabel: "Free Quiz తో Start చేయండి",
     planCtaLabel: "Launch Plan చూడండి",
     exchanges: [

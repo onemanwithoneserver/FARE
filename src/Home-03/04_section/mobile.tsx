@@ -1,13 +1,11 @@
 import EventNoteRoundedIcon from "@mui/icons-material/EventNoteRounded";
+import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
+import HubRoundedIcon from "@mui/icons-material/HubRounded";
 import { useLanguage } from "../../context/LanguageContext";
 import logoTrimmed from "../../Components/FARE_Logo/SVG/Primary Logo Trimmed.svg";
 import { FARE_LINKS, type PlanTabKey } from "../common/types";
 import { EcosystemCardSceneSvg } from "../common/illustrations";
-import {
-  GlassButton,
-  NavyButton,
-  SectionHeading,
-} from "../common/primitives";
+import { AccentHairline, SectionHeading } from "../common/primitives";
 import { BG_SOFT } from "../common/tokens";
 import { getData } from "./data";
 
@@ -31,27 +29,27 @@ export default function Mobile({ onOpenPlan }: MobileProps) {
     >
       <SectionHeading
         eyebrow={data.eyebrow}
+        icon={<HubRoundedIcon sx={{ fontSize: 12 }} />}
         lead={data.headlineLead}
         accent={data.headlineAccent}
-        subtitle={data.subtitle}
         telugu={language === "te"}
         mobile
       />
 
-      {/* Central FARE Hub */}
+      {/* Central FARE Hub Circle */}
       <div className="flex flex-col items-center mb-6">
         <div
-          className="w-[144px] h-[144px] rounded-full border-[4px] border-[#C99A2E] flex items-center justify-center my-2"
+          className="w-[126px] h-[126px] rounded-full border-[4px] border-[#C99A2E] flex items-center justify-center my-1"
           style={{
             background:
-              "linear-gradient(135deg, #071A49 0%, #0B1D3A 55%, #16316A 100%)",
+              "radial-gradient(circle at 35% 30%, #16316A 0%, #0B1D3A 58%, #071A49 100%)",
             boxShadow: "0 0 0 10px rgba(201,154,46,0.16)",
           }}
         >
           <img
             src={logoTrimmed}
             alt="FARE"
-            className="w-[102px] h-auto brightness-0 invert"
+            className="w-[88px] h-auto brightness-0 invert"
           />
         </div>
 
@@ -59,7 +57,7 @@ export default function Mobile({ onOpenPlan }: MobileProps) {
           {data.connectors.map((label, idx) => (
             <span
               key={idx}
-              className="px-2.5 py-1 rounded-full bg-white/90 border border-[#C99A2E]/40 text-[#8A5A00] text-[11.5px] font-bold"
+              className="px-2.5 py-1 rounded-full bg-white border border-[#C99A2E]/40 text-[#8A5A00] text-[11px] font-bold"
             >
               {label.text}
             </span>
@@ -67,47 +65,54 @@ export default function Mobile({ onOpenPlan }: MobileProps) {
         </div>
       </div>
 
-      {/* Role Cards Stack */}
-      <div className="flex flex-col gap-5">
+      {/* Compact Aligned Role Cards Stack */}
+      <div className="flex flex-col gap-3.5">
         {orderedCards.map((card) => (
           <article
             key={card.id}
             id={card.id}
-            className="bg-white/95 border border-white rounded-[16px] overflow-hidden shadow-[0_12px_30px_-8px_rgba(11,29,58,0.12)] scroll-mt-[110px]"
+            className="relative bg-white border border-[#DCE5F2] rounded-[4px] overflow-hidden shadow-[0_12px_28px_-8px_rgba(11,29,58,0.11)] scroll-mt-[110px]"
           >
+            <AccentHairline />
             <div
-              className="w-full overflow-hidden"
+              className="w-full h-[76px] overflow-hidden flex items-center"
               style={{
                 background:
                   "linear-gradient(135deg, #071A49 0%, #0B1D3A 55%, #0D2654 100%)",
               }}
             >
-              <EcosystemCardSceneSvg role={card.id} className="w-full h-auto block" />
+              <EcosystemCardSceneSvg
+                role={card.id}
+                className="w-full h-full object-contain"
+              />
             </div>
 
-            <div className="p-5">
-              <h3 className="text-[19.5px] font-extrabold text-[#0B1D3A] leading-tight">
+            <div className="p-4">
+              <h3 className="text-[17.5px] font-extrabold text-[#0B1D3A] leading-tight">
                 {card.title}
               </h3>
-              <p className="text-[14px] font-medium text-[#546175] leading-relaxed mt-1.5 mb-4">
+              <p className="text-[13px] font-medium text-[#546175] leading-relaxed mt-1 mb-3">
                 {card.description}
               </p>
 
-              <div className="flex flex-col gap-2.5">
-                <NavyButton href={FARE_LINKS[card.id]} mobile full>
-                  {card.primaryCta}
-                </NavyButton>
-                <GlassButton
-                  onClick={() => onOpenPlan(card.id)}
-                  mobile
-                  full
-                  className="gap-1.5"
+              <div className="flex items-center gap-2">
+                <a
+                  href={FARE_LINKS[card.id]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-1 h-[36px] px-2.5 rounded-[4px] bg-gradient-to-br from-[#16316A] to-[#0B1D3A] text-white font-semibold text-[12px] whitespace-nowrap shadow-xs"
                 >
-                  <span className="inline-flex items-center gap-1.5">
-                    <EventNoteRoundedIcon sx={{ fontSize: 16, color: "#C99A2E" }} />
-                    <span>{card.secondaryCta}</span>
-                  </span>
-                </GlassButton>
+                  <span className="truncate">{card.primaryCta}</span>
+                  <ArrowForwardRoundedIcon sx={{ fontSize: 14 }} />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => onOpenPlan(card.id)}
+                  className="shrink-0 inline-flex items-center justify-center gap-1 h-[36px] px-2.5 rounded-[4px] bg-[#F8FAFD] border border-[#DCE5F2] text-[#0B1D3A] font-semibold text-[12px] whitespace-nowrap cursor-pointer"
+                >
+                  <EventNoteRoundedIcon sx={{ fontSize: 14, color: "#C99A2E" }} />
+                  <span>{card.secondaryCta}</span>
+                </button>
               </div>
             </div>
           </article>

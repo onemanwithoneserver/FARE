@@ -1,10 +1,12 @@
 import { motion } from "motion/react";
 import TranslateRoundedIcon from "@mui/icons-material/TranslateRounded";
 import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
+import PeopleAltRoundedIcon from "@mui/icons-material/PeopleAltRounded";
 import { useLanguage } from "../../context/LanguageContext";
 import { FARE_LINKS } from "../common/types";
 import { AudienceIllustrationSvg } from "../common/illustrations";
 import {
+  AccentHairline,
   AmbientBackdrop,
   NavyButton,
   SectionHeading,
@@ -20,22 +22,22 @@ export default function Desktop() {
   return (
     <section
       aria-label={`${data.headlineLead}${data.headlineAccent}`}
-      className="w-full py-16 lg:py-22 relative overflow-hidden font-['Outfit'] fare-noise-overlay"
+      className="w-full py-14 lg:py-18 relative overflow-hidden font-['Outfit'] fare-noise-overlay"
       style={{ background: BG_HERO }}
     >
-      <AmbientBackdrop grid arcs />
+      <AmbientBackdrop grid arcs={false} />
 
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 xl:px-14 relative z-10">
+      <div className="max-w-[1220px] mx-auto px-6 sm:px-10 relative z-10">
         <SectionHeading
           eyebrow={data.eyebrow}
+          icon={<PeopleAltRoundedIcon sx={{ fontSize: 13 }} />}
           lead={data.headlineLead}
           accent={data.headlineAccent}
-          subtitle={data.subtitle}
           telugu={language === "te"}
-          split
+          compact
         />
 
-        {/* 3 Interactive 3D-Tilt Persona Cards */}
+        {/* 3 Compact, Aligned Single-Screen Persona Cards */}
         <motion.div
           variants={sequence}
           initial="hidden"
@@ -43,34 +45,44 @@ export default function Desktop() {
           viewport={IN_VIEW}
           className="grid grid-cols-1 md:grid-cols-3 gap-6"
         >
-          {data.cards.map((card) => (
+          {data.cards.map((card, idx) => (
             <TiltCard
               key={card.variant}
               max={5}
               spotlight="rgba(201,154,46,0.14)"
-              className="rounded-[20px] bg-white/95 backdrop-blur-xl border border-white/90 shadow-[0_18px_46px_-14px_rgba(11,29,58,0.14)] hover:shadow-[0_28px_60px_-16px_rgba(11,29,58,0.22)] transition-shadow duration-500 flex flex-col overflow-hidden"
+              className="rounded-[4px] bg-white border border-[#DCE5F2] hover:border-[#C99A2E]/65 shadow-[0_14px_38px_-12px_rgba(11,29,58,0.11)] hover:shadow-[0_24px_54px_-14px_rgba(11,29,58,0.2)] transition-all duration-300 flex flex-col overflow-hidden"
             >
-              <div className="relative pt-5 px-5 bg-gradient-to-b from-[#F4F7FB] to-white overflow-hidden">
+              <AccentHairline
+                gradient={`linear-gradient(90deg, ${card.accentColor} 0%, #C99A2E 100%)`}
+              />
+
+              <div className="relative h-[178px] pt-4 px-5 bg-gradient-to-b from-[#F3F7FD] to-white flex items-end justify-center overflow-hidden border-b border-[#E6ECF5]">
                 <span
-                  className="absolute top-4 left-4 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-[0.15em] uppercase text-white shadow-sm"
+                  className="absolute top-3.5 left-4 z-10 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9.5px] font-extrabold tracking-[0.15em] uppercase text-white shadow-xs"
                   style={{ backgroundColor: card.accentColor }}
                 >
-                  <AutoAwesomeRoundedIcon sx={{ fontSize: 12 }} />
+                  <AutoAwesomeRoundedIcon sx={{ fontSize: 11 }} />
                   {card.badge}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute top-2.5 right-4 text-[34px] font-black leading-none text-[#0B1D3A]/[0.05] select-none"
+                >
+                  0{idx + 1}
                 </span>
                 <AudienceIllustrationSvg
                   variant={card.variant}
-                  className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.04]"
+                  className="h-[162px] w-auto block transition-transform duration-500 group-hover:scale-[1.04]"
                 />
               </div>
 
-              <div className="relative z-10 border-t-[4px] border-[#C99A2E] p-6 lg:p-7 flex-1 flex flex-col justify-between bg-white">
+              <div className="relative z-10 p-5 lg:p-6 flex-1 flex flex-col justify-between bg-white">
                 <div>
                   <h3
                     className={`font-extrabold text-[#0B1D3A] tracking-[-0.02em] leading-snug ${
                       language === "te"
-                        ? "text-[21px] lg:text-[23px]"
-                        : "text-[22px] lg:text-[25px]"
+                        ? "text-[19.5px] lg:text-[21px]"
+                        : "text-[20px] lg:text-[22px]"
                     }`}
                   >
                     {card.leftTitle}{" "}
@@ -79,12 +91,12 @@ export default function Desktop() {
                     </span>{" "}
                     {card.rightTitle}
                   </h3>
-                  <p className="text-[15.5px] font-medium text-[#546175] leading-[1.65] mt-2.5">
+                  <p className="text-[14.5px] font-medium text-[#546175] leading-[1.6] mt-2">
                     {card.description}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-3.5 border-t border-[#0B1D3A]/[0.07] flex items-center gap-2 text-[12.5px] font-bold text-[#0B1D3A]/80">
+                <div className="mt-4 pt-3 border-t border-[#E6ECF5] flex items-center gap-2 text-[12px] font-bold text-[#0B1D3A]/85">
                   <span
                     className="w-2 h-2 rounded-full shrink-0"
                     style={{ backgroundColor: card.accentColor }}
@@ -96,18 +108,18 @@ export default function Desktop() {
           ))}
         </motion.div>
 
-        {/* Bottom CTA Row */}
+        {/* Centered Bottom CTA Row */}
         <motion.div
           variants={reveal}
           initial="hidden"
           whileInView="visible"
           viewport={IN_VIEW}
-          className="flex flex-wrap items-center gap-5 mt-10"
+          className="flex flex-wrap items-center justify-center gap-4 mt-9"
         >
           <NavyButton href={FARE_LINKS.quiz}>{data.ctaLabel}</NavyButton>
 
-          <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/90 backdrop-blur-md border border-[#0B1D3A]/10 shadow-xs text-[15px] font-semibold text-[#546175]">
-            <TranslateRoundedIcon sx={{ fontSize: 18, color: "#C99A2E" }} />
+          <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#DCE5F2] shadow-[0_4px_12px_rgba(11,29,58,0.04)] text-[14px] font-semibold text-[#546175]">
+            <TranslateRoundedIcon sx={{ fontSize: 17, color: "#C99A2E" }} />
             <span>{data.availabilityNote}</span>
           </span>
         </motion.div>

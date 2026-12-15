@@ -15,7 +15,6 @@ export interface AudienceSectionData {
   eyebrow: string;
   headlineLead: string;
   headlineAccent: string;
-  subtitle: string;
   cards: AudienceCardItem[];
   ctaLabel: string;
   availabilityNote: string;
@@ -26,7 +25,6 @@ const DATA: Record<Language, AudienceSectionData> = {
     eyebrow: "BUILT FOR EVERY STAGE",
     headlineLead: "Designed for ",
     headlineAccent: "everyone.",
-    subtitle: "Wherever you are in your real estate career, start from there.",
     cards: [
       {
         variant: "experienced",
@@ -66,8 +64,6 @@ const DATA: Record<Language, AudienceSectionData> = {
     eyebrow: "ప్రతి దశకూ సరిపోయేలా",
     headlineLead: "FARE, ",
     headlineAccent: "అందరి కోసం.",
-    subtitle:
-      "మీ Real Estate career లో మీరు ఎక్కడ ఉన్నా, అక్కడి నుంచే start చేయండి.",
     cards: [
       {
         variant: "experienced",
