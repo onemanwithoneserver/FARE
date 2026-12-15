@@ -82,8 +82,16 @@ export default function Mobile() {
           {data.lead}
         </motion.p>
 
-        <motion.div variants={reveal} className="w-full flex flex-col gap-3 mt-5">
-          <NavyButton href={FARE_LINKS.quiz} mobile full>
+        <motion.div
+          variants={reveal}
+          className="w-full grid grid-cols-2 gap-2 mt-5"
+        >
+          <NavyButton
+            href={FARE_LINKS.quiz}
+            mobile
+            full
+            className="!px-2 !py-3 !text-[11px] !gap-1"
+          >
             {data.primaryCta}
           </NavyButton>
           <GlassButton
@@ -91,6 +99,7 @@ export default function Mobile() {
             icon={<PlayArrowRoundedIcon sx={{ fontSize: 14 }} />}
             mobile
             full
+            className="!px-2 !py-3 !text-[11px] !gap-1"
           >
             {data.secondaryCta}
           </GlassButton>

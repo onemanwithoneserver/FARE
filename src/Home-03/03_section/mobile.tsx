@@ -90,7 +90,9 @@ export default function Mobile() {
                     type="button"
                     onClick={() => toggleFocus(card.variant, "left")}
                     className={`cursor-pointer ${
-                      focus === "left" ? "text-[#2563EB]" : ""
+                      focus === "left"
+                        ? "text-[#2563EB] underline decoration-[#C99A2E] underline-offset-4"
+                        : ""
                     }`}
                   >
                     {card.leftTitle}
@@ -102,7 +104,9 @@ export default function Mobile() {
                     type="button"
                     onClick={() => toggleFocus(card.variant, "right")}
                     className={`cursor-pointer ${
-                      focus === "right" ? "text-[#2563EB]" : ""
+                      focus === "right"
+                        ? "text-[#2563EB] underline decoration-[#C99A2E] underline-offset-4"
+                        : ""
                     }`}
                   >
                     {card.rightTitle}

@@ -7,7 +7,6 @@ import ParkRoundedIcon from "@mui/icons-material/ParkRounded";
 import PieChartRoundedIcon from "@mui/icons-material/PieChartRounded";
 import TrendingUpRoundedIcon from "@mui/icons-material/TrendingUpRounded";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
-import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
 import BoltRoundedIcon from "@mui/icons-material/BoltRounded";
 import { useLanguage } from "../../context/LanguageContext";
@@ -17,7 +16,6 @@ import {
 } from "../common/illustrations";
 import {
   AmbientBackdrop,
-  ConicFrame,
   MessageBubble,
   SectionHeading,
   TiltCard,
@@ -57,6 +55,7 @@ export default function Desktop() {
   const activeStage =
     data.contentCard.funnelStages[activeStageIdx] ||
     data.contentCard.funnelStages[0];
+  const ActiveSegmentIcon = SEGMENT_ICONS[activeSegment.key];
   const isReraCorrect = selectedReraIdx === data.toolsCard.quiz.correctIndex;
   const activeMock =
     data.toolsCard.mock.scenarios[mockIdx] || data.toolsCard.mock.scenarios[0];
@@ -77,8 +76,13 @@ export default function Desktop() {
           lead={data.headlineLead}
           accent={data.headlineAccent}
           telugu={language === "te"}
+          align="left"
           compact
         />
+
+        <p className="-mt-5 mb-7 max-w-[760px] text-[13.5px] font-medium leading-relaxed text-[#64748B]">
+          {data.contentCard.description}
+        </p>
 
                                                                                       
         <motion.div
@@ -86,159 +90,169 @@ export default function Desktop() {
           initial="hidden"
           whileInView="visible"
           viewport={IN_VIEW}
-          className="relative rounded-[4px] bg-white border border-[#DCE5F2] hover:border-[#C99A2E]/45 shadow-[0_16px_42px_-12px_rgba(11,29,58,0.1)] transition-all p-6 lg:p-8 overflow-hidden"
+          className="relative rounded-[4px] bg-white border border-[#DCE5F2] shadow-[0_14px_36px_-14px_rgba(11,29,58,0.12)] p-5 lg:p-6 overflow-hidden"
         >
-                                              
-          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-4 lg:gap-8 items-center pb-5 mb-6 border-b border-[#E6ECF5]">
-            <h3 className="text-[22px] lg:text-[26px] font-extrabold text-[#0B1D3A] leading-[1.18] tracking-[-0.025em]">
-              {data.contentCard.title}
-            </h3>
-            <p className="text-[14.5px] font-medium text-[#546175] leading-[1.6]">
-              {data.contentCard.description}
-            </p>
-          </div>
-
-                                                  
-          <motion.ul
-            variants={sequence}
-            initial="hidden"
-            whileInView="visible"
-            viewport={IN_VIEW}
-            className="grid grid-cols-3 md:grid-cols-6 gap-3"
-          >
-            {data.contentCard.segments.map((seg, idx) => {
-              const Icon = SEGMENT_ICONS[seg.key];
-              const isActive = activeSegIdx === idx;
-              return (
-                <motion.li key={seg.key} variants={reveal} className="flex">
-                  <button
-                    type="button"
-                    onClick={() => setActiveSegIdx(idx)}
-                    className={`relative w-full flex flex-col items-center justify-center text-center px-2.5 py-3.5 rounded-[4px] border transition-all duration-300 cursor-pointer group ${
-                      isActive
-                        ? "border-[#C99A2E] shadow-[0_10px_22px_-8px_rgba(201,154,46,0.35)] -translate-y-0.5"
-                        : "bg-[#FAFCFF] border-[#E6ECF5] hover:bg-white hover:border-[#0B1D3A]/20"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="h3-active-seg"
-                        transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                        className="absolute inset-0 rounded-[4px] bg-[#FBF5E7]/75 pointer-events-none"
-                      />
-                    )}
-                    <span
-                      className={`relative z-10 w-11 h-11 rounded-[4px] inline-flex items-center justify-center text-white mb-2 transition-transform duration-300 ${
-                        isActive ? "scale-105" : "group-hover:scale-105"
-                      }`}
-                      style={{
-                        background: seg.gradient,
-                        boxShadow: `0 8px 16px -6px ${seg.glow}`,
-                      }}
-                    >
-                      <Icon sx={{ fontSize: 22 }} />
-                    </span>
-                    <b className="relative z-10 text-[12.5px] font-bold text-[#0B1D3A] leading-tight">
-                      {seg.label}
-                    </b>
-                  </button>
-                </motion.li>
-              );
-            })}
-          </motion.ul>
-
-                                             
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeSegment.key}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -3 }}
-              transition={{ duration: 0.16 }}
-              className="mt-3 px-4 py-2.5 rounded-[4px] bg-[#F8FAFD] border border-[#DCE5F2] flex items-center gap-2.5 text-[13px]"
-            >
-              <AutoAwesomeRoundedIcon sx={{ fontSize: 15, color: "#C99A2E" }} />
-              <span className="font-bold text-[#0B1D3A]">{activeSegment.label}:</span>
-              <span className="font-medium text-[#546175]">{activeSegment.preview}</span>
-            </motion.div>
-          </AnimatePresence>
-
-                                      
-          <div className="mt-6 pt-5 border-t border-[#E6ECF5]">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <p className="text-[13.5px] font-extrabold text-[#8A5A00]">
-                {data.contentCard.funnelLabel}
-              </p>
-              <span className="px-2.5 py-0.5 rounded-[2px] bg-[#EEF4FF] text-[11px] font-bold text-[#1E3A74]">
-                Stage 0{activeStageIdx + 1} / 0{data.contentCard.funnelStages.length}
+          <div className="grid grid-cols-1 lg:grid-cols-[0.62fr_1.38fr] gap-6 lg:gap-8">
+            <div className="flex flex-col">
+              <span className="inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#8A5A00] mb-3">
+                <span className="inline-flex w-6 h-6 items-center justify-center rounded-[4px] bg-[#FBF5E7]">
+                  <BoltRoundedIcon sx={{ fontSize: 13 }} />
+                </span>
+                {data.contentCard.kicker}
               </span>
-            </div>
+              <h3 className="text-[21px] lg:text-[24px] font-extrabold text-[#0B1D3A] leading-[1.15] tracking-[-0.025em]">
+                {data.contentCard.title}
+              </h3>
 
-            <ol className="grid grid-cols-7 gap-2">
-              {data.contentCard.funnelStages.map((stage, i) => {
-                const selected = activeStageIdx === i;
-                return (
-                  <li key={i} className="min-w-0">
-                    <button
-                      type="button"
-                      onMouseEnter={() => setActiveStageIdx(i)}
-                      onClick={() => setActiveStageIdx(i)}
-                      style={{
-                        backgroundColor: stage.color,
-                        clipPath: stage.clipPath,
-                      }}
-                      className={`w-full h-[78px] text-white font-bold text-[12px] xl:text-[13px] leading-tight flex flex-col items-center justify-center text-center px-1.5 transition-all duration-300 cursor-pointer ${
-                        selected
-                          ? "scale-[1.03] brightness-115 shadow-md"
-                          : "opacity-88 hover:opacity-100"
-                      }`}
-                    >
-                      <span className="text-[9.5px] font-extrabold opacity-70 mb-0.5">
-                        0{i + 1}
-                      </span>
-                      <span>{stage.label}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-
-                                                             
-            <div className="mt-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activeStageIdx}
+                  key={activeSegment.key}
                   initial={{ opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -3 }}
                   transition={{ duration: 0.16 }}
-                  className="flex-1 px-4 py-2 rounded-[4px] bg-[#FBF5E7]/85 border border-[#C99A2E]/30 flex items-center gap-2 text-[13px]"
+                  className="mt-4 p-3 rounded-[4px] bg-[#F8FAFD] border border-[#E6ECF5] flex items-start gap-2.5"
                 >
-                  <span className="w-2 h-2 rounded-full bg-[#C99A2E] shrink-0" />
-                  <b className="text-[#0B1D3A] font-bold">{activeStage.label}:</b>
-                  <span className="text-[#546175] font-medium">{activeStage.tip}</span>
+                  <span
+                    className="w-8 h-8 shrink-0 rounded-[4px] inline-flex items-center justify-center text-white"
+                    style={{
+                      background: activeSegment.gradient,
+                      boxShadow: `0 5px 12px -4px ${activeSegment.glow}`,
+                    }}
+                  >
+                    <ActiveSegmentIcon sx={{ fontSize: 17 }} />
+                  </span>
+                  <span>
+                    <b className="block text-[11.5px] font-extrabold text-[#0B1D3A]">
+                      {activeSegment.label}
+                    </b>
+                    <span className="block text-[11px] leading-snug text-[#546175] mt-0.5">
+                      {activeSegment.preview}
+                    </span>
+                  </span>
                 </motion.div>
               </AnimatePresence>
+            </div>
 
-              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                <b className="text-[12px] font-extrabold text-[#0B1D3A] mr-1">
-                  {data.contentCard.plusLabel}
-                </b>
-                {data.contentCard.plusTopics.map((topic) => (
-                  <span
-                    key={topic}
-                    className="px-2.5 py-1 rounded-full bg-[#F4F7FB] border border-[#DCE5F2] text-[11.5px] font-semibold text-[#0B1D3A] hover:border-[#C99A2E]/60 hover:bg-[#FBF5E7] transition-colors"
-                  >
-                    {topic}
+            <div>
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#64748B] mb-2">
+                Choose your property segment
+              </p>
+              <motion.ul
+                variants={sequence}
+                initial="hidden"
+                whileInView="visible"
+                viewport={IN_VIEW}
+                className="grid grid-cols-3 lg:grid-cols-6 gap-2"
+              >
+                {data.contentCard.segments.map((seg, idx) => {
+                  const Icon = SEGMENT_ICONS[seg.key];
+                  const isActive = activeSegIdx === idx;
+                  return (
+                    <motion.li key={seg.key} variants={reveal} className="min-w-0">
+                      <button
+                        type="button"
+                        onClick={() => setActiveSegIdx(idx)}
+                        className={`relative w-full min-h-[70px] flex flex-col items-center justify-center gap-1.5 px-1.5 py-2 rounded-[4px] border text-center transition-all duration-300 cursor-pointer group ${
+                          isActive
+                            ? "border-[#C99A2E] bg-[#FBF5E7]/75 shadow-[0_8px_18px_-8px_rgba(201,154,46,0.3)]"
+                            : "bg-[#F8FAFD] border-[#E6ECF5] hover:bg-white hover:border-[#0B1D3A]/20"
+                        }`}
+                      >
+                        <span
+                          className="relative z-10 w-8 h-8 shrink-0 rounded-[4px] inline-flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-105"
+                          style={{
+                            background: seg.gradient,
+                            boxShadow: `0 5px 12px -5px ${seg.glow}`,
+                          }}
+                        >
+                          <Icon sx={{ fontSize: 17 }} />
+                        </span>
+                        <b className="relative z-10 text-[9px] font-bold text-[#0B1D3A] leading-tight">
+                          {seg.label}
+                        </b>
+                      </button>
+                    </motion.li>
+                  );
+                })}
+              </motion.ul>
+
+              <div className="mt-4 pt-3 border-t border-[#E6ECF5]">
+                <div className="flex items-center justify-between gap-3 mb-2">
+                  <p className="text-[11px] font-extrabold text-[#8A5A00]">
+                    {data.contentCard.funnelLabel}
+                  </p>
+                  <span className="text-[9px] font-bold text-[#64748B] whitespace-nowrap">
+                    {String(activeStageIdx + 1).padStart(2, "0")} / {String(data.contentCard.funnelStages.length).padStart(2, "0")}
                   </span>
-                ))}
+                </div>
+
+                <ol className="grid grid-cols-7 gap-0.5">
+                {data.contentCard.funnelStages.map((stage, i) => {
+                  const selected = activeStageIdx === i;
+                  return (
+                    <li key={i} className="min-w-0">
+                      <button
+                        type="button"
+                        onMouseEnter={() => setActiveStageIdx(i)}
+                        onFocus={() => setActiveStageIdx(i)}
+                        onClick={() => setActiveStageIdx(i)}
+                        style={{
+                          backgroundColor: stage.color,
+                          clipPath: stage.clipPath,
+                        }}
+                        className={`w-full min-h-[58px] flex flex-col items-center justify-center text-center px-1 py-1.5 text-white transition-all duration-300 cursor-pointer ${
+                          selected
+                            ? "brightness-110 -translate-y-0.5 drop-shadow-md"
+                            : "opacity-90 hover:opacity-100"
+                        }`}
+                      >
+                        <span className="text-[8px] font-black opacity-70">
+                          0{i + 1}
+                        </span>
+                        <span className="text-[9px] font-bold leading-tight">
+                          {stage.label}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+                </ol>
+
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeStageIdx}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -3 }}
+                    transition={{ duration: 0.16 }}
+                    className="mt-2 text-[10px] leading-snug text-[#64748B]"
+                  >
+                    <b className="text-[#0B1D3A]">{activeStage.label}: </b>
+                    {activeStage.tip}
+                  </motion.div>
+                </AnimatePresence>
+
+                <div className="flex flex-wrap items-center gap-1 mt-2">
+                  <b className="text-[9px] font-extrabold text-[#64748B] mr-1">
+                  {data.contentCard.plusLabel}
+                  </b>
+                  {data.contentCard.plusTopics.map((topic) => (
+                    <span
+                      key={topic}
+                      className="px-2 py-0.5 rounded-full bg-[#F4F7FB] border border-[#DCE5F2] text-[9px] font-semibold text-[#0B1D3A] hover:border-[#C99A2E]/60 hover:bg-[#FBF5E7] transition-colors"
+                    >
+                      {topic}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </motion.div>
 
                                                                                      
-        <div className="grid grid-cols-1 xl:grid-cols-[1.18fr_0.92fr] gap-6 mt-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.18fr_0.92fr] gap-6 mt-6 items-stretch">
                                                           
           <motion.div
             variants={revealScale}
@@ -248,6 +262,14 @@ export default function Desktop() {
             className="rounded-[4px] p-6 lg:p-7 text-white flex flex-col justify-between relative overflow-hidden shadow-[0_22px_54px_-14px_rgba(7,26,73,0.48)] border border-white/15"
             style={{ background: BG_NAVY }}
           >
+            <div className="flex items-center gap-2 mb-2 relative z-10">
+              <span className="inline-flex w-6 h-6 items-center justify-center rounded-[4px] bg-[#E4C46A]/15 border border-[#E4C46A]/30 text-[#E4C46A]">
+                <BoltRoundedIcon sx={{ fontSize: 13 }} />
+              </span>
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#E4C46A]">
+                {data.toolsCard.kicker}
+              </span>
+            </div>
             <h3 className="text-[22px] lg:text-[24px] font-extrabold text-white leading-[1.18] tracking-[-0.025em] mb-5 relative z-10">
               {data.toolsCard.title}
             </h3>
@@ -433,12 +455,20 @@ export default function Desktop() {
             viewport={IN_VIEW}
             className="relative rounded-[4px] bg-white border border-[#DCE5F2] hover:border-[#C99A2E]/45 shadow-[0_16px_42px_-12px_rgba(11,29,58,0.1)] transition-all p-6 lg:p-7 flex flex-col justify-between overflow-hidden"
           >
+            <div className="flex items-center gap-2 mb-2">
+              <span className="inline-flex w-6 h-6 items-center justify-center rounded-[4px] bg-[#FBF5E7] text-[#8A5A00]">
+                <VerifiedRoundedIcon sx={{ fontSize: 14 }} />
+              </span>
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#8A5A00]">
+                {data.expertsCard.kicker}
+              </span>
+            </div>
             <h3 className="text-[22px] lg:text-[24px] font-extrabold text-[#0B1D3A] leading-[1.18] tracking-[-0.025em] mb-5">
               {data.expertsCard.title}
             </h3>
 
             <div className="flex flex-col gap-3 flex-1 justify-between">
-              {data.expertsCard.items.map((item, idx) => (
+              {data.expertsCard.items.map((item) => (
                 <TiltCard
                   key={item.variant}
                   max={3}
@@ -464,12 +494,6 @@ export default function Desktop() {
                       </p>
                     </div>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    className="text-[28px] font-black text-[#0B1D3A]/[0.06] select-none shrink-0"
-                  >
-                    0{idx + 1}
-                  </span>
                 </TiltCard>
               ))}
             </div>
@@ -482,18 +506,12 @@ export default function Desktop() {
           initial="hidden"
           whileInView="visible"
           viewport={IN_VIEW}
-          className="mt-6"
+          className="mt-6 pt-4 border-t border-[#DCE5F2] text-center"
         >
-          <ConicFrame
-            radius={4}
-            duration={7}
-            innerClassName="bg-white px-5 py-3.5 flex items-center justify-center gap-2.5 text-center shadow-[0_8px_24px_-8px_rgba(11,29,58,0.08)]"
-          >
-            <VerifiedRoundedIcon sx={{ fontSize: 22, color: "#C99A2E" }} />
-            <p className="text-[18px] lg:text-[21px] font-extrabold text-[#0B1D3A] tracking-[-0.02em] leading-snug">
-              {data.closingLine}
-            </p>
-          </ConicFrame>
+          <span className="block w-9 h-[2px] mx-auto mb-3 bg-[#C99A2E]" />
+          <p className="text-[18px] lg:text-[21px] font-extrabold text-[#0B1D3A] tracking-[-0.02em] leading-snug">
+            {data.closingLine}
+          </p>
         </motion.div>
       </div>
     </section>

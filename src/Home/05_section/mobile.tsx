@@ -152,9 +152,9 @@ export default function Mobile() {
             </div>
           </motion.div>
 
-          <div className="flex flex-col flex-wrap gap-x-6 gap-y-8">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-8">
             {data.footerGroups.map((group, gIdx) => (
-              <motion.div key={gIdx} variants={itemVariants} className="flex flex-col min-w-[140px] flex-1">
+              <motion.div key={gIdx} variants={itemVariants} className="flex min-w-0 flex-col">
                 <h4 className="text-[16px] font-serif mb-4 tracking-wide" style={{ color: "#E2C068" }}>
                   {group.title}
                 </h4>
@@ -166,7 +166,7 @@ export default function Mobile() {
                         key={idx}
                         onClick={() => handleNavigation(link.path)}
                         whileTap={{ scale: 0.98, x: 2 }}
-                        className="relative group text-left text-[13.5px] font-medium cursor-pointer w-fit"
+                        className="relative group max-w-full text-left text-[13.5px] font-medium cursor-pointer w-fit"
                       >
                         <span
                           className={`relative z-10 transition-all duration-300 ${
@@ -200,8 +200,8 @@ export default function Mobile() {
           className="w-full relative z-10 mt-8"
         >
           <div className="fare-gold-divider w-full mb-5" />
-          <div className="flex flex-col items-center gap-2">
-            <span className="text-[12px] font-medium text-white/35 text-center">
+          <div className="flex flex-col items-start gap-2">
+            <span className="text-[12px] font-medium text-white/35 text-left">
               {data.copyright.replace("{year}", new Date().getFullYear().toString())}
             </span>
           </div>
