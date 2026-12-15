@@ -1,15 +1,17 @@
 import HubRoundedIcon from "@mui/icons-material/HubRounded";
+import { motion, useReducedMotion } from "motion/react";
 import { useLanguage } from "../../context/LanguageContext";
 import logoTrimmed from "../../Components/FARE_Logo/SVG/Primary Logo Trimmed.svg";
 import { FARE_LINKS } from "../common/types";
 import { EcosystemCardSceneSvg } from "../common/illustrations";
 import { AccentHairline, HoverArrow, SectionHeading } from "../common/primitives";
-import { BG_SOFT } from "../common/tokens";
+import { BG_SOFT, IN_VIEW } from "../common/tokens";
 import { getData } from "./data";
 
 export default function Mobile() {
   const { language } = useLanguage();
   const data = getData(language);
+  const reduce = useReducedMotion();
   const orderedCards = [...data.cards].sort(
     (a, b) => a.mobileOrder - b.mobileOrder
   );
@@ -31,77 +33,197 @@ export default function Mobile() {
       />
 
                                      
-      <div className="flex flex-col items-center mb-6">
-        <div
-          className="w-[152px] h-[92px] rounded-[4px] border-[2px] border-[#C99A2E] flex items-center justify-center my-1 shadow-[0_14px_30px_-8px_rgba(7,26,73,0.4)]"
-          style={{
-            background:
-              "radial-gradient(circle at 35% 30%, #16316A 0%, #0B1D3A 58%, #071A49 100%)",
-          }}
+      <div className="flex flex-col items-center">
+        <motion.div
+          initial={reduce ? false : { scale: 0.92, opacity: 0 }}
+          whileInView={reduce ? undefined : { scale: 1, opacity: 1 }}
+          viewport={IN_VIEW}
+          transition={{ type: "spring", stiffness: 160, damping: 20 }}
+          className="relative w-[152px] h-[92px] z-10"
         >
-          <img
-            src={logoTrimmed}
-            alt="FARE"
-            className="w-[98px] h-auto brightness-0 invert"
-          />
-        </div>
-
-        <div className="flex flex-wrap justify-center gap-1.5 mt-3">
-          {data.connectors.map((label, idx) => (
-            <span
-              key={idx}
-              className="px-2.5 py-1 rounded-full bg-white border border-[#C99A2E]/40 text-[#8A5A00] text-[11px] font-bold"
-            >
-              {label.text}
-            </span>
-          ))}
-        </div>
-      </div>
-
-                                              
-      <div className="flex flex-col gap-3.5">
-        {orderedCards.map((card) => (
-          <article
-            key={card.id}
-            id={card.id}
-            className="relative bg-white border border-[#DCE5F2] rounded-[4px] overflow-hidden shadow-[0_12px_28px_-8px_rgba(11,29,58,0.11)] scroll-mt-[110px]"
-          >
-            <AccentHairline />
-            <div
-              className="w-full h-[96px] overflow-hidden flex items-center border-b border-[#E6ECF5]"
+          {!reduce && (
+            <>
+              <span
+                aria-hidden="true"
+                className="h3-hub-radar absolute inset-0 rounded-[4px] border border-[#C99A2E]/60 pointer-events-none"
+              />
+              <span
+                aria-hidden="true"
+                className="h3-hub-radar absolute inset-0 rounded-[4px] border border-[#C99A2E]/40 pointer-events-none"
+                style={{ animationDelay: "1.8s" }}
+              />
+            </>
+          )}
+          <div className="relative w-full h-full rounded-[4px] p-[2px] shadow-[0_14px_30px_-8px_rgba(7,26,73,0.4)] overflow-hidden">
+            <motion.div
+              aria-hidden="true"
+              animate={reduce ? undefined : { rotate: 360 }}
+              transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+              className="absolute -inset-[80%]"
               style={{
                 background:
-                  "radial-gradient(circle at 25% 20%, rgba(201,154,46,0.16), transparent 55%), linear-gradient(135deg, #071A49 0%, #0B1D3A 55%, #0D2654 100%)",
+                  "conic-gradient(from 0deg, transparent 0 55%, #C99A2E 78%, #F3D98B 88%, transparent 100%)",
+              }}
+            />
+            <div
+              className="relative w-full h-full rounded-[4px] flex items-center justify-center"
+              style={{
+                background:
+                  "radial-gradient(circle at 35% 30%, #16316A 0%, #0B1D3A 58%, #071A49 100%)",
               }}
             >
-              <EcosystemCardSceneSvg
-                role={card.id}
-                className="w-full h-full object-contain"
+              <motion.img
+                src={logoTrimmed}
+                alt="FARE"
+                animate={reduce ? undefined : { scale: [1, 1.03, 1] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="w-[98px] h-auto brightness-0 invert"
               />
             </div>
+          </div>
+        </motion.div>
 
-            <div className="p-4">
-              <h3 className="text-[17.5px] font-extrabold text-[#0B1D3A] leading-tight">
-                {card.title}
-              </h3>
-              <p className="text-[13px] font-medium text-[#546175] leading-relaxed mt-1 mb-3">
-                {card.description}
-              </p>
+        <svg
+          className="w-full h-8 pointer-events-none"
+          viewBox="0 0 360 32"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M180 0 V9 C180 22 8 14 8 32"
+            fill="none"
+            stroke="#CBD5E1"
+            strokeWidth="2"
+          />
+          {!reduce && (
+            <>
+              <path
+                d="M180 0 V9 C180 22 8 14 8 32"
+                fill="none"
+                stroke="#C99A2E"
+                strokeWidth="2"
+                className="h3-flow"
+                opacity="0.9"
+              />
+              <circle r="3.5" fill="#C99A2E">
+                <animateMotion
+                  dur="2.8s"
+                  repeatCount="indefinite"
+                  path="M180 0 V9 C180 22 8 14 8 32"
+                />
+              </circle>
+            </>
+          )}
+        </svg>
+      </div>
 
-              <div className="mt-3 flex justify-end">
-                <a
-                  href={FARE_LINKS[card.id]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group w-fit inline-flex items-center justify-center gap-1.5 h-[38px] px-4 rounded-[4px] bg-gradient-to-br from-[#16316A] to-[#0B1D3A] text-white font-semibold text-[12.5px] whitespace-nowrap shadow-xs"
+
+      <div className="relative">
+        <svg
+          className="absolute left-[4px] top-0 bottom-0 w-2 h-full pointer-events-none"
+          viewBox="0 0 8 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M4 0 V100" fill="none" stroke="#CBD5E1" strokeWidth="2" />
+          {!reduce && (
+            <>
+              <path
+                d="M4 0 V100"
+                fill="none"
+                stroke="#C99A2E"
+                strokeWidth="2"
+                className="h3-flow"
+                opacity="0.9"
+              />
+              <circle r="3" fill="#C99A2E">
+                <animateMotion
+                  dur="5s"
+                  repeatCount="indefinite"
+                  path="M4 0 V100"
+                />
+              </circle>
+            </>
+          )}
+        </svg>
+        <div className="relative flex flex-col gap-5 pl-7">
+        {orderedCards.map((card, idx) => (
+          <div key={card.id} className="relative">
+            <div className="relative flex min-h-6 flex-wrap items-center gap-1.5 mb-2">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[25px] top-1/2 w-2.5 h-2.5 -translate-y-1/2 rounded-full bg-[#C99A2E] border-2 border-white shadow-[0_0_0_1px_rgba(201,154,46,0.5)]"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute -left-[17px] top-1/2 h-[2px] w-[17px] -translate-y-1/2 bg-[#C99A2E]/70"
+              />
+              {card.connectedLabels.map((labelIdx) => (
+                <motion.span
+                  key={labelIdx}
+                  initial={reduce ? false : { opacity: 0, x: -8 }}
+                  whileInView={reduce ? undefined : { opacity: 1, x: 0 }}
+                  viewport={IN_VIEW}
+                  transition={{ duration: 0.35, delay: idx * 0.08 }}
+                  className="relative z-10 rounded-full border border-[#C99A2E]/45 bg-white px-2.5 py-1 text-[10px] font-bold text-[#8A5A00] shadow-xs"
                 >
-                  <span>{card.primaryCta}</span>
-                  <HoverArrow size={14} />
-                </a>
-              </div>
+                  {data.connectors[labelIdx]?.text}
+                </motion.span>
+              ))}
             </div>
-          </article>
+            <motion.article
+              id={card.id}
+              initial={reduce ? false : { opacity: 0, y: 24 }}
+              whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+              viewport={IN_VIEW}
+              whileHover={reduce ? undefined : { y: -4 }}
+              whileTap={reduce ? undefined : { scale: 0.99 }}
+              transition={{
+                type: "spring",
+                stiffness: 160,
+                damping: 20,
+                delay: idx * 0.08,
+              }}
+              className="relative bg-white border border-[#DCE5F2] hover:border-[#C99A2E] rounded-[4px] overflow-hidden shadow-[0_12px_28px_-8px_rgba(11,29,58,0.11)] hover:shadow-[0_22px_48px_-12px_rgba(201,154,46,0.32)] scroll-mt-[110px] transition-all duration-300"
+            >
+              <AccentHairline />
+              <div
+                className="w-full h-[96px] overflow-hidden flex items-center border-b border-[#E6ECF5]"
+                style={{
+                  background:
+                    "radial-gradient(circle at 25% 20%, rgba(201,154,46,0.16), transparent 55%), linear-gradient(135deg, #071A49 0%, #0B1D3A 55%, #0D2654 100%)",
+                }}
+              >
+                <EcosystemCardSceneSvg
+                  role={card.id}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+
+              <div className="p-4">
+                <h3 className="text-[17.5px] font-extrabold text-[#0B1D3A] leading-tight">
+                  {card.title}
+                </h3>
+                <p className="text-[13px] font-medium text-[#546175] leading-relaxed mt-1 mb-3">
+                  {card.description}
+                </p>
+
+                <div className="mt-3 flex justify-end">
+                  <a
+                    href={FARE_LINKS[card.id]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group w-fit inline-flex items-center justify-center gap-1.5 h-[38px] px-4 rounded-[4px] bg-gradient-to-br from-[#16316A] to-[#0B1D3A] text-white font-semibold text-[12.5px] whitespace-nowrap shadow-xs"
+                  >
+                    <span>{card.primaryCta}</span>
+                    <HoverArrow size={14} />
+                  </a>
+                </div>
+              </div>
+            </motion.article>
+          </div>
         ))}
+        </div>
       </div>
     </section>
   );

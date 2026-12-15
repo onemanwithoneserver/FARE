@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
 import WorkspacePremiumRoundedIcon from "@mui/icons-material/WorkspacePremiumRounded";
@@ -20,6 +20,7 @@ import { getData } from "./data";
 export default function Mobile() {
   const { language } = useLanguage();
   const data = getData(language);
+  const reduce = useReducedMotion();
   const [selectedQuizIdx, setSelectedQuizIdx] = useState<number>(
     data.floatingQuiz.correctIndex
   );
@@ -96,12 +97,25 @@ export default function Mobile() {
         </motion.div>
 
                                                                         
-        <div className="relative w-full max-w-[360px] mx-auto mt-6">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="relative w-full max-w-[360px] mx-auto mt-6 pb-14"
+        >
           <HeroTowersSvg language={language} className="w-full h-auto block" />
 
                                           
-          <div className="absolute left-0 bottom-[2%] w-[46%] bg-white rounded-[4px] border border-[#DCE5F2] shadow-[0_12px_26px_-4px_rgba(11,29,58,0.18)] p-2.5 z-20">
-            <div className="flex items-center justify-between mb-1">
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            transition={{
+              opacity: { delay: 0.25, duration: 0.45 },
+              y: { delay: 0.7, duration: 5.2, repeat: Infinity, ease: "easeInOut" },
+            }}
+            className="absolute left-0 bottom-0 w-[46%] bg-white rounded-[4px] border border-[#DCE5F2] shadow-[0_12px_26px_-4px_rgba(11,29,58,0.18)] p-3 z-20"
+          >
+            <div className="flex items-center justify-between mb-1.5">
               <span className="px-1.5 py-0.5 rounded-[2px] bg-[#EEF4FF] text-[#1D4ED8] text-[8px] font-extrabold tracking-[0.1em] uppercase">
                 {data.floatingQuiz.label}
               </span>
@@ -110,7 +124,7 @@ export default function Mobile() {
             <p className="font-extrabold text-[9.5px] leading-tight text-[#0B1D3A]">
               {data.floatingQuiz.question}
             </p>
-            <div className="flex gap-1 mt-1.5">
+            <div className="flex gap-1.5 mt-2">
               {data.floatingQuiz.options.map((opt, idx) => {
                 const chosen = selectedQuizIdx === idx;
                 const right = idx === data.floatingQuiz.correctIndex;
@@ -134,7 +148,7 @@ export default function Mobile() {
               })}
             </div>
             <p
-              className={`mt-1 text-[8px] font-bold leading-tight ${
+              className={`mt-1.5 text-[8px] font-bold leading-tight ${
                 isQuizCorrect ? "text-[#047857]" : "text-[#BE123C]"
               }`}
             >
@@ -142,10 +156,16 @@ export default function Mobile() {
                 ? data.floatingQuiz.correctFeedback
                 : data.floatingQuiz.wrongFeedback}
             </p>
-          </div>
+          </motion.div>
 
                                              
-          <div
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            transition={{
+              opacity: { delay: 0.38, duration: 0.45 },
+              y: { delay: 1.4, duration: 5.8, repeat: Infinity, ease: "easeInOut" },
+            }}
             onClick={() =>
               setChatIdx((prev) => (prev + 1) % data.floatingChats.length)
             }
@@ -157,7 +177,7 @@ export default function Mobile() {
                 setChatIdx((prev) => (prev + 1) % data.floatingChats.length);
               }
             }}
-            className="absolute left-[28%] top-[56%] w-[44%] bg-white rounded-[4px] border border-[#E6ECF5] shadow-[0_10px_24px_-4px_rgba(11,29,58,0.16)] p-1.5 z-20 cursor-pointer"
+            className="absolute left-0 top-[2%] w-[40%] bg-white rounded-[4px] border border-[#E6ECF5] shadow-[0_10px_24px_-4px_rgba(11,29,58,0.16)] p-1.5 z-20 cursor-pointer"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -165,6 +185,7 @@ export default function Mobile() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
+                transition={{ duration: 0.18 }}
                 className="flex flex-col gap-1.5 px-1"
               >
                 <MessageBubble
@@ -185,10 +206,18 @@ export default function Mobile() {
                 </MessageBubble>
               </motion.div>
             </AnimatePresence>
-          </div>
+          </motion.div>
 
                                                 
-          <div className="absolute right-[2%] top-[39%] w-[40%] bg-white rounded-[4px] border border-[#E6ECF5] shadow-[0_10px_24px_-4px_rgba(11,29,58,0.16)] px-2 py-1.5 z-20">
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            transition={{
+              opacity: { delay: 0.5, duration: 0.45 },
+              y: { delay: 2.1, duration: 6.2, repeat: Infinity, ease: "easeInOut" },
+            }}
+            className="absolute right-[2%] top-[52%] w-[40%] bg-white rounded-[4px] border border-[#E6ECF5] shadow-[0_10px_24px_-4px_rgba(11,29,58,0.16)] px-2 py-1.5 z-20"
+          >
             <div className="flex items-center gap-0.5 font-extrabold text-[9.5px] text-[#0B1D3A]">
               <span>{data.floatingApplication.title}</span>
               <CheckRoundedIcon sx={{ fontSize: 11 }} />
@@ -196,8 +225,8 @@ export default function Mobile() {
             <p className="text-[9px] font-medium text-[#475569] leading-tight mt-0.5">
               {data.floatingApplication.subtitle}
             </p>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </motion.div>
     </section>
   );

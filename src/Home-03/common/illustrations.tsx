@@ -579,28 +579,28 @@ export function EcosystemLinesSvg({
   }> = [
     {
       role: "companies",
-      d: "M352 175 L430 175 L482 228",
+      d: "M482 228 L430 175 L352 175",
       dur: "2.8s",
       delay: "0s",
       anchor: [352, 175],
     },
     {
       role: "trainers",
-      d: "M352 377 L430 377 L482 324",
+      d: "M482 324 L430 377 L352 377",
       dur: "2.8s",
       delay: "0.7s",
       anchor: [352, 377],
     },
     {
       role: "professionals",
-      d: "M788 175 L710 175 L658 228",
+      d: "M658 228 L710 175 L788 175",
       dur: "2.8s",
       delay: "0.35s",
       anchor: [788, 175],
     },
     {
       role: "experts",
-      d: "M788 377 L710 377 L658 324",
+      d: "M658 324 L710 377 L788 377",
       dur: "2.8s",
       delay: "1.05s",
       anchor: [788, 377],
@@ -635,7 +635,15 @@ export function EcosystemLinesSvg({
           strokeWidth="2"
         />
         <path
-          d="M352 74 L788 74"
+          d="M352 74 L570 74"
+          fill="none"
+          stroke="#C99A2E"
+          strokeWidth="2.2"
+          className="h3-flow"
+          opacity="0.85"
+        />
+        <path
+          d="M788 74 L570 74"
           fill="none"
           stroke="#C99A2E"
           strokeWidth="2.2"
@@ -646,7 +654,15 @@ export function EcosystemLinesSvg({
           <animateMotion
             dur="3.6s"
             repeatCount="indefinite"
-            path="M352 74 L788 74"
+            path="M352 74 L570 74"
+          />
+        </circle>
+        <circle r="3.5" fill="#C99A2E">
+          <animateMotion
+            dur="3.6s"
+            begin="1.8s"
+            repeatCount="indefinite"
+            path="M788 74 L570 74"
           />
         </circle>
       </g>
@@ -660,18 +676,34 @@ export function EcosystemLinesSvg({
           strokeWidth="2"
         />
         <path
-          d="M352 478 L788 478"
+          d="M352 478 L570 478"
           fill="none"
           stroke="#C99A2E"
           strokeWidth="2.2"
-          className="h3-flow-reverse"
+          className="h3-flow"
+          opacity="0.85"
+        />
+        <path
+          d="M788 478 L570 478"
+          fill="none"
+          stroke="#C99A2E"
+          strokeWidth="2.2"
+          className="h3-flow"
           opacity="0.85"
         />
         <circle r="3.5" fill="#C99A2E">
           <animateMotion
             dur="3.6s"
             repeatCount="indefinite"
-            path="M788 478 L352 478"
+            path="M352 478 L570 478"
+          />
+        </circle>
+        <circle r="3.5" fill="#C99A2E">
+          <animateMotion
+            dur="3.6s"
+            begin="1.8s"
+            repeatCount="indefinite"
+            path="M788 478 L570 478"
           />
         </circle>
       </g>
@@ -685,6 +717,35 @@ export function EcosystemLinesSvg({
           strokeWidth="2"
           opacity="0.7"
         />
+        <path
+          d="M176 242 L176 276"
+          fill="none"
+          stroke="#C99A2E"
+          strokeWidth="2"
+          className="h3-flow"
+        />
+        <path
+          d="M176 310 L176 276"
+          fill="none"
+          stroke="#C99A2E"
+          strokeWidth="2"
+          className="h3-flow"
+        />
+        <circle r="3" fill="#C99A2E">
+          <animateMotion
+            dur="1.8s"
+            repeatCount="indefinite"
+            path="M176 242 L176 276"
+          />
+        </circle>
+        <circle r="3" fill="#C99A2E">
+          <animateMotion
+            dur="1.8s"
+            begin="0.9s"
+            repeatCount="indefinite"
+            path="M176 310 L176 276"
+          />
+        </circle>
       </g>
 
                                                                      
@@ -696,6 +757,35 @@ export function EcosystemLinesSvg({
           strokeWidth="2"
           opacity="0.7"
         />
+        <path
+          d="M964 242 L964 276"
+          fill="none"
+          stroke="#C99A2E"
+          strokeWidth="2"
+          className="h3-flow"
+        />
+        <path
+          d="M964 310 L964 276"
+          fill="none"
+          stroke="#C99A2E"
+          strokeWidth="2"
+          className="h3-flow"
+        />
+        <circle r="3" fill="#C99A2E">
+          <animateMotion
+            dur="1.8s"
+            repeatCount="indefinite"
+            path="M964 242 L964 276"
+          />
+        </circle>
+        <circle r="3" fill="#C99A2E">
+          <animateMotion
+            dur="1.8s"
+            begin="0.9s"
+            repeatCount="indefinite"
+            path="M964 310 L964 276"
+          />
+        </circle>
       </g>
 
                                                                 

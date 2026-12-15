@@ -108,7 +108,7 @@ export default function Desktop() {
           initial={reduce ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-[660px] ml-auto self-end"
+          className="relative w-full max-w-[640px] ml-auto self-end"
         >
           <HeroTowersSvg
             language={language}
@@ -123,7 +123,7 @@ export default function Desktop() {
               opacity: { delay: 0.25, duration: 0.45 },
               y: { delay: 0.7, duration: 5.2, repeat: Infinity, ease: "easeInOut" },
             }}
-            className="absolute left-[0%] bottom-[2%] w-[31%] min-w-[180px] max-w-[214px] bg-white text-[#0B1D3A] rounded-[4px] border border-[#DCE5F2] shadow-[0_16px_38px_-6px_rgba(11,29,58,0.18)] p-3 z-20"
+            className="absolute left-[0%] bottom-[2%] w-[31%] min-w-[180px] max-w-[214px] bg-white text-[#0B1D3A] rounded-[4px] border border-[#DCE5F2] shadow-[0_16px_38px_-6px_rgba(11,29,58,0.18)] p-2 z-20"
           >
             <div className="flex items-center justify-between gap-2 mb-1.5">
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] bg-[#EEF4FF] text-[#1D4ED8] text-[9.5px] font-extrabold tracking-[0.12em] uppercase">
