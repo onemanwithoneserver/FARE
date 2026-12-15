@@ -7,72 +7,13 @@ import {
   X,
   Search,
   ArrowRight,
+  ChevronDown,
   ChevronRight,
-  Plus,
-  Building2,
-  MapPin,
-  GraduationCap,
-  Briefcase,
-  Home as HomeIcon,
-  RefreshCw,
   Globe,
-  BookOpen,
-  Target,
-  Video,
   Check,
-  UserCheck,
 } from "lucide-react";
 import logo from "../../Components/FARE_Logo/SVG/Primary Logo.svg";
 import { getData } from "./data";
-
-const subIconMap: Record<string, React.ElementType> = {
-  "Knowledge Bank": BookOpen,
-  "నాలెడ్జ్ బ్యాంక్": BookOpen,
-  "Mocks": Target,
-  "మాక్స్": Target,
-  "Live Mocks": Video,
-  "లైవ్ మాక్స్": Video,
-  "Choose Your Expert": UserCheck,
-  "నిపుణుడిని ఎంచుకోండి": UserCheck,
-  "Residential & Commercial": Building2,
-  "రెసిడెన్షియల్ & కమర్షియల్": Building2,
-  "Open Plots": MapPin,
-  "ఓపెన్ ప్లాట్స్": MapPin,
-  "Students & Freshers": GraduationCap,
-  "విద్యార్థులు & ఫ్రెషర్స్": GraduationCap,
-  Employees: Briefcase,
-  ఉద్యోగులు: Briefcase,
-  "Freelancers - Open Plot": MapPin,
-  "ఫ్రీలాన్సర్లు - ఓపెన్ ప్లాట్": MapPin,
-  "Freelancers - Residential": HomeIcon,
-  "ఫ్రీలాన్సర్లు - రెసిడెన్షియల్": HomeIcon,
-  "Career Switchers": RefreshCw,
-  "కెరీర్ స్విచ్చర్స్": RefreshCw,
-};
-const subColorMap: Record<string, string> = {
-  "Knowledge Bank": "#60A5FA",
-  "నాలెడ్జ్ బ్యాంక్": "#60A5FA",
-  "Mocks": "#F472B6",
-  "మాక్స్": "#F472B6",
-  "Live Mocks": "#38BDF8",
-  "లైవ్ మాక్స్": "#38BDF8",
-  "Choose Your Expert": "#F59E0B",
-  "నిపుణుడిని ఎంచుకోండి": "#F59E0B",
-  "Residential & Commercial": "#34D399",
-  "రెసిడెన్షియల్ & కమర్షియల్": "#34D399",
-  "Open Plots": "#E2C068",
-  "ఓపెన్ ప్లాట్స్": "#E2C068",
-  "Students & Freshers": "#E2C068",
-  "విద్యార్థులు & ఫ్రెషర్స్": "#E2C068",
-  Employees: "#60A5FA",
-  ఉద్యోగులు: "#60A5FA",
-  "Freelancers - Open Plot": "#34D399",
-  "ఫ్రీలాన్సర్లు - ఓపెన్ ప్లాట్": "#34D399",
-  "Freelancers - Residential": "#A78BFA",
-  "ఫ్రీలాన్సర్లు - రెసిడెన్షియల్": "#A78BFA",
-  "Career Switchers": "#F472B6",
-  "కెరీర్ స్విచ్చర్స్": "#F472B6",
-};
 export default function Mobile() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -185,128 +126,132 @@ export default function Mobile() {
                 }}
                 aria-label="Change language"
                 title="Change language / భాషను మార్చండి"
-                className={`px-2 py-1.5 transition-colors flex items-center gap-1 cursor-pointer ${isScrolled ? "text-white/80 hover:text-white hover:bg-white/10" : "text-[#0B1D3A]/80 hover:text-[#0B1D3A] hover:bg-[#0B1D3A]/[0.05]"} ${
+                className={`px-2 py-1.5 border transition-all duration-200 flex items-center gap-1 cursor-pointer ${
                   isLangDropdownOpen
-                    ? (isScrolled
-                        ? "bg-white text-[#0B1D3A]"
-                        : "bg-[#0B1D3A] text-white") + " shadow-xs rounded-[4px]"
+                    ? isScrolled
+                      ? "bg-white/15 border-[#C99A2E]/70 text-white shadow-xs"
+                      : "bg-[#0B1D3A] border-[#0B1D3A] text-white shadow-xs"
                     : isScrolled
-                      ? "rounded-full"
-                      : "rounded-[4px]"
-                }`}
+                      ? "border-white/15 text-white/85 hover:text-white hover:border-white/30 hover:bg-white/10"
+                      : "border-[#DCE5F2] text-[#0B1D3A]/85 hover:text-[#0B1D3A] hover:border-[#0B1D3A]/30 hover:bg-[#F5F8FD]"
+                } ${isScrolled ? "rounded-full" : "rounded-[4px]"}`}
               >
                 <Globe
-                  size={16}
+                  size={14}
+                  strokeWidth={2.1}
                   className={
                     isLangDropdownOpen
                       ? "text-[#E2C068]"
                       : isScrolled
-                        ? "text-white/70"
-                        : "text-[#0B1D3A]/70"
+                        ? "text-[#E2C068]"
+                        : "text-[#0B1D3A]/65"
                   }
                 />
-                <span className="text-[11px] font-bold uppercase">
+                <span className="text-[11px] font-bold uppercase tracking-wider">
                   {language === "te" ? "తెలుగు" : "EN"}
                 </span>
+                <ChevronDown
+                  size={11}
+                  strokeWidth={2.4}
+                  className={`transition-transform duration-200 ${
+                    isLangDropdownOpen
+                      ? "rotate-180 text-[#E2C068]"
+                      : isScrolled
+                        ? "text-white/50"
+                        : "text-[#0B1D3A]/50"
+                  }`}
+                />
               </button>
               <AnimatePresence>
                 {isLangDropdownOpen && (
                   <motion.div
-                    initial={{ opacity: 0, y: 6, scale: 0.95 }}
+                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.95 }}
-                    transition={{ duration: 0.15 }}
-                    className={`absolute top-[calc(100%+8px)] right-0 w-[155px] ${isScrolled ? "bg-[#0B1D3A]/95 border-white/10" : "bg-white/98 border-[#0B1D3A]/15"} backdrop-blur-xl border luxury-shadow-float rounded-[4px] p-1.5 z-[90] pointer-events-auto`}
+                    exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                    transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                    className={`absolute top-[calc(100%+10px)] right-0 w-[172px] rounded-[4px] border border-t-[2px] border-t-[#C99A2E] backdrop-blur-xl z-[90] pointer-events-auto overflow-visible ${
+                      isScrolled
+                        ? "bg-[#091834]/98 border-white/15 shadow-[0_20px_42px_-12px_rgba(3,9,24,0.75)]"
+                        : "bg-white border-[#DCE5F2] shadow-[0_18px_38px_-12px_rgba(11,29,58,0.18)]"
+                    }`}
                   >
                     <div
-                      className={`text-[9.5px] font-bold uppercase tracking-wider px-2 py-1 ${isScrolled ? "text-white/70" : "text-[#0B1D3A]/70"}`}
+                      className={`absolute -top-[6px] right-4 w-2.5 h-2.5 rotate-45 border-l-[2px] border-t-[2px] border-[#C99A2E] ${
+                        isScrolled ? "bg-[#091834]" : "bg-white"
+                      }`}
+                    />
+                    <div
+                      className={`flex items-center justify-between px-3 py-1.5 border-b ${
+                        isScrolled
+                          ? "border-white/10 bg-white/[0.03]"
+                          : "border-[#EEF3FA] bg-[#F8FAFD]"
+                      }`}
                     >
-                      {language === "te"
-                        ? "భాషను ఎంచుకోండి"
-                        : "Select Language"}
+                      <span
+                        className={`text-[9px] font-bold uppercase tracking-[0.14em] ${
+                          isScrolled ? "text-[#E2C068]" : "text-[#8B6D1F]"
+                        }`}
+                      >
+                        {language === "te"
+                          ? "భాషను ఎంచుకోండి"
+                          : "Select Language"}
+                      </span>
                     </div>
-                    <button
-                      onClick={() => {
-                        setLanguage("en");
-                        setIsLangDropdownOpen(false);
-                      }}
-                      className={`w-full flex items-center justify-between px-2.5 py-2 rounded-[4px] text-[12.5px] transition-all cursor-pointer ${
-                        language === "en"
-                          ? isScrolled
-                            ? "bg-white text-[#0B1D3A] font-bold shadow-xs"
-                            : "bg-[#0B1D3A] text-white font-bold shadow-xs"
-                          : isScrolled
-                            ? "text-white/90 hover:bg-white/10 font-medium"
-                            : "text-[#0B1D3A] hover:bg-[#F0F4FA] font-medium"
-                      }`}
-                    >
-                      <span className="flex items-center gap-2">
-                        <span
-                          className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-[4px] ${
-                            language === "en"
-                              ? isScrolled
-                                ? "bg-[#0B1D3A] text-white"
-                                : "bg-white/20 text-white"
-                              : isScrolled
-                                ? "bg-white/15 text-white"
-                                : "bg-[#0B1D3A]/10 text-[#0B1D3A]"
-                          }`}
-                        >
-                          EN
-                        </span>
-                        <span>English</span>
-                      </span>
-                      {language === "en" && (
-                        <Check
-                          size={13}
-                          strokeWidth={2.5}
-                          className={
-                            isScrolled ? "text-[#0B1D3A]" : "text-[#E2C068]"
-                          }
-                        />
-                      )}
-                    </button>
-                    <button
-                      onClick={() => {
-                        setLanguage("te");
-                        setIsLangDropdownOpen(false);
-                      }}
-                      className={`w-full flex items-center justify-between px-2.5 py-2 rounded-[4px] text-[12.5px] transition-all cursor-pointer mt-1 ${
-                        language === "te"
-                          ? isScrolled
-                            ? "bg-white text-[#0B1D3A] font-bold shadow-xs"
-                            : "bg-[#0B1D3A] text-white font-bold shadow-xs"
-                          : isScrolled
-                            ? "text-white/90 hover:bg-white/10 font-medium"
-                            : "text-[#0B1D3A] hover:bg-[#F0F4FA] font-medium"
-                      }`}
-                    >
-                      <span className="flex items-center gap-2">
-                        <span
-                          className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-[4px] ${
-                            language === "te"
-                              ? isScrolled
-                                ? "bg-[#0B1D3A] text-white"
-                                : "bg-white/20 text-white"
-                              : isScrolled
-                                ? "bg-white/15 text-white"
-                                : "bg-[#0B1D3A]/10 text-[#0B1D3A]"
-                          }`}
-                        >
-                          TE
-                        </span>
-                        <span>తెలుగు</span>
-                      </span>
-                      {language === "te" && (
-                        <Check
-                          size={13}
-                          strokeWidth={2.5}
-                          className={
-                            isScrolled ? "text-[#0B1D3A]" : "text-[#E2C068]"
-                          }
-                        />
-                      )}
-                    </button>
+                    <div className="p-1.5 flex flex-col gap-1">
+                      {(
+                        [
+                          { code: "en", badge: "EN", label: "English" },
+                          { code: "te", badge: "TE", label: "తెలుగు" },
+                        ] as const
+                      ).map((item) => {
+                        const isSelected = language === item.code;
+                        return (
+                          <button
+                            key={item.code}
+                            onClick={() => {
+                              setLanguage(item.code);
+                              setIsLangDropdownOpen(false);
+                            }}
+                            className={`relative w-full flex items-center justify-between px-2.5 py-2 rounded-[4px] border text-[12.5px] transition-all duration-150 cursor-pointer ${
+                              isSelected
+                                ? isScrolled
+                                  ? "bg-[#C99A2E]/15 border-[#C99A2E]/45 text-[#E2C068] font-bold"
+                                  : "bg-[#FDF8EC] border-[#C99A2E]/45 text-[#0B1D3A] font-bold"
+                                : isScrolled
+                                  ? "border-transparent text-white/85 hover:bg-white/[0.08] font-medium"
+                                  : "border-transparent text-[#0B1D3A]/85 hover:bg-[#F5F8FD] font-medium"
+                            }`}
+                          >
+                            {isSelected && (
+                              <span className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] bg-[#C99A2E] rounded-full" />
+                            )}
+                            <span className="flex items-center gap-2">
+                              <span
+                                className={`text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-[2px] ${
+                                  isSelected
+                                    ? "bg-[#C99A2E] text-[#0B1D3A]"
+                                    : isScrolled
+                                      ? "bg-white/10 text-white/80"
+                                      : "bg-[#0B1D3A]/[0.07] text-[#0B1D3A]"
+                                }`}
+                              >
+                                {item.badge}
+                              </span>
+                              <span>{item.label}</span>
+                            </span>
+                            {isSelected && (
+                              <Check
+                                size={13}
+                                strokeWidth={2.5}
+                                className={
+                                  isScrolled ? "text-[#E2C068]" : "text-[#8B6D1F]"
+                                }
+                              />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -394,30 +339,30 @@ export default function Mobile() {
                       return (
                         <div
                           key={idx}
-                          className="flex flex-col border-b border-white/10 pb-2"
+                          className="flex flex-col border-b border-white/10 pb-2.5"
                         >
                           <button
                             onClick={() =>
                               setOpenSubMenu(isSubOpen ? null : link.title)
                             }
                             className={`flex items-center justify-between text-[15px] font-bold py-2 w-full text-left cursor-pointer transition-colors ${
-                              isActive
-                                ? "text-[#C99A2E]"
-                                : "text-white hover:text-[#C99A2E]"
+                              isActive || isSubOpen
+                                ? "text-[#E2C068]"
+                                : "text-white hover:text-[#E2C068]"
                             }`}
                           >
                             <span>{link.title}</span>
                             <div
-                              className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${
+                              className={`w-7 h-7 rounded-[4px] border flex items-center justify-center transition-all duration-200 ${
                                 isSubOpen
-                                  ? "bg-[#C99A2E] text-[#0B1D3A]"
-                                  : "bg-white/10 text-white"
+                                  ? "bg-[#C99A2E] border-[#C99A2E] text-[#0B1D3A]"
+                                  : "bg-white/[0.06] border-white/15 text-white/80"
                               }`}
                             >
-                              <Plus
-                                size={16}
+                              <ChevronDown
+                                size={15}
                                 strokeWidth={2.5}
-                                className={`transition-transform duration-300 ${isSubOpen ? "rotate-45" : ""}`}
+                                className={`transition-transform duration-200 ${isSubOpen ? "rotate-180" : ""}`}
                               />
                             </div>
                           </button>
@@ -428,10 +373,10 @@ export default function Mobile() {
                                 animate={{ opacity: 1, height: "auto" }}
                                 exit={{ opacity: 0, height: 0 }}
                                 transition={{
-                                  duration: 0.22,
+                                  duration: 0.2,
                                   ease: [0.16, 1, 0.3, 1],
                                 }}
-                                className="overflow-hidden flex flex-col gap-1.5 pt-2 pb-1"
+                                className="overflow-hidden pl-2.5 ml-1 mt-1 border-l-2 border-[#C99A2E]/40 flex flex-col gap-1.5 py-1"
                               >
                                 {link.subItems?.map((sub, sIdx) => {
                                   const subRoute = getRouteForHref(
@@ -439,9 +384,6 @@ export default function Mobile() {
                                     sub.title,
                                   );
                                   const isSubActive = currentRoute === subRoute;
-                                  const SubIcon = subIconMap[sub.title] ?? MapPin;
-                                  const subColor = subColorMap[sub.title] ?? "#E2C068";
-                                  
                                   return (
                                     <a
                                       key={sIdx}
@@ -455,42 +397,34 @@ export default function Mobile() {
                                           behavior: "smooth",
                                         });
                                       }}
-                                      className={`flex items-center justify-between p-2.5 rounded-[4px] border transition-all cursor-pointer group ${
+                                      className={`relative flex items-center justify-between px-3 py-2.5 rounded-[4px] border transition-all duration-150 cursor-pointer group ${
                                         isSubActive
-                                          ? "bg-white/10 border-[#C99A2E]"
-                                          : "bg-[#040C1E] border-white/10 hover:bg-white/10"
+                                          ? "bg-[#C99A2E]/15 border-[#C99A2E]/50"
+                                          : "bg-[#07142C] border-white/10 hover:border-white/20 hover:bg-white/[0.08]"
                                       }`}
                                     >
-                                      <div className="flex items-center gap-2.5 min-w-0">
-                                        <div
-                                          className="w-8 h-8 rounded-[4px] flex items-center justify-center shrink-0 shadow-sm"
-                                          style={{
-                                            backgroundColor: `${subColor}33`,
-                                            color: subColor,
-                                          }}
-                                        >
-                                          <SubIcon size={16} strokeWidth={2.2} />
-                                        </div>
-                                        <span
-                                          className={`text-[13.5px] font-bold transition-colors truncate ${
-                                            isSubActive
-                                              ? "text-[#C99A2E]"
-                                              : "text-white"
-                                          }`}
-                                        >
-                                          {sub.title}
-                                        </span>
-                                      </div>
-                                      <span className="relative w-3.5 h-3.5 inline-flex items-center justify-center shrink-0 ml-1">
+                                      {isSubActive && (
+                                        <span className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] bg-[#C99A2E] rounded-full" />
+                                      )}
+                                      <span
+                                        className={`text-[13px] font-semibold transition-colors truncate ${
+                                          isSubActive
+                                            ? "text-[#E2C068] font-bold"
+                                            : "text-white/90 group-hover:text-white"
+                                        }`}
+                                      >
+                                        {sub.title}
+                                      </span>
+                                      <span className="relative w-5 h-5 rounded-[2px] inline-flex items-center justify-center shrink-0 ml-1 group-hover:bg-white/10">
                                         <ChevronRight
-                                          size={11}
-                                          strokeWidth={2.5}
-                                          className={`absolute transition-all duration-300 text-[#C99A2E] ${isSubActive ? 'opacity-0 translate-x-1' : 'opacity-100 translate-x-0 group-hover:opacity-0 group-hover:translate-x-1 group-active:opacity-0 group-active:translate-x-1'}`}
+                                          size={12}
+                                          strokeWidth={2.4}
+                                          className={`absolute transition-all duration-200 ${isSubActive ? "opacity-0 translate-x-1" : "text-white/45 opacity-100 translate-x-0 group-hover:opacity-0 group-hover:translate-x-1 group-active:opacity-0 group-active:translate-x-1"}`}
                                         />
                                         <ArrowRight
-                                          size={11}
-                                          strokeWidth={2.5}
-                                          className={`absolute transition-all duration-300 text-[#E2C068] ${isSubActive ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-active:opacity-100 group-active:translate-x-0'}`}
+                                          size={12}
+                                          strokeWidth={2.4}
+                                          className={`absolute transition-all duration-200 text-[#E2C068] ${isSubActive ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-active:opacity-100 group-active:translate-x-0"}`}
                                         />
                                       </span>
                                     </a>

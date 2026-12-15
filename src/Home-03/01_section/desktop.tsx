@@ -15,7 +15,7 @@ import {
   NavyButton,
   PointerGlowSection,
 } from "../common/primitives";
-import { reveal, sequence } from "../common/tokens";
+import { IN_VIEW, reveal, sequence } from "../common/tokens";
 import { getData } from "./data";
 
 export default function Desktop() {
@@ -49,7 +49,8 @@ export default function Desktop() {
         <motion.div
           variants={sequence}
           initial={reduce ? false : "hidden"}
-          animate="visible"
+          whileInView="visible"
+          viewport={IN_VIEW}
           className="self-center flex flex-col items-start text-left py-10 lg:py-16"
         >
           <div className="mb-4">
@@ -106,7 +107,8 @@ export default function Desktop() {
                                                                                 
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={IN_VIEW}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className="relative w-full max-w-[640px] ml-auto self-end"
         >
@@ -118,7 +120,8 @@ export default function Desktop() {
                                                        
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            viewport={IN_VIEW}
             transition={{
               opacity: { delay: 0.25, duration: 0.45 },
               y: { delay: 0.7, duration: 5.2, repeat: Infinity, ease: "easeInOut" },
@@ -173,7 +176,8 @@ export default function Desktop() {
                                                           
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            viewport={IN_VIEW}
             transition={{
               opacity: { delay: 0.38, duration: 0.45 },
               y: { delay: 1.4, duration: 5.8, repeat: Infinity, ease: "easeInOut" },
@@ -224,7 +228,8 @@ export default function Desktop() {
                                                       
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            viewport={IN_VIEW}
             transition={{
               opacity: { delay: 0.5, duration: 0.45 },
               y: { delay: 2.1, duration: 6.2, repeat: Infinity, ease: "easeInOut" },

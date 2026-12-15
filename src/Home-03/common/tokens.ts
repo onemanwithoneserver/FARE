@@ -40,7 +40,7 @@ export const revealScale: Variants = {
   },
 };
 
-export const IN_VIEW = { once: true, amount: 0.14 } as const;
+export const IN_VIEW = { once: false, amount: 0.12 } as const;
 
 export function useAutoStageCycle(
   length: number,

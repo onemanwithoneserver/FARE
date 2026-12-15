@@ -14,7 +14,7 @@ import {
   MessageBubble,
   NavyButton,
 } from "../common/primitives";
-import { reveal, sequence } from "../common/tokens";
+import { IN_VIEW, reveal, sequence } from "../common/tokens";
 import { getData } from "./data";
 
 export default function Mobile() {
@@ -42,8 +42,9 @@ export default function Mobile() {
 
       <motion.div
         variants={sequence}
-        initial="hidden"
-        animate="visible"
+        initial={reduce ? false : "hidden"}
+        whileInView="visible"
+        viewport={IN_VIEW}
         className="relative z-10 flex flex-col items-start text-left"
       >
         <div className="mb-3">
@@ -108,7 +109,8 @@ export default function Mobile() {
                                                                         
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={IN_VIEW}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className="relative w-full max-w-[360px] mx-auto mt-6 pb-14"
         >
@@ -117,7 +119,8 @@ export default function Mobile() {
                                           
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            viewport={IN_VIEW}
             transition={{
               opacity: { delay: 0.25, duration: 0.45 },
               y: { delay: 0.7, duration: 5.2, repeat: Infinity, ease: "easeInOut" },
@@ -170,7 +173,8 @@ export default function Mobile() {
                                              
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            viewport={IN_VIEW}
             transition={{
               opacity: { delay: 0.38, duration: 0.45 },
               y: { delay: 1.4, duration: 5.8, repeat: Infinity, ease: "easeInOut" },
@@ -220,7 +224,8 @@ export default function Mobile() {
                                                 
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            viewport={IN_VIEW}
             transition={{
               opacity: { delay: 0.5, duration: 0.45 },
               y: { delay: 2.1, duration: 6.2, repeat: Infinity, ease: "easeInOut" },

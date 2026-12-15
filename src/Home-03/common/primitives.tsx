@@ -111,7 +111,7 @@ export function GoldUnderline({
       style={{ width, transformOrigin: "left" }}
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
-      viewport={{ once: true }}
+      viewport={IN_VIEW}
       transition={{ delay, duration: 0.7, ease: "easeOut" }}
     />
   );
@@ -129,7 +129,7 @@ export function GoldBar({
       aria-hidden="true"
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
-      viewport={{ once: true }}
+      viewport={IN_VIEW}
       transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
       className={`block h-[2px] rounded-full bg-[#C99A2E] ${
         mobile ? "w-12" : "w-16"

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
 import QuestionAnswerRoundedIcon from "@mui/icons-material/QuestionAnswerRounded";
 import { useLanguage } from "../../context/LanguageContext";
@@ -13,12 +13,13 @@ import {
   GoldText,
   MessageBubble,
 } from "../common/primitives";
-import { BG_NAVY } from "../common/tokens";
+import { BG_NAVY, IN_VIEW, reveal, sequence } from "../common/tokens";
 import { getData } from "./data";
 
 export default function Mobile() {
   const { language } = useLanguage();
   const data = getData(language);
+  const reduce = useReducedMotion();
   const [qaIdx, setQaIdx] = useState(0);
   const activeQa = data.exchanges[qaIdx] || data.exchanges[0];
 
@@ -30,8 +31,14 @@ export default function Mobile() {
     >
       <AmbientBackdrop dark grid mobile arcs={false} />
 
-      <div className="relative z-10">
-        <div className="mb-3">
+      <motion.div
+        variants={sequence}
+        initial={reduce ? false : "hidden"}
+        whileInView="visible"
+        viewport={IN_VIEW}
+        className="relative z-10"
+      >
+        <motion.div variants={reveal} className="mb-3">
           <Eyebrow
             dark
             mobile
@@ -40,9 +47,10 @@ export default function Mobile() {
           >
             {data.eyebrow}
           </Eyebrow>
-        </div>
+        </motion.div>
 
-        <h2
+        <motion.h2
+          variants={reveal}
           className={`font-black text-white tracking-[-0.025em] ${
             language === "te"
               ? "text-[1.65rem] leading-[1.34]"
@@ -51,15 +59,15 @@ export default function Mobile() {
         >
           {data.headlineLead}
           <GoldText light>{data.headlineAccent}</GoldText>
-        </h2>
+        </motion.h2>
 
         <GoldBar center={false} mobile />
 
-        <div className="mt-6 flex justify-start">
+        <motion.div variants={reveal} className="mt-6 flex justify-start">
           <GoldButton href={FARE_LINKS.quiz} mobile>
             {data.ctaLabel}
           </GoldButton>
-        </div>
+        </motion.div>
 
                                  
         <div className="mt-7 flex justify-center">
@@ -112,7 +120,7 @@ export default function Mobile() {
         <div className="w-full max-w-[330px] mx-auto -mt-2">
           <ClosingQaIllustrationSvg className="w-full h-auto block" />
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

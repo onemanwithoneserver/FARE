@@ -34,17 +34,28 @@ export default function Desktop() {
         id={card.id}
         onMouseEnter={() => setHoveredRole(card.id)}
         onMouseLeave={() => setHoveredRole(null)}
+        initial={reduce ? false : { opacity: 0, y: 16, scale: 0.97 }}
+        whileInView={{
+          opacity: isDimmed ? 0.85 : 1,
+          y: 0,
+          scale: 1,
+        }}
+        viewport={IN_VIEW}
         whileHover={reduce ? undefined : { y: -4 }}
-        transition={{ type: "spring", stiffness: 280, damping: 22 }}
+        transition={{
+          opacity: { duration: 0.25 },
+          y: { type: "spring", stiffness: 220, damping: 22 },
+          scale: { type: "spring", stiffness: 220, damping: 22 },
+        }}
         className={`${
           absolutePositioned
             ? `absolute w-[352px] h-[242px] ${card.positionClass}`
             : "relative w-full"
-        } bg-white rounded-[4px] overflow-hidden flex flex-col scroll-mt-[110px] border transition-all duration-300 ${
+        } bg-white rounded-[4px] overflow-hidden flex flex-col scroll-mt-[110px] border transition-colors duration-300 ${
           isHi
             ? "border-[#C99A2E] shadow-[0_22px_48px_-12px_rgba(201,154,46,0.36)] z-30"
             : "border-[#DCE5F2] shadow-[0_14px_34px_-10px_rgba(11,29,58,0.13)] z-20"
-        } ${isDimmed ? "opacity-85" : "opacity-100"}`}
+        }`}
       >
         <AccentHairline />
         <div

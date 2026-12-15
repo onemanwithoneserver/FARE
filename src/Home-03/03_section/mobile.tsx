@@ -1,10 +1,11 @@
 import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import PeopleAltRoundedIcon from "@mui/icons-material/PeopleAltRounded";
 import { useLanguage } from "../../context/LanguageContext";
 import { AudienceIllustrationSvg } from "../common/illustrations";
 import { AccentHairline, SectionHeading } from "../common/primitives";
-import { BG_HERO } from "../common/tokens";
+import { BG_HERO, IN_VIEW } from "../common/tokens";
 import { getData } from "./data";
 
 const HALO_COLORS: Record<"experienced" | "employee" | "student", string> = {
@@ -16,6 +17,7 @@ const HALO_COLORS: Record<"experienced" | "employee" | "student", string> = {
 export default function Mobile() {
   const { language } = useLanguage();
   const data = getData(language);
+  const reduce = useReducedMotion();
   const [focusMap, setFocusMap] = useState<
     Record<string, "left" | "right" | null>
   >({});
@@ -46,8 +48,12 @@ export default function Mobile() {
         {data.cards.map((card, idx) => {
           const focus = focusMap[card.variant] ?? null;
           return (
-            <article
+            <motion.article
               key={card.variant}
+              initial={reduce ? false : { opacity: 0, y: 18, scale: 0.97 }}
+              whileInView={reduce ? undefined : { opacity: 1, y: 0, scale: 1 }}
+              viewport={IN_VIEW}
+              transition={{ type: "spring", stiffness: 160, damping: 22 }}
               className="relative bg-white rounded-[4px] border border-[#DCE5F2] shadow-[0_12px_28px_-8px_rgba(11,29,58,0.1)] overflow-hidden"
             >
               <AccentHairline color={card.accentColor} />
@@ -149,7 +155,7 @@ export default function Mobile() {
                   </div>
                 </div>
               </div>
-            </article>
+            </motion.article>
           );
         })}
       </div>
