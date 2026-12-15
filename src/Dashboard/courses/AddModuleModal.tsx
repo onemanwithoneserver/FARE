@@ -44,7 +44,7 @@ export default function AddModuleModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs font-['Outfit'] select-text animate-in fade-in duration-200">
       <div className="bg-white rounded-2xl w-full max-w-lg shadow-[0_20px_60px_rgba(11,29,58,0.25)] border border-slate-200 overflow-hidden flex flex-col">
-        {/* Modal Header */}
+                            
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center text-blue-900">
@@ -64,7 +64,7 @@ export default function AddModuleModal({
           </button>
         </div>
 
-        {/* Modal Body */}
+                          
         <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4">
           <div>
             <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
@@ -109,7 +109,7 @@ export default function AddModuleModal({
             />
           </div>
 
-          {/* Actions */}
+                         
           <div className="pt-2 flex items-center justify-end gap-3 border-t border-slate-100">
             <button
               type="button"

@@ -61,7 +61,7 @@ export default function Mobile() {
           </GoldButton>
         </div>
 
-        {/* Scenario Switcher */}
+                                 
         <div className="mt-7 flex justify-center">
           <div className="inline-flex items-center gap-1 bg-white/[0.08] border border-white/15 rounded-full p-1">
             {data.exchanges.map((ex, idx) => (

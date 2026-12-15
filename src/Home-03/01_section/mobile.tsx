@@ -95,11 +95,11 @@ export default function Mobile() {
           </GlassButton>
         </motion.div>
 
-        {/* Open-Canvas Towers with Compact Anchored Cards on Mobile */}
+                                                                        
         <div className="relative w-full max-w-[360px] mx-auto mt-6">
           <HeroTowersSvg language={language} className="w-full h-auto block" />
 
-          {/* Quiz Card on Learn Tower */}
+                                          
           <div className="absolute left-0 bottom-[2%] w-[46%] bg-white rounded-[4px] border border-[#DCE5F2] shadow-[0_12px_26px_-4px_rgba(11,29,58,0.18)] p-2.5 z-20">
             <div className="flex items-center justify-between mb-1">
               <span className="px-1.5 py-0.5 rounded-[2px] bg-[#EEF4FF] text-[#1D4ED8] text-[8px] font-extrabold tracking-[0.1em] uppercase">
@@ -144,7 +144,7 @@ export default function Mobile() {
             </p>
           </div>
 
-          {/* Chat Card on Practise Tower */}
+                                             
           <div
             onClick={() =>
               setChatIdx((prev) => (prev + 1) % data.floatingChats.length)
@@ -187,7 +187,7 @@ export default function Mobile() {
             </AnimatePresence>
           </div>
 
-          {/* Application Card on Earn Tower */}
+                                                
           <div className="absolute right-[2%] top-[39%] w-[40%] bg-white rounded-[4px] border border-[#E6ECF5] shadow-[0_10px_24px_-4px_rgba(11,29,58,0.16)] px-2 py-1.5 z-20">
             <div className="flex items-center gap-0.5 font-extrabold text-[9.5px] text-[#0B1D3A]">
               <span>{data.floatingApplication.title}</span>

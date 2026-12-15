@@ -663,7 +663,7 @@ export const courseRera: Course = {
   ],
 };
 
-// Tab 1: "Courses" Grid View - 8 courses across multiple rows with In-Grid Sponsored Ad
+                                                                                        
 export const coursesData: Course[] = [
   courseNewAgeTeam,
   courseCommercialLeasing,
@@ -675,7 +675,7 @@ export const coursesData: Course[] = [
   courseRera,
 ];
 
-// Tab 2 & 3: Modules and Lessons View
+                                      
 export const allCoursesData: Course[] = [
   courseMedchal,
   courseTeamScaleUp,

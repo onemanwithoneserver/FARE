@@ -57,7 +57,7 @@ export default function SpecializationDetail({
   const [selectedStatus, setSelectedStatus] = useState<StatusFilterOption>("All");
   const [selectedSort, setSelectedSort] = useState<SortFilterOption>("Recommended");
 
-  // Dropdown open states
+                         
   const [openDropdown, setOpenDropdown] = useState<"subCategory" | "difficulty" | "status" | "sort" | null>(null);
 
   const subCategoryOptions = useMemo(() => {
@@ -66,28 +66,28 @@ export default function SpecializationDetail({
 
   const filteredTests = useMemo(() => {
     let result = (specialization.tests || []).filter((test: TestItem) => {
-      // Search
+               
       const matchesSearch =
         !searchQuery.trim() ||
         test.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         (test.description && test.description.toLowerCase().includes(searchQuery.toLowerCase()));
 
-      // Sub-category
+                     
       const matchesSubCategory =
         selectedSubCategory === "All Sub-categories" || test.subCategory === selectedSubCategory;
 
-      // Difficulty
+                   
       const matchesDifficulty =
         selectedDifficulty === "All" || test.difficulty === selectedDifficulty;
 
-      // Status
+               
       const matchesStatus =
         selectedStatus === "All" || test.status === selectedStatus;
 
       return matchesSearch && matchesSubCategory && matchesDifficulty && matchesStatus;
     });
 
-    // Sort
+           
     if (selectedSort === "Newest") {
       result = [...result].reverse();
     } else if (selectedSort === "Questions Count") {
@@ -160,7 +160,7 @@ export default function SpecializationDetail({
 
   return (
     <div className={`w-full bg-[#F8FAFD] min-h-screen font-['Outfit'] select-text flex flex-col gap-6 ${isMobile ? "p-4 pb-16" : "p-6 xl:p-8"}`}>
-      {/* Top Header Row with Back Button */}
+                                             
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="w-11 h-11 rounded-[8px] bg-[#F0F4FF] border border-[#0B1D3A]/10 flex items-center justify-center text-[#C99A2E] shrink-0 shadow-2xs">
@@ -186,9 +186,9 @@ export default function SpecializationDetail({
         </button>
       </div>
 
-      {/* Top 3 Summary Cards */}
+                                 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {/* Card 1: Tests */}
+                             
         <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-5 shadow-[0_4px_16px_rgba(11,29,58,0.04)] hover:-translate-y-1 hover:border-[#C99A2E]/50 transition-all duration-300">
           <div className="text-2xl xl:text-3xl font-extrabold text-[#0B1D3A] leading-none">
             {specialization.testsCount}
@@ -198,7 +198,7 @@ export default function SpecializationDetail({
           </div>
         </div>
 
-        {/* Card 2: Questions */}
+                                 
         <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-5 shadow-[0_4px_16px_rgba(11,29,58,0.04)] hover:-translate-y-1 hover:border-[#C99A2E]/50 transition-all duration-300">
           <div className="text-2xl xl:text-3xl font-extrabold text-[#0B1D3A] leading-none">
             {specialization.questionsCount}
@@ -208,7 +208,7 @@ export default function SpecializationDetail({
           </div>
         </div>
 
-        {/* Card 3: Insight Callout */}
+                                       
         <div className="bg-gradient-to-r from-[#F0F4FF] to-[#E6EEFF]/60 border border-[#0B1D3A]/[0.08] rounded-[8px] p-5 shadow-[0_4px_16px_rgba(11,29,58,0.04)] flex items-center">
           <p className="text-xs font-semibold text-[#0B1D3A] leading-snug">
             {specialization.insightText}
@@ -216,7 +216,7 @@ export default function SpecializationDetail({
         </div>
       </div>
 
-      {/* Search Input Bar */}
+                              
       <div className="w-full relative">
         <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         <input
@@ -228,9 +228,9 @@ export default function SpecializationDetail({
         />
       </div>
 
-      {/* Filter & Sorting Controls Row */}
+                                           
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        {/* Dropdown 1: Sub-category */}
+                                        
         <div className="relative">
           <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
             Sub-category
@@ -263,7 +263,7 @@ export default function SpecializationDetail({
           )}
         </div>
 
-        {/* Dropdown 2: Difficulty */}
+                                      
         <div className="relative">
           <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
             Difficulty
@@ -296,7 +296,7 @@ export default function SpecializationDetail({
           )}
         </div>
 
-        {/* Dropdown 3: Status */}
+                                  
         <div className="relative">
           <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
             Status
@@ -329,7 +329,7 @@ export default function SpecializationDetail({
           )}
         </div>
 
-        {/* Dropdown 4: Sort By */}
+                                   
         <div className="relative">
           <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
             Sort By
@@ -363,10 +363,10 @@ export default function SpecializationDetail({
         </div>
       </div>
 
-      {/* ADVERTISEMENT: Positioned alongside the action controls & tests in Knowledge Bank */}
+                                                                                               
       <AdBanner variant="leaderboard" />
 
-      {/* Tests Content List / Empty State */}
+                                              
       {filteredTests.length === 0 ? (
         <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-12 xl:p-16 flex flex-col items-center justify-center text-center shadow-[0_4px_16px_rgba(11,29,58,0.04)]">
           <div className="w-12 h-12 rounded-[8px] bg-[#F0F4FF] border border-[#0B1D3A]/10 flex items-center justify-center text-[#C99A2E] mb-3 shadow-2xs">
@@ -441,7 +441,7 @@ export default function SpecializationDetail({
         </div>
       )}
 
-      {/* Pagination Footer */}
+                               
       <div className="flex items-center justify-between pt-2">
         <span className="text-xs text-slate-400 font-medium">
           Showing {filteredTests.length} of {filteredTests.length} tests
@@ -471,7 +471,7 @@ export default function SpecializationDetail({
         </div>
       </div>
 
-      {/* Quiz Modal & Quiz End Screen Integration */}
+                                                      
       <QuizModal
         isOpen={!!activeQuizTest}
         onClose={() => setActiveQuizTest(null)}

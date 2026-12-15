@@ -43,7 +43,7 @@ export default function PartnerBrochureModal({
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 font-['Outfit'] select-text">
-          {/* Backdrop */}
+                          
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -52,7 +52,7 @@ export default function PartnerBrochureModal({
             className="fixed inset-0 bg-[#0B1D3A]/80 backdrop-blur-md transition-opacity"
           />
 
-          {/* Modal Container */}
+                                 
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -60,7 +60,7 @@ export default function PartnerBrochureModal({
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="relative w-full max-w-2xl bg-white rounded-[4px] luxury-shadow-float border border-[#0B1D3A]/[0.08] overflow-hidden flex flex-col max-h-[90vh] z-10"
           >
-            {/* Modal Header */}
+                                
             <div
               className="relative text-white p-6 sm:p-7 overflow-hidden"
               style={{
@@ -115,9 +115,9 @@ export default function PartnerBrochureModal({
               </div>
             </div>
 
-            {/* Modal Scrollable Body */}
+                                         
             <div className="p-6 sm:p-7 overflow-y-auto space-y-6">
-              {/* Partner Highlights Grid */}
+                                             
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div className="p-4 rounded-[4px] bg-[#F8FAFD] border border-[#0B1D3A]/[0.06] flex flex-col justify-between relative overflow-hidden">
                   <div className="w-8 h-8 rounded-[4px] bg-[#0B1D3A] text-[#D5AA45] flex items-center justify-center mb-2.5 luxury-shadow-sm">
@@ -156,7 +156,7 @@ export default function PartnerBrochureModal({
                 </div>
               </div>
 
-              {/* Dossier Contents Overview */}
+                                               
               <div className="rounded-[4px] border border-[#0B1D3A]/[0.08] p-5 bg-white/90">
                 <h3 className="text-xs font-black uppercase tracking-[0.12em] text-[#0B1D3A] mb-3 flex items-center gap-2">
                   <Award size={14} className="text-[#C99A2E]" />
@@ -190,7 +190,7 @@ export default function PartnerBrochureModal({
                 </ul>
               </div>
 
-              {/* Developer Verification Badge */}
+                                                  
               <div className="flex items-center justify-between p-3.5 rounded-[4px] bg-[#F8FAFD] border border-[#0B1D3A]/[0.08] text-xs">
                 <div className="flex items-center gap-2.5">
                   <Building2 size={16} className="text-[#0B1D3A]" />
@@ -204,7 +204,7 @@ export default function PartnerBrochureModal({
               </div>
             </div>
 
-            {/* Modal Footer Actions */}
+                                        
             <div className="p-4 sm:p-6 bg-[#F8FAFD] border-t border-[#0B1D3A]/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3">
               <button
                 type="button"

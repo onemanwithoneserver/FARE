@@ -61,7 +61,7 @@ export default function HeroDesktop({
       className="w-full relative overflow-hidden font-['Outfit'] flex items-center py-16 px-10 scroll-mt-[72px] fare-noise-overlay"
       style={{ background: NAVY }}
     >
-      {/* Ambient Animated Orbs */}
+                                   
       <motion.div
         animate={{ x: [0, 40, 0], y: [0, -30, 0], scale: [1, 1.1, 1] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
@@ -89,7 +89,7 @@ export default function HeroDesktop({
 
       <div className="max-w-[1200px] mx-auto w-full relative z-10">
         <div className="flex flex-row items-center gap-12 lg:gap-16">
-          {/* Left Company Visual & Official Logo Card */}
+                                                          
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -106,7 +106,7 @@ export default function HeroDesktop({
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B1D3A]/85 via-[#0B1D3A]/20 to-transparent" />
 
-              {/* Floating Brand Emblem Top-Left */}
+                                                    
               <motion.div
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -160,7 +160,7 @@ export default function HeroDesktop({
             )}
           </motion.div>
 
-          {/* Right Narrative & Glassmorphic Stats */}
+                                                      
           <motion.div
             variants={rightStagger}
             initial="hidden"
@@ -180,7 +180,7 @@ export default function HeroDesktop({
               {heroData.positioningStatement}
             </motion.p>
 
-            {/* Highlight Chips */}
+                                   
             <motion.div variants={fadeUpItem} className="flex flex-wrap gap-2 mb-7">
               {heroData.highlightChips.map((chip) => (
                 <span
@@ -193,7 +193,7 @@ export default function HeroDesktop({
               ))}
             </motion.div>
 
-            {/* 4 KPI Stat Boxes matching Trainer Profile */}
+                                                             
             <motion.div variants={fadeUpItem} className="grid grid-cols-4 gap-3.5 mb-8">
               {heroData.stats.map((stat) => {
                 const accent = statAccentMap[stat.accent];

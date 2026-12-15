@@ -52,7 +52,7 @@ export default function ProgramsMobile({
 
   return (
     <div className="min-h-screen w-full bg-[#F8FAFD] flex flex-col font-['Outfit'] select-text relative pb-16">
-      {/* Mobile Top Header */}
+                               
       {!hideSidebar && (
         <header className="h-[52px] bg-white border-b border-slate-200 px-4 flex items-center justify-between sticky top-0 z-40">
           <div className="flex items-center gap-3">
@@ -90,7 +90,7 @@ export default function ProgramsMobile({
         </header>
       )}
 
-      {/* Common Mobile Sidebar Drawer */}
+                                          
       {!hideSidebar && (
         <Sidebar
           isMobile={true}
@@ -100,7 +100,7 @@ export default function ProgramsMobile({
         />
       )}
 
-      {/* Main Content */}
+                          
       <div className="p-4 flex flex-col gap-4">
         <div>
           <h1 className="text-xl font-black text-[#0B1D3A] tracking-tight">
@@ -111,10 +111,10 @@ export default function ProgramsMobile({
           </p>
         </div>
 
-        {/* ADVERTISEMENT: Mobile Leaderboard Banner */}
+                                                        
         <AdBanner variant="leaderboard" />
 
-        {/* Stack of Cards */}
+                              
         <div className="flex flex-col gap-4">
           {filteredPrograms.map((prog: ProgramItem, index: number) => (
             <React.Fragment key={prog.id}>
@@ -145,7 +145,7 @@ export default function ProgramsMobile({
                     {prog.summaryText}
                   </p>
 
-                  {/* Metric Pills */}
+                                      
                   <div className="flex items-center gap-2 mt-3">
                     <div className="bg-[#F0F4FF] border border-[#0B1D3A]/[0.08] rounded-[4px] px-2 py-0.5 text-[11px] font-bold text-[#0B1D3A] flex items-center gap-1">
                       <BookOpen className="w-3 h-3 text-[#C99A2E]" />
@@ -173,7 +173,7 @@ export default function ProgramsMobile({
                 </button>
               </div>
 
-              {/* In-Grid Sponsored Card matching Courses */}
+                                                             
               {index === 0 && (
                 <AdBanner
                   variant="card"

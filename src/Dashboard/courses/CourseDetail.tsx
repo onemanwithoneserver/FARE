@@ -32,7 +32,7 @@ export interface CourseDetailProps {
   isMobile?: boolean;
 }
 
-// Cityscape silhouette graphic matching the course detail hero banner
+                                                                      
 function HeroCityscapeGraphic() {
   return (
     <svg
@@ -91,12 +91,12 @@ export default function CourseDetail({
     modules[0]?.id || null
   );
 
-  // Lesson Player State (Positions L1, L2, L3)
+                                               
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
   const [isL3ModalOpen, setIsL3ModalOpen] = useState(false);
   const [lessonActiveTab, setLessonActiveTab] = useState<"Overview" | "Notes" | "Resources">("Overview");
 
-  // Add Lesson Modal State
+                           
   const [isAddLessonOpen, setIsAddLessonOpen] = useState(false);
   const [activeModuleForLesson, setActiveModuleForLesson] = useState<string | null>(
     modules[0]?.id || null
@@ -107,11 +107,11 @@ export default function CourseDetail({
   const [lessonVideoUrl, setLessonVideoUrl] = useState("");
   const [lessonDescription, setLessonDescription] = useState("");
 
-  // Add Module Modal State
+                           
   const [isAddModuleOpen, setIsAddModuleOpen] = useState(false);
   const [newModuleTitle, setNewModuleTitle] = useState("");
 
-  // Sponsored Ad Action Modal State
+                                    
   const [adModalOpen, setAdModalOpen] = useState(false);
   const [adActionType, setAdActionType] = useState<"apply" | "join">("apply");
   const [adMandateTitle, setAdMandateTitle] = useState("");
@@ -232,7 +232,7 @@ export default function CourseDetail({
           isMobile ? "p-4 pb-16" : "p-6 xl:p-8"
         }`}
       >
-        {/* Breadcrumb Navigation Header */}
+                                            
         <div className="flex items-center gap-1.5 text-xs font-semibold">
           <button
             type="button"
@@ -255,15 +255,15 @@ export default function CourseDetail({
           </span>
         </div>
 
-        {/* Lesson View Grid */}
+                                
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-          {/* Left Column (Span 2): Video Player + L1 Strip + Lesson Info + Tabs */}
+                                                                                    
           <div className="lg:col-span-2 flex flex-col gap-4">
-            {/* Video Container */}
+                                   
             <div className="w-full aspect-video sm:h-[390px] bg-[#0A1428] rounded-[10px] overflow-hidden relative flex items-center justify-center border border-[#1A3463]/60 shadow-[0_10px_30px_rgba(11,29,58,0.18)]">
               <HeroCityscapeGraphic />
 
-              {/* Center Play Button */}
+                                        
               <button
                 type="button"
                 className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#C99A2E] to-[#F5D061] text-[#0A1428] flex items-center justify-center shadow-[0_6px_20px_rgba(201,154,46,0.5)] hover:scale-110 active:scale-95 transition-transform cursor-pointer relative z-10"
@@ -271,13 +271,13 @@ export default function CourseDetail({
                 <Play className="w-7 h-7 fill-current ml-1" />
               </button>
 
-              {/* Watermark branding */}
+                                        
               <div className="absolute bottom-4 left-4 z-10 text-white/50 text-[11px] font-mono tracking-wider">
                 FARE · fare.training
               </div>
             </div>
 
-            {/* Position L1 - FORMAT A: LOGO BILLBOARD (160x110 logo) */}
+                                                                         
             <AdBanner
               variant="billboard"
               brand="northstone"
@@ -289,7 +289,7 @@ export default function CourseDetail({
               onJoin={() => handleOpenAdAction("join", "Northstone Projects")}
             />
 
-            {/* Lesson Title Header Row & Mark Complete Button */}
+                                                                  
             <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h1 className="text-base sm:text-lg font-bold text-[#0B1D3A] leading-tight">
@@ -310,7 +310,7 @@ export default function CourseDetail({
               </button>
             </div>
 
-            {/* Sub-Navigation Tabs */}
+                                       
             <div className="flex items-center gap-6 border-b border-[#E2E8F0] pt-1">
               {(["Overview", "Notes", "Resources"] as const).map((tab) => {
                 const isActive = lessonActiveTab === tab;
@@ -332,7 +332,7 @@ export default function CourseDetail({
               })}
             </div>
 
-            {/* Lesson Tab Content */}
+                                      
             {lessonActiveTab === "Overview" && (
               <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-5 shadow-2xs text-xs text-slate-700 leading-relaxed">
                 <p>
@@ -369,7 +369,7 @@ export default function CourseDetail({
             )}
           </div>
 
-          {/* Right Column: Course Content Sidebar with L2 Between Modules */}
+                                                                              
           <div className="flex flex-col gap-3 lg:sticky lg:top-4 self-start max-h-[calc(100vh-2rem)] overflow-y-auto scrollbar-hide [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden w-full">
             <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-5 shadow-2xs flex flex-col gap-3">
               <div className="flex items-center justify-between">
@@ -381,7 +381,7 @@ export default function CourseDetail({
                 <div className="bg-gradient-to-r from-[#C99A2E] to-[#E2C068] h-full rounded-full w-0" />
               </div>
 
-              {/* Module 1 */}
+                              
               <div className="border border-[#E2E8F0] rounded-[6px] overflow-hidden mt-2">
                 <div className="p-3 bg-slate-50/80 flex items-center justify-between">
                   <span className="text-xs font-bold text-[#0B1D3A]">
@@ -411,7 +411,7 @@ export default function CourseDetail({
                 </div>
               </div>
 
-              {/* Position L2 - FORMAT B: SIDEBAR LOGO CARD */}
+                                                               
               <AdBanner
                 variant="sidebar"
                 brand="kalpavana"
@@ -421,19 +421,19 @@ export default function CourseDetail({
                 onJoin={() => handleOpenAdAction("join", "Kalpavana Group")}
               />
 
-              {/* Module 2 */}
+                              
               <div className="border border-[#E2E8F0] rounded-[6px] p-3 flex items-center justify-between text-xs text-slate-500">
                 <span className="font-semibold text-slate-700">Performance Planning</span>
                 <span className="text-[10px] font-mono">0/3 done</span>
               </div>
 
-              {/* Module 3 */}
+                              
               <div className="border border-[#E2E8F0] rounded-[6px] p-3 flex items-center justify-between text-xs text-slate-500">
                 <span className="font-semibold text-slate-700">The Art of Leadership</span>
                 <span className="text-[10px] font-mono">0/4 done</span>
               </div>
 
-              {/* Module 4 */}
+                              
               <div className="border border-[#E2E8F0] rounded-[6px] p-3 flex items-center justify-between text-xs text-slate-500">
                 <span className="font-semibold text-slate-700">Performance Recovery & Problem-Solving</span>
                 <span className="text-[10px] font-mono">0/7 done</span>
@@ -442,11 +442,11 @@ export default function CourseDetail({
           </div>
         </div>
 
-        {/* Position L3 - FORMAT D: LESSON-COMPLETE LOGO TAKEOVER MODAL */}
+                                                                           
         {isL3ModalOpen && (
           <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-[16px] border border-[#E2E8F0] shadow-[0_24px_60px_rgba(11,29,58,0.28)] max-w-[680px] w-full p-6 sm:p-7 flex flex-col gap-5 animate-in fade-in zoom-in-95 relative">
-              {/* Modal Top Bar */}
+                                   
               <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
                 <div className="flex items-center gap-2.5">
                   <div className="w-7 h-7 rounded-full bg-[#D2AC47] text-[#0B1D3A] flex items-center justify-center shrink-0">
@@ -472,7 +472,7 @@ export default function CourseDetail({
                 </div>
               </div>
 
-              {/* Middle Sponsor Feature Block */}
+                                                  
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
                 <BrandLogoTile
                   brand="riverbend"
@@ -494,7 +494,7 @@ export default function CourseDetail({
                     Kompally &amp; Medchal · 8 openings · Training-to-hire track for FARE learners
                   </p>
 
-                  {/* Category Pills */}
+                                        
                   <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
                     {["Freelance", "Full-time", "Incentives"].map((pill) => (
                       <span
@@ -506,7 +506,7 @@ export default function CourseDetail({
                     ))}
                   </div>
 
-                  {/* Action Buttons */}
+                                        
                   <div className="flex flex-wrap items-center gap-2 mt-3.5">
                     <button
                       type="button"
@@ -538,7 +538,7 @@ export default function CourseDetail({
                 </div>
               </div>
 
-              {/* Bottom Full-width Next Lesson Button */}
+                                                          
               <button
                 type="button"
                 onClick={() => setIsL3ModalOpen(false)}
@@ -567,7 +567,7 @@ export default function CourseDetail({
         isMobile ? "p-4 pb-16" : "p-6 xl:p-8"
       }`}
     >
-      {/* Breadcrumb Navigation Header */}
+                                          
       <div className="flex items-center gap-1.5 text-xs font-semibold">
         <button
           type="button"
@@ -582,13 +582,13 @@ export default function CourseDetail({
         </span>
       </div>
 
-      {/* Hero Banner Card with Format F Hero Sponsor Tile */}
+                                                              
       <div className="w-full shrink-0 min-h-[210px] bg-gradient-to-r from-[#0B1D3A] via-[#102548] to-[#1A3463] rounded-[12px] overflow-hidden shadow-[0_10px_30px_rgba(11,29,58,0.2)] border border-[#1A3463]/50 relative flex flex-col justify-between">
         <HeroCityscapeGraphic />
 
         <div className="relative z-10 p-6 xl:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="flex flex-col gap-3 flex-1 min-w-0 w-full">
-            {/* Top Tag Badges */}
+                                  
             <div className="flex items-center gap-2 flex-wrap">
               <span className="border border-[#C99A2E]/40 text-[#E2C068] bg-[#C99A2E]/10 text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-[4px]">
                 {course.program}
@@ -598,7 +598,7 @@ export default function CourseDetail({
               </span>
             </div>
 
-            {/* Watermark and Main Title */}
+                                            
             <div className="relative mt-1">
               <span className="text-white/10 text-xl md:text-2xl font-serif font-black absolute -top-4 left-0 pointer-events-none select-none">
                 {course.coverTitle}
@@ -608,12 +608,12 @@ export default function CourseDetail({
               </h1>
             </div>
 
-            {/* Meta Details */}
+                                
             <p className="text-white/70 text-xs font-mono">
               {course.id} · {modules.length} modules · {totalLessons} lessons · {course.duration}
             </p>
 
-            {/* Resume Course & Apply For Batch CTA Row */}
+                                                           
             <div className="mt-2 flex items-center gap-3 flex-wrap">
               <button
                 type="button"
@@ -634,7 +634,7 @@ export default function CourseDetail({
             </div>
           </div>
 
-          {/* Format F: Hero Sponsor Tile on right */}
+                                                      
           <AdBanner
             variant="hero-tile"
             brand="amaravana"
@@ -644,7 +644,7 @@ export default function CourseDetail({
           />
         </div>
 
-        {/* Bottom Gold Progress Strip Bar */}
+                                              
         <div className="w-full h-2.5 bg-[#0B1D3A]/60 relative shrink-0">
           <div
             className="h-full bg-gradient-to-r from-[#C99A2E] to-[#E2C068] transition-all"
@@ -653,11 +653,11 @@ export default function CourseDetail({
         </div>
       </div>
 
-      {/* Main Grid: Left Tabs & Content | Right Sidebar */}
+                                                            
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        {/* Left Column (Span 2): Tabs & Section Content */}
+                                                            
         <div className="lg:col-span-2 flex flex-col gap-4">
-          {/* Sub Navigation Tabs */}
+                                     
           <div className="flex items-center gap-6 border-b border-[#E2E8F0] overflow-x-auto no-scrollbar">
             {courseDetailTabs.map((tab) => {
               const isActive = activeTab === tab;
@@ -681,7 +681,7 @@ export default function CourseDetail({
             })}
           </div>
 
-          {/* TAB 1: OVERVIEW */}
+                                 
           {activeTab === "Overview" && (
             <div className="flex flex-col gap-4">
               <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-6 shadow-[0_4px_16px_rgba(11,29,58,0.04)]">
@@ -700,10 +700,10 @@ export default function CourseDetail({
             </div>
           )}
 
-          {/* TAB 2: MODULES */}
+                                
           {activeTab === "Modules" && (
             <div className="flex flex-col gap-4">
-              {/* Header with "+ Add Module" button */}
+                                                       
               <div className="flex items-center justify-end">
                 <button
                   type="button"
@@ -715,7 +715,7 @@ export default function CourseDetail({
                 </button>
               </div>
 
-              {/* Modules Accordion List */}
+                                            
               <div className="flex flex-col gap-3">
                 {modules.map((module, mIdx) => {
                   const isExpanded = expandedModuleId === module.id;
@@ -728,7 +728,7 @@ export default function CourseDetail({
                       <div
                         className="bg-white rounded-[8px] border border-[#E2E8F0] shadow-[0_4px_16px_rgba(11,29,58,0.04)] hover:border-[#C99A2E]/50 transition-all overflow-hidden"
                       >
-                        {/* Module Header Row */}
+                                                 
                         <div
                           onClick={() => toggleModuleCollapse(module.id)}
                           className="p-4 flex items-center justify-between cursor-pointer hover:bg-[#F0F4FF]/50 transition-colors"
@@ -766,7 +766,7 @@ export default function CourseDetail({
                           </div>
                         </div>
 
-                        {/* Expanded Lessons List */}
+                                                     
                         {isExpanded && (
                           <div className="border-t border-[#E2E8F0]">
                             {module.lessons.map((lesson, idx) => (
@@ -803,7 +803,7 @@ export default function CourseDetail({
                               </div>
                             ))}
 
-                            {/* Add Lesson Button for this Module */}
+                                                                     
                             <div className="p-3 bg-[#F8FAFD] flex items-center">
                               <button
                                 type="button"
@@ -818,7 +818,7 @@ export default function CourseDetail({
                         )}
                       </div>
 
-                      {/* Position C4 - MODULE-BOUNDARY FORMAT A BILLBOARD (Between Module 1 and Module 2) */}
+                                                                                                              
                       {mIdx === 0 && (
                         <div className="my-1">
                           <AdBanner
@@ -840,7 +840,7 @@ export default function CourseDetail({
             </div>
           )}
 
-          {/* TAB 3: ASSIGNMENTS */}
+                                    
           {activeTab === "Assignments" && (
             <div className="flex flex-col gap-4">
               <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-6 shadow-[0_4px_16px_rgba(11,29,58,0.04)] flex flex-col gap-3">
@@ -870,7 +870,7 @@ export default function CourseDetail({
             </div>
           )}
 
-          {/* TAB 4: RESOURCES */}
+                                  
           {activeTab === "Resources" && (
             <div className="flex flex-col gap-4">
               <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-6 shadow-[0_4px_16px_rgba(11,29,58,0.04)] flex flex-col gap-3">
@@ -901,7 +901,7 @@ export default function CourseDetail({
             </div>
           )}
 
-          {/* TAB 5: DISCUSSION */}
+                                   
           {activeTab === "Discussion" && (
             <div className="flex flex-col gap-4">
               <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-6 shadow-[0_4px_16px_rgba(11,29,58,0.04)] flex flex-col gap-3">
@@ -938,9 +938,9 @@ export default function CourseDetail({
           )}
         </div>
 
-        {/* Right Column: Progress & Instructor Sidebars (Sticky with independent scroll) */}
+                                                                                             
         <div className="flex flex-col gap-4 lg:sticky lg:top-4 self-start max-h-[calc(100vh-2rem)] overflow-y-auto pr-1 scrollbar-hide [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-          {/* Card 1: Your Progress */}
+                                       
           <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-5 shadow-[0_4px_16px_rgba(11,29,58,0.04)] flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between">
@@ -950,7 +950,7 @@ export default function CourseDetail({
                 </span>
               </div>
 
-              {/* Progress Bar */}
+                                  
               <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mt-2.5">
                 <div
                   className="bg-gradient-to-r from-[#C99A2E] to-[#E2C068] h-full rounded-full transition-all"
@@ -958,7 +958,7 @@ export default function CourseDetail({
                 />
               </div>
 
-              {/* Metrics */}
+                             
               <div className="flex items-center justify-between text-xs text-slate-500 mt-4">
                 <span>Lessons completed</span>
                 <span className="font-bold text-[#0B1D3A]">
@@ -983,7 +983,7 @@ export default function CourseDetail({
             </button>
           </div>
 
-          {/* FORMAT G: SIDEBAR 2x2 LOGO GRID */}
+                                                 
           <AdBanner
             variant="sidebar-grid"
             label="HIRING FROM THIS COURSE"
@@ -992,7 +992,7 @@ export default function CourseDetail({
             onJoin={() => handleOpenAdAction("join", "Course Hiring Partners")}
           />
 
-          {/* Card 2: Instructor */}
+                                    
           <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-5 shadow-[0_4px_16px_rgba(11,29,58,0.04)]">
             <h4 className="text-xs font-bold text-[#0B1D3A] mb-3">Instructor</h4>
             <div className="flex items-center gap-3">
@@ -1012,11 +1012,11 @@ export default function CourseDetail({
         </div>
       </div>
 
-      {/* ADD LESSON MODAL (Matching Screenshot 3) */}
+                                                      
       {isAddLessonOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-[8px] shadow-[0_20px_50px_rgba(11,29,58,0.3)] border border-[#E2E8F0] w-full max-w-lg p-6 flex flex-col gap-4 animate-in fade-in zoom-in-95 duration-150">
-            {/* Modal Header */}
+                                
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <h3 className="text-sm font-bold text-[#0B1D3A]">Add Lesson</h3>
               <button
@@ -1028,9 +1028,9 @@ export default function CourseDetail({
               </button>
             </div>
 
-            {/* Modal Form */}
+                              
             <form onSubmit={handleSaveLesson} className="flex flex-col gap-3.5">
-              {/* Field 1: Title */}
+                                    
               <div>
                 <label className="text-xs font-semibold text-[#0B1D3A] block mb-1">
                   Title *
@@ -1045,7 +1045,7 @@ export default function CourseDetail({
                 />
               </div>
 
-              {/* Grid 2 Columns: Lesson Type & Duration */}
+                                                            
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-[#0B1D3A] block mb-1">
@@ -1078,7 +1078,7 @@ export default function CourseDetail({
                 </div>
               </div>
 
-              {/* Field 3: Video URL */}
+                                        
               <div>
                 <label className="text-xs font-semibold text-[#0B1D3A] block mb-1">
                   Video URL
@@ -1092,7 +1092,7 @@ export default function CourseDetail({
                 />
               </div>
 
-              {/* Field 4: Description */}
+                                          
               <div>
                 <label className="text-xs font-semibold text-[#0B1D3A] block mb-1">
                   Description
@@ -1106,7 +1106,7 @@ export default function CourseDetail({
                 />
               </div>
 
-              {/* Modal Action Buttons */}
+                                          
               <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
                 <button
                   type="button"
@@ -1127,7 +1127,7 @@ export default function CourseDetail({
         </div>
       )}
 
-      {/* ADD MODULE MODAL */}
+                              
       {isAddModuleOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-[8px] shadow-[0_20px_50px_rgba(11,29,58,0.3)] border border-[#E2E8F0] w-full max-w-md p-6 flex flex-col gap-4 animate-in fade-in zoom-in-95 duration-150">
@@ -1177,7 +1177,7 @@ export default function CourseDetail({
         </div>
       )}
 
-      {/* Sponsored Ad Action Modal (Apply Now) */}
+                                                   
       <AdActionModal
         isOpen={adModalOpen}
         onClose={() => setAdModalOpen(false)}

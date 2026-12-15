@@ -117,7 +117,7 @@ export default function SkillAssessmentDesktop({
 
   const content = (
     <div className="w-full bg-[#F8FAFD] min-h-screen font-['Outfit'] select-text p-6 xl:p-8 flex flex-col gap-6">
-      {/* Top Header Row with Title & "Build your skills" Box */}
+                                                                 
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-xl xl:text-2xl font-black text-[#0B1D3A] tracking-tight">
@@ -130,7 +130,7 @@ export default function SkillAssessmentDesktop({
           </p>
         </div>
 
-        {/* Top-Right Warm Promo Card */}
+                                         
         <button
           type="button"
           onClick={() => dispatchOpenCompanyProfile("Skill Assessment Partner Program")}
@@ -148,7 +148,7 @@ export default function SkillAssessmentDesktop({
         </button>
       </div>
 
-      {/* Top 3 Stat Cards Row */}
+                                  
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {skillAssessmentStats.map((stat: SkillStat) => (
           <div
@@ -174,7 +174,7 @@ export default function SkillAssessmentDesktop({
         ))}
       </div>
 
-      {/* Format J - Leaderboard Banner */}
+                                           
       <AdBanner
         variant="leaderboard"
         brand="kalpavana"
@@ -183,7 +183,7 @@ export default function SkillAssessmentDesktop({
         primaryCtaText="Apply now"
       />
 
-      {/* Specialization Section Header & Filter Dropdown */}
+                                                             
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2">
         <div>
           <h2 className="text-sm font-extrabold text-[#0B1D3A]">
@@ -194,7 +194,7 @@ export default function SkillAssessmentDesktop({
           </p>
         </div>
 
-        {/* Filter Dropdown */}
+                               
         <div className="relative self-start sm:self-auto">
           <label className="text-[10px] font-bold uppercase tracking-wider text-[#64748B] block mb-1">
             Filter
@@ -208,7 +208,7 @@ export default function SkillAssessmentDesktop({
             <ChevronDown className="w-3.5 h-3.5 text-[#C99A2E] shrink-0" />
           </button>
 
-          {/* Opened Filter Menu */}
+                                    
           {isFilterOpen && (
             <div className="absolute right-0 mt-1 w-60 bg-white border border-[#E2E8F0] rounded-[8px] shadow-[0_14px_34px_rgba(11,29,58,0.18)] py-1 z-30 max-h-80 overflow-y-auto animate-in fade-in duration-150">
               {skillFilterOptions.map((opt) => {
@@ -236,7 +236,7 @@ export default function SkillAssessmentDesktop({
         </div>
       </div>
 
-      {/* 2-Column Grid of Specialization Cards with In-Grid Horizontal Logo Card */}
+                                                                                     
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {filteredSpecializations.map((spec: SkillSpecialization, index: number) => (
           <React.Fragment key={spec.id}>
@@ -269,7 +269,7 @@ export default function SkillAssessmentDesktop({
               </div>
             </div>
 
-            {/* Format K - In-Grid Horizontal Logo Ad */}
+                                                         
             {index === 1 && (
               <AdBanner
                 variant="in-grid-horizontal"

@@ -36,7 +36,7 @@ export interface MobileProps {
   initialTab?: string;
 }
 
-// Golden Cityscape Silhouette Graphic for mobile cards
+                                                       
 function CityscapeGraphic() {
   return (
     <svg
@@ -129,7 +129,7 @@ export default function Mobile({
   const [showFilterMenu, setShowFilterMenu] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Sponsored Ad Action Modal State
+                                    
   const [adModalOpen, setAdModalOpen] = useState(false);
   const [adActionType, setAdActionType] = useState<"apply" | "join">("apply");
   const [adMandateTitle, setAdMandateTitle] = useState("");
@@ -321,7 +321,7 @@ export default function Mobile({
 
   return (
     <div className="min-h-screen w-full bg-[#F8FAFD] flex flex-col font-['Outfit'] select-text">
-      {/* Mobile Top App Bar */}
+                                
       <header className="h-14 bg-white border-b border-slate-200/80 px-4 flex items-center justify-between sticky top-0 z-40">
         <div className="flex items-center gap-3">
           {!hideSidebar && (
@@ -349,7 +349,7 @@ export default function Mobile({
         </div>
       </header>
 
-      {/* Mobile Slide-out Sidebar Drawer */}
+                                             
       {!hideSidebar && isDrawerOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex"
@@ -371,7 +371,7 @@ export default function Mobile({
         />
       ) : (
         <div className="p-4 flex flex-col gap-3.5 flex-1 pb-16">
-          {/* Sub Navigation Bar Tabs */}
+                                         
           <div className="inline-flex bg-white p-1 rounded-[8px] border border-[#E2E8F0] shadow-xs gap-1 self-start">
             {navigationTabs.map((tab) => (
               <button
@@ -388,10 +388,10 @@ export default function Mobile({
             ))}
           </div>
 
-          {/* TAB 1: COURSES VIEW */}
+                                     
           {activeTab === "courses" && (
             <>
-              {/* Courses Search Bar */}
+                                        
               <div className="w-full relative">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
@@ -403,7 +403,7 @@ export default function Mobile({
                 />
               </div>
 
-              {/* Header Title & Actions */}
+                                            
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-lg font-bold text-[#0B1D3A] tracking-tight">
@@ -460,7 +460,7 @@ export default function Mobile({
                 </div>
               </div>
 
-              {/* Filter Pills */}
+                                  
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
                 {courseFilterOptions.map((filter) => {
                   const isActive = activeFilter === filter;
@@ -480,14 +480,14 @@ export default function Mobile({
                 })}
               </div>
 
-              {/* Position K1 - HIRING PARTNERS LOGO WALL (Format E) */}
+                                                                        
               <AdBanner
                 variant="hiring-wall"
                 onApply={() => handleOpenAdAction("apply", "41 Active Hiring Companies")}
                 onJoin={() => handleOpenAdAction("join", "Partner Program")}
               />
 
-              {/* Course Cards List */}
+                                       
               <div className="flex flex-col gap-4 mt-1">
                 {filteredCourses.map((course, index) => (
                   <React.Fragment key={course.id}>
@@ -565,7 +565,7 @@ export default function Mobile({
                     </div>
                   </div>
 
-                  {/* Position K2 - IN-GRID SPONSORED AD CARD: White card with gray shade, text SPONSORED, Join Now & Apply Now CTA controls */}
+                                                                                                                                                
                   {index === 0 && (
                     <AdBanner
                       variant="card"
@@ -587,7 +587,7 @@ export default function Mobile({
             </>
           )}
 
-          {/* TAB 2: COURSE MODULES VIEW (MATCHING SCREENSHOT 1) */}
+                                                                    
           {activeTab === "course-modules" && (
             <>
               <div className="flex items-center justify-between">
@@ -612,7 +612,7 @@ export default function Mobile({
                 </button>
               </div>
 
-              {/* Module Search Input */}
+                                         
               <div className="w-full relative mt-1">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
@@ -624,7 +624,7 @@ export default function Mobile({
                 />
               </div>
 
-              {/* Module Ad Banner */}
+                                      
               <AdBanner
                 variant="banner"
                 label="SPONSORED"
@@ -634,7 +634,7 @@ export default function Mobile({
                 onJoin={() => handleOpenAdAction("join", "Module Partner Program")}
               />
 
-              {/* Modules Cards List with In-Between Sponsored Ads */}
+                                                                      
               <div className="flex flex-col gap-3 mt-1">
                 {filteredModules.map((module, index) => (
                   <React.Fragment key={`${module.parentCourse.id}-${module.id}`}>
@@ -682,7 +682,7 @@ export default function Mobile({
                     </div>
                   </div>
 
-                  {/* In-Grid Sponsored Card matching Courses Tab */}
+                                                                     
                   {index === 0 && (
                     <AdBanner
                       variant="card"
@@ -704,7 +704,7 @@ export default function Mobile({
             </>
           )}
 
-          {/* TAB 3: LESSONS VIEW (MATCHING SCREENSHOT 2) */}
+                                                             
           {activeTab === "lessons" && (
             <>
               <div className="flex items-center justify-between">
@@ -729,7 +729,7 @@ export default function Mobile({
                 </button>
               </div>
 
-              {/* Lesson Search Input */}
+                                         
               <div className="w-full relative mt-1">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
@@ -741,7 +741,7 @@ export default function Mobile({
                 />
               </div>
 
-              {/* Lessons Ad Banner */}
+                                       
               <AdBanner
                 variant="banner"
                 label="SPONSORED"
@@ -751,7 +751,7 @@ export default function Mobile({
                 onJoin={() => handleOpenAdAction("join", "Lesson Partner Program")}
               />
 
-              {/* Lessons List with In-Between Sponsored Ads */}
+                                                                
               <div className="flex flex-col gap-2.5 mt-1">
                 {filteredLessons.map((lesson, idx) => (
                   <React.Fragment key={`${lesson.parentCourse.id}-${lesson.parentModule.id}-${lesson.id}-${idx}`}>
@@ -795,7 +795,7 @@ export default function Mobile({
                       </div>
                     </div>
 
-                    {/* Between Lessons In-Between Ad Banner */}
+                                                                
                     {idx === 1 && (
                       <div className="my-1">
                         <AdBanner
@@ -821,14 +821,14 @@ export default function Mobile({
         </div>
       )}
 
-      {/* Create Course Modal */}
+                                 
       <CreateCourseModal
         isOpen={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}
         onCourseCreated={(newCourse) => setCourses([newCourse, ...courses])}
       />
 
-      {/* Add Module Modal */}
+                              
       <AddModuleModal
         isOpen={isAddModuleOpen}
         onClose={() => setIsAddModuleOpen(false)}
@@ -836,7 +836,7 @@ export default function Mobile({
         onAddModule={handleAddModule}
       />
 
-      {/* Add Lesson Modal */}
+                              
       <AddLessonModal
         isOpen={isAddLessonOpen}
         onClose={() => setIsAddLessonOpen(false)}
@@ -844,7 +844,7 @@ export default function Mobile({
         onAddLesson={handleAddLesson}
       />
 
-      {/* Sponsored Ad Action Modal (Apply Now) */}
+                                                   
       <AdActionModal
         isOpen={adModalOpen}
         onClose={() => setAdModalOpen(false)}

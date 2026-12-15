@@ -34,7 +34,7 @@ export interface DesktopProps {
   initialTab?: string;
 }
 
-// Golden Cityscape Silhouette Graphic matching the screenshot
+                                                              
 function CityscapeGraphic() {
   return (
     <svg
@@ -59,37 +59,37 @@ function CityscapeGraphic() {
         </pattern>
       </defs>
 
-      {/* Building 1 */}
+                        
       <rect x="10" y="38" width="18" height="102" fill="url(#goldBuildingGrad1)" rx="1" />
       <rect x="10" y="38" width="18" height="102" fill="url(#windowGrid)" />
 
-      {/* Building 2 */}
+                        
       <rect x="32" y="58" width="16" height="82" fill="url(#goldBuildingGrad2)" rx="1" />
       <rect x="32" y="58" width="16" height="82" fill="url(#windowGrid)" />
 
-      {/* Building 3 (Tallest Center) */}
+                                         
       <rect x="52" y="10" width="22" height="130" fill="url(#goldBuildingGrad1)" rx="1" />
       <rect x="52" y="10" width="22" height="130" fill="url(#windowGrid)" />
 
-      {/* Building 4 */}
+                        
       <rect x="78" y="48" width="16" height="92" fill="url(#goldBuildingGrad2)" rx="1" />
       <rect x="78" y="48" width="16" height="92" fill="url(#windowGrid)" />
 
-      {/* Building 5 (Tall) */}
+                               
       <rect x="98" y="22" width="20" height="118" fill="url(#goldBuildingGrad1)" rx="1" />
       <rect x="98" y="22" width="20" height="118" fill="url(#windowGrid)" />
 
-      {/* Building 6 */}
+                        
       <rect x="122" y="42" width="18" height="98" fill="url(#goldBuildingGrad2)" rx="1" />
       <rect x="122" y="42" width="18" height="98" fill="url(#windowGrid)" />
 
-      {/* Building 7 */}
+                        
       <rect x="144" y="60" width="16" height="80" fill="url(#goldBuildingGrad1)" rx="1" />
     </svg>
   );
 }
 
-// Skyscraper modern photo cover for cards with visualType === "photo"
+                                                                      
 function PhotoCoverGraphic() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -134,7 +134,7 @@ export default function Desktop({
   const [showFilterMenu, setShowFilterMenu] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Sponsored Ad Action Modal State
+                                    
   const [adModalOpen, setAdModalOpen] = useState(false);
   const [adActionType, setAdActionType] = useState<"apply" | "join">("apply");
   const [adMandateTitle, setAdMandateTitle] = useState("");
@@ -156,7 +156,7 @@ export default function Desktop({
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  // Filter courses by tab, filter, and search
+                                              
   const filteredCourses = useMemo(() => {
     return courses.filter((course: Course) => {
       const matchesFilter =
@@ -173,7 +173,7 @@ export default function Desktop({
     });
   }, [courses, activeFilter, searchQuery]);
 
-  // Flat list of all modules across all courses (matching Screenshot 1 order)
+                                                                              
   const allModules = useMemo(() => {
     return allCourses.flatMap((course) =>
       (course.modules || []).map((m) => ({
@@ -183,7 +183,7 @@ export default function Desktop({
     );
   }, [allCourses]);
 
-  // Filtered modules based on module search query
+                                                  
   const filteredModules = useMemo(() => {
     if (!moduleSearchQuery.trim()) return allModules;
     const q = moduleSearchQuery.toLowerCase();
@@ -195,7 +195,7 @@ export default function Desktop({
     );
   }, [allModules, moduleSearchQuery]);
 
-  // Flat list of all lessons across all courses (matching Screenshot 2 order)
+                                                                              
   const allLessons = useMemo(() => {
     return allCourses.flatMap((course) =>
       (course.modules || []).flatMap((m) =>
@@ -208,7 +208,7 @@ export default function Desktop({
     );
   }, [allCourses]);
 
-  // Filtered lessons based on lesson search query
+                                                  
   const filteredLessons = useMemo(() => {
     if (!lessonSearchQuery.trim()) return allLessons;
     const q = lessonSearchQuery.toLowerCase();
@@ -220,7 +220,7 @@ export default function Desktop({
     );
   }, [allLessons, lessonSearchQuery]);
 
-  // Delete a module from course
+                                
   const handleDeleteModule = (courseId: string, moduleId: string) => {
     const updateCourseList = (list: Course[]) =>
       list.map((c) => {
@@ -236,7 +236,7 @@ export default function Desktop({
     setAllCourses(updateCourseList);
   };
 
-  // Delete a lesson from module
+                                
   const handleDeleteLesson = (
     courseId: string,
     moduleId: string,
@@ -266,7 +266,7 @@ export default function Desktop({
     setAllCourses(updateCourseList);
   };
 
-  // Add a new module
+                     
   const handleAddModule = (
     courseId: string,
     title: string,
@@ -335,9 +335,9 @@ export default function Desktop({
 
   return (
     <div className="h-full min-h-screen lg:h-screen w-full bg-[#F8FAFD] flex flex-col overflow-hidden font-['Outfit'] select-text">
-      {/* Main Layout Container */}
+                                   
       <div className="flex-1 flex w-full h-full overflow-hidden">
-        {/* Left Sidebar */}
+                            
         {!hideSidebar && (
           <Sidebar
             activeItem="courses"
@@ -345,7 +345,7 @@ export default function Desktop({
           />
         )}
 
-        {/* Right Main Body Content (Independent Scroll) */}
+                                                            
         <main className="flex-1 flex flex-col min-w-0 h-full bg-[#F8FAFD] overflow-y-auto scrollbar-hide [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {selectedCourse ? (
             <CourseDetail
@@ -354,14 +354,14 @@ export default function Desktop({
             />
           ) : (
             <>
-              {/* Top Bar (Breadcrumb / Title, Global Search, Notifications, Avatar) */}
+                                                                                        
               {!hideSidebar && (
                 <header className="h-[60px] bg-white border-b border-slate-200/80 px-6 xl:px-8 flex items-center justify-between gap-4 sticky top-0 z-40">
                   <h1 className="text-[17px] font-bold text-slate-900 tracking-tight shrink-0">
                     Courses
                   </h1>
 
-                  {/* Search Input */}
+                                      
                   <div className="flex-1 max-w-[380px] relative">
                     <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
@@ -373,7 +373,7 @@ export default function Desktop({
                     />
                   </div>
 
-                  {/* Notification & User Actions */}
+                                                     
                   <div className="flex items-center gap-3 shrink-0">
                     <button
                       type="button"
@@ -393,7 +393,7 @@ export default function Desktop({
                 </header>
               )}
 
-              {/* Sub Navigation Bar Tabs */}
+                                             
               <div className="px-6 xl:px-8 pt-5">
                 <div className="inline-flex bg-white p-1 rounded-[8px] border border-[#E2E8F0] shadow-[0_2px_8px_rgba(11,29,58,0.04)] gap-1">
                   {navigationTabs.map((tab) => (
@@ -412,12 +412,12 @@ export default function Desktop({
                 </div>
               </div>
 
-              {/* Main Course Content View */}
+                                              
               <div className="px-6 xl:px-8 py-5 flex flex-col gap-4 flex-1">
-                {/* TAB 1: COURSES VIEW */}
+                                           
                 {activeTab === "courses" && (
                   <>
-                    {/* Header Title & Actions */}
+                                                  
                     <div className="flex items-center justify-between">
                       <div>
                         <h2 className="text-xl font-black text-[#0B1D3A] tracking-tight">
@@ -482,7 +482,7 @@ export default function Desktop({
                       </div>
                     </div>
 
-                    {/* Filter Pills */}
+                                        
                     <div className="flex items-center gap-2 flex-wrap">
                       {courseFilterOptions.map((filter) => {
                         const isActive = activeFilter === filter;
@@ -502,14 +502,14 @@ export default function Desktop({
                       })}
                     </div>
 
-                    {/* Position K1 - HIRING PARTNERS LOGO WALL (Format E) */}
+                                                                              
                     <AdBanner
                       variant="hiring-wall"
                       onApply={() => handleOpenAdAction("apply", "41 Active Hiring Companies")}
                       onJoin={() => handleOpenAdAction("join", "Partner Program")}
                     />
 
-                    {/* Course Cards Grid with In-Between Sponsored Ads */}
+                                                                           
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-2">
                       {filteredCourses.map((course, index) => (
                         <React.Fragment key={course.id}>
@@ -517,7 +517,7 @@ export default function Desktop({
                             onClick={() => setSelectedCourse(course)}
                             className="bg-white rounded-[8px] border border-[#E2E8F0] shadow-[0_4px_16px_rgba(11,29,58,0.04)] hover:-translate-y-1.5 hover:border-[#C99A2E]/50 hover:shadow-[0_18px_40px_rgba(11,29,58,0.14)] transition-all duration-300 overflow-hidden flex flex-col group cursor-pointer"
                           >
-                            {/* Card Cover Illustration Header */}
+                                                                  
                             <div className="h-[148px] bg-gradient-to-br from-[#0B1D3A] to-[#1A3463] relative p-4 flex flex-col justify-between overflow-hidden">
                               {course.visualType === "photo" ? (
                                 <PhotoCoverGraphic />
@@ -525,7 +525,7 @@ export default function Desktop({
                                 <CityscapeGraphic />
                               )}
 
-                              {/* Top Tag & Program Badges */}
+                                                              
                               <div className="relative z-10 flex flex-col items-start gap-1">
                                 <span className="inline-block bg-white text-[#0B1D3A] text-[10px] font-bold px-2.5 py-0.5 rounded-[4px] shadow-2xs">
                                   {course.category}
@@ -535,7 +535,7 @@ export default function Desktop({
                                 </span>
                               </div>
 
-                              {/* Cover Title & Subtitle */}
+                                                            
                               <div className="relative z-10 pr-20">
                                 <h3 className="text-white text-sm font-black leading-tight drop-shadow-2xs line-clamp-2">
                                   {course.coverTitle}
@@ -546,7 +546,7 @@ export default function Desktop({
                               </div>
                             </div>
 
-                            {/* Card Information Body */}
+                                                         
                             <div className="p-4 flex-1 flex flex-col justify-between">
                               <div>
                                 <h4 className="text-[13.5px] font-bold text-[#0B1D3A] group-hover:text-[#C99A2E] transition-colors line-clamp-1">
@@ -578,7 +578,7 @@ export default function Desktop({
                                 </div>
                               </div>
 
-                              {/* Progress Bar & Percentage */}
+                                                               
                               <div className="mt-4">
                                 <div className="w-full bg-slate-100 h-1 rounded-full overflow-hidden">
                                   <div
@@ -593,7 +593,7 @@ export default function Desktop({
                             </div>
                           </div>
 
-                          {/* Position K2 - IN-GRID SPONSORED AD CARD: White card with gray shade, text SPONSORED, Join Now & Apply Now CTA controls */}
+                                                                                                                                                        
                           {index === 0 && (
                             <AdBanner
                               variant="card"
@@ -616,10 +616,10 @@ export default function Desktop({
                   </>
                 )}
 
-                {/* TAB 2: COURSE MODULES VIEW (MATCHING SCREENSHOT 1) */}
+                                                                          
                 {activeTab === "course-modules" && (
                   <>
-                    {/* Header: Title, Count & Add Module Button */}
+                                                                    
                     <div className="flex items-center justify-between">
                       <div>
                         <h2 className="text-xl font-black text-[#0B1D3A] tracking-tight">
@@ -642,7 +642,7 @@ export default function Desktop({
                       </button>
                     </div>
 
-                    {/* Dedicated Module Search Input matching screenshot */}
+                                                                             
                     <div className="w-full relative mt-1">
                       <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
@@ -654,7 +654,7 @@ export default function Desktop({
                       />
                     </div>
 
-                    {/* ADVERTISEMENT: Course Modules Section */}
+                                                                 
                     <AdBanner
                       variant="banner"
                       label="SPONSORED"
@@ -664,7 +664,7 @@ export default function Desktop({
                       onJoin={() => handleOpenAdAction("join", "Partner Program")}
                     />
 
-                    {/* 3-Column Card Grid matching Screenshot 1 */}
+                                                                    
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-2">
                       {filteredModules.map((module, index) => (
                         <React.Fragment key={`${module.parentCourse.id}-${module.id}`}>
@@ -673,7 +673,7 @@ export default function Desktop({
                             className="bg-white rounded-[12px] border border-[#E2E8F0] p-5 shadow-[0_2px_8px_rgba(11,29,58,0.03)] hover:shadow-[0_12px_28px_rgba(11,29,58,0.08)] hover:border-slate-300 transition-all duration-200 cursor-pointer flex flex-col justify-between group"
                           >
                             <div>
-                              {/* Top row: layers icon badge on left, trash icon on right */}
+                                                                                             
                               <div className="flex items-center justify-between">
                                 <div className="w-8 h-8 rounded-lg bg-[#EFF6FF] flex items-center justify-center text-[#1E3A8A]">
                                   <Layers className="w-4 h-4 text-[#1E3A8A]" />
@@ -694,33 +694,33 @@ export default function Desktop({
                                 </button>
                               </div>
 
-                              {/* Title */}
+                                           
                               <h3 className="text-sm font-bold text-slate-900 group-hover:text-[#1E3A8A] transition-colors mt-3 leading-snug">
                                 {module.title}
                               </h3>
 
-                              {/* Course tag pill */}
+                                                     
                               <div className="mt-2">
                                 <span className="inline-block bg-[#F1F5F9] text-[#475569] text-[11px] font-semibold px-2.5 py-0.5 rounded-md max-w-full truncate">
                                   {module.parentCourse.title}
                                 </span>
                               </div>
 
-                              {/* Description */}
+                                                 
                               <p className="text-xs text-slate-500 mt-2.5 line-clamp-2 leading-relaxed">
                                 {module.description ||
                                   "Course module covering core practical frameworks and operational execution."}
                               </p>
                             </div>
 
-                            {/* Footer: Clock + Updated Date */}
+                                                                
                             <div className="flex items-center gap-1.5 text-xs text-slate-400 mt-4">
                               <Clock className="w-3.5 h-3.5 text-slate-400" />
                               <span>Updated {module.updatedAt || "12 Nov 2026"}</span>
                             </div>
                           </div>
 
-                          {/* In-Grid Sponsored Card between Module 1 and Module 2, matching Courses Tab */}
+                                                                                                            
                           {index === 0 && (
                             <AdBanner
                               variant="card"
@@ -743,10 +743,10 @@ export default function Desktop({
                   </>
                 )}
 
-                {/* TAB 3: LESSONS VIEW (MATCHING SCREENSHOT 2) */}
+                                                                   
                 {activeTab === "lessons" && (
                   <>
-                    {/* Header: Title, Count & Add Lesson Button */}
+                                                                    
                     <div className="flex items-center justify-between">
                       <div>
                         <h2 className="text-xl font-black text-[#0B1D3A] tracking-tight">
@@ -769,7 +769,7 @@ export default function Desktop({
                       </button>
                     </div>
 
-                    {/* Dedicated Lesson Search Input matching screenshot */}
+                                                                             
                     <div className="w-full relative mt-1">
                       <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
@@ -781,7 +781,7 @@ export default function Desktop({
                       />
                     </div>
 
-                    {/* ADVERTISEMENT: Lessons Section */}
+                                                          
                     <AdBanner
                       variant="banner"
                       label="SPONSORED"
@@ -791,7 +791,7 @@ export default function Desktop({
                       onJoin={() => handleOpenAdAction("join", "Partner Program")}
                     />
 
-                    {/* Full-width vertical list of lessons with In-Between Sponsored Ads */}
+                                                                                             
                     <div className="flex flex-col gap-3 mt-2">
                       {filteredLessons.map((lesson, idx) => (
                         <React.Fragment key={`${lesson.parentCourse.id}-${lesson.parentModule.id}-${lesson.id}-${idx}`}>
@@ -799,7 +799,7 @@ export default function Desktop({
                             onClick={() => setSelectedCourse(lesson.parentCourse)}
                             className="bg-white rounded-[10px] border border-[#E2E8F0] px-4 py-3.5 shadow-[0_2px_6px_rgba(11,29,58,0.02)] hover:shadow-[0_8px_20px_rgba(11,29,58,0.06)] hover:border-slate-300 transition-all duration-200 cursor-pointer flex items-center justify-between gap-4 group"
                           >
-                            {/* Left: Play button circle + Title & Subtitle */}
+                                                                               
                             <div className="flex items-center gap-3.5 min-w-0 flex-1">
                               <div className="w-9 h-9 rounded-full bg-[#F1F5F9] text-slate-700 flex items-center justify-center shrink-0 group-hover:bg-[#E2E8F0] transition-colors">
                                 <Play className="w-3.5 h-3.5 fill-slate-700 ml-0.5 text-slate-700" />
@@ -814,7 +814,7 @@ export default function Desktop({
                               </div>
                             </div>
 
-                            {/* Right: VIDEO badge, Clock + Date, Trash icon */}
+                                                                                
                             <div className="flex items-center gap-4 shrink-0">
                               <span className="text-[10px] font-bold tracking-wider text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-md border border-slate-200 uppercase">
                                 {lesson.type || "VIDEO"}
@@ -841,7 +841,7 @@ export default function Desktop({
                             </div>
                           </div>
 
-                          {/* Between Lessons In-Between Ad Banner */}
+                                                                      
                           {idx === 1 && (
                             <div className="my-1">
                               <AdBanner
@@ -871,14 +871,14 @@ export default function Desktop({
         </main>
       </div>
 
-      {/* Create Course Modal */}
+                                 
       <CreateCourseModal
         isOpen={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}
         onCourseCreated={(newCourse) => setCourses([newCourse, ...courses])}
       />
 
-      {/* Add Module Modal */}
+                              
       <AddModuleModal
         isOpen={isAddModuleOpen}
         onClose={() => setIsAddModuleOpen(false)}
@@ -886,7 +886,7 @@ export default function Desktop({
         onAddModule={handleAddModule}
       />
 
-      {/* Add Lesson Modal */}
+                              
       <AddLessonModal
         isOpen={isAddLessonOpen}
         onClose={() => setIsAddLessonOpen(false)}
@@ -894,7 +894,7 @@ export default function Desktop({
         onAddLesson={handleAddLesson}
       />
 
-      {/* Sponsored Ad Action Modal (Apply Now & Join Now) */}
+                                                              
       <AdActionModal
         isOpen={adModalOpen}
         onClose={() => setAdModalOpen(false)}

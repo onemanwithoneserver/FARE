@@ -142,7 +142,7 @@ export default function KnowledgeBankMobile({
 
   return (
     <div className="w-full bg-[#F8FAFD] min-h-screen font-['Outfit'] select-text p-4 pb-12 flex flex-col gap-4">
-      {/* Top Header & Badge */}
+                                
       <div className="flex flex-col gap-3">
         <div>
           <h1 className="text-lg font-bold text-[#0B1D3A]">Knowledge Bank</h1>
@@ -151,7 +151,7 @@ export default function KnowledgeBankMobile({
           </p>
         </div>
 
-        {/* Top Warm Cream Promo Card */}
+                                         
         <button
           type="button"
           onClick={() => dispatchOpenCompanyProfile("Knowledge Bank Partner Program")}
@@ -169,7 +169,7 @@ export default function KnowledgeBankMobile({
         </button>
       </div>
 
-      {/* Stats Cards Row */}
+                             
       <div className="grid grid-cols-3 gap-2">
         {knowledgeBankStats.map((stat) => (
           <div
@@ -196,7 +196,7 @@ export default function KnowledgeBankMobile({
         ))}
       </div>
 
-      {/* Format J Leaderboard Advertisement */}
+                                                
       <AdBanner
         variant="leaderboard"
         brand="kalpavana"
@@ -205,7 +205,7 @@ export default function KnowledgeBankMobile({
         primaryCtaText="Apply now"
       />
 
-      {/* Filter Row */}
+                        
       <div className="flex items-center justify-between mt-1">
         <div>
           <h2 className="text-xs font-bold text-[#0B1D3A]">
@@ -252,7 +252,7 @@ export default function KnowledgeBankMobile({
         </div>
       </div>
 
-      {/* Specializations Cards Stack with Format K Horizontal Card */}
+                                                                       
       <div className="flex flex-col gap-3">
         {filteredSpecializations.map((spec, index) => (
           <React.Fragment key={spec.id}>
@@ -291,7 +291,7 @@ export default function KnowledgeBankMobile({
               </div>
             </div>
 
-            {/* Position K - IN-GRID HORIZONTAL LOGO CARD */}
+                                                             
             {index === 1 && (
               <AdBanner
                 variant="in-grid-horizontal"

@@ -1,7 +1,7 @@
-/**
- * Centralized Common Router for the About the Company experience.
- * Handles canonical URL resolution, new-tab opening, and in-app navigation.
- */
+   
+                                                                  
+                                                                            
+   
 
 export const COMPANY_PROFILE_PATH = "company-profile";
 
@@ -22,9 +22,9 @@ function getNormalizedCurrentPath(): string {
   return pathname + window.location.search;
 }
 
-/**
- * Builds the canonical relative URL for the company profile without query parameters.
- */
+   
+                                                                                      
+   
 export function buildCompanyProfileUrl(options?: CompanyProfileRouteOptions): string {
   let detectedMode: "desktop" | "mobile" = "desktop";
   if (options?.mode) {

@@ -48,7 +48,7 @@ export default function Desktop() {
           compact
         />
 
-        {/* 3 Interactive Persona Cards with Character Spotlight & Breathing Motion */}
+                                                                                       
         <motion.div
           variants={sequence}
           initial="hidden"
@@ -67,7 +67,7 @@ export default function Desktop() {
               >
                 <AccentHairline color={card.accentColor} />
 
-                {/* Interactive Split Character Stage (Hover left/right to spotlight character) */}
+                                                                                                   
                 <div
                   onMouseLeave={() => setCardFocus(card.variant, null)}
                   className="relative h-[238px] pt-4 px-5 bg-gradient-to-b from-[#F3F7FD] to-white flex items-end justify-center overflow-hidden border-b border-[#E6ECF5]"
@@ -120,7 +120,7 @@ export default function Desktop() {
 
                 <div className="relative z-10 p-5 lg:p-6 flex-1 flex flex-col justify-between bg-white">
                   <div>
-                    {/* Interactive Title Toggle Buttons */}
+                                                            
                     <h3
                       className={`font-extrabold text-[#0B1D3A] tracking-[-0.02em] leading-snug ${
                         language === "te"

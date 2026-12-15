@@ -52,7 +52,7 @@ export default function ProjectsDesktop({
       />
 
       <div className="max-w-[1200px] mx-auto w-full relative z-10 space-y-10">
-        {/* Priority Channel Partner Banner & Brochure Download Bar */}
+                                                                       
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -127,7 +127,7 @@ export default function ProjectsDesktop({
           </div>
         </motion.div>
 
-        {/* Section Heading & Filter Controls */}
+                                                 
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <SectionHeader
             eyebrow="05 · Portfolio Showcase"
@@ -135,7 +135,7 @@ export default function ProjectsDesktop({
           />
 
           <div className="flex items-center gap-2.5 self-start sm:self-center shrink-0 mb-2 sm:mb-8">
-            {/* Filter Pills */}
+                                
             <div className="inline-flex bg-[#F8FAFD] p-1 rounded-[8px] border border-[#0B1D3A]/[0.08] luxury-shadow-sm">
               {(["All", "Ongoing", "Completed"] as const).map((status) => {
                 const isActive = projectFilter === status;
@@ -169,7 +169,7 @@ export default function ProjectsDesktop({
           </div>
         </div>
 
-        {/* All Projects Card Grid */}
+                                      
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => {

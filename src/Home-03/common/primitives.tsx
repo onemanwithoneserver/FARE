@@ -292,7 +292,7 @@ export function MessageBubble({
         </div>
       </div>
 
-      {/* Seamless SVG Speech Pointer Tails (overlapping 2px into box to hide seam) */}
+                                                                                       
       {(tail === "down-left" || tail === "down-right") && (
         <svg
           aria-hidden="true"

@@ -63,7 +63,7 @@ export default function SpecializationDetail({
 
   return (
     <div className="w-full bg-[#F8FAFD] min-h-screen font-['Outfit'] select-text p-6 xl:p-8 flex flex-col gap-6 animate-in fade-in duration-200">
-      {/* Top Header Row with Title & Back Button */}
+                                                     
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-3">
           <div
@@ -93,9 +93,9 @@ export default function SpecializationDetail({
         </button>
       </div>
 
-      {/* Stats & Callout Row */}
+                                 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-        {/* Stat 1: Tests */}
+                             
         <div className="md:col-span-3 bg-white rounded-[8px] border border-[#E2E8F0] p-5 shadow-[0_4px_16px_rgba(11,29,58,0.04)] hover:-translate-y-0.5 hover:border-[#C99A2E]/50 transition-all flex flex-col justify-between">
           <div className="text-3xl font-black text-[#0B1D3A]">
             {specialization.testsCount}
@@ -105,7 +105,7 @@ export default function SpecializationDetail({
           </div>
         </div>
 
-        {/* Stat 2: Questions */}
+                                 
         <div className="md:col-span-3 bg-white rounded-[8px] border border-[#E2E8F0] p-5 shadow-[0_4px_16px_rgba(11,29,58,0.04)] hover:-translate-y-0.5 hover:border-[#C99A2E]/50 transition-all flex flex-col justify-between">
           <div className="text-3xl font-black text-[#0B1D3A]">
             {specialization.questionsCount}
@@ -115,7 +115,7 @@ export default function SpecializationDetail({
           </div>
         </div>
 
-        {/* Callout Advice Card */}
+                                   
         <div className="md:col-span-6 bg-gradient-to-br from-[#F0F4FF] to-[#E6EEFF]/60 rounded-[8px] border border-[#0B1D3A]/[0.08] p-5 shadow-[0_4px_16px_rgba(11,29,58,0.03)] flex items-center">
           <p className="text-xs sm:text-sm font-semibold text-[#0B1D3A] leading-relaxed">
             {specialization.advice}
@@ -123,7 +123,7 @@ export default function SpecializationDetail({
         </div>
       </div>
 
-      {/* Search Input */}
+                          
       <div className="relative w-full">
         <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         <input
@@ -135,9 +135,9 @@ export default function SpecializationDetail({
         />
       </div>
 
-      {/* Filter Row: Sub-category, Difficulty, Status, Sort By */}
+                                                                   
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {/* Sub-category */}
+                            
         <div>
           <label className="text-[11px] font-bold text-[#64748B] block mb-1">
             Sub-category
@@ -157,7 +157,7 @@ export default function SpecializationDetail({
           </div>
         </div>
 
-        {/* Difficulty */}
+                          
         <div>
           <label className="text-[11px] font-bold text-[#64748B] block mb-1">
             Difficulty
@@ -177,7 +177,7 @@ export default function SpecializationDetail({
           </div>
         </div>
 
-        {/* Status */}
+                      
         <div>
           <label className="text-[11px] font-bold text-[#64748B] block mb-1">
             Status
@@ -197,7 +197,7 @@ export default function SpecializationDetail({
           </div>
         </div>
 
-        {/* Sort By */}
+                       
         <div>
           <label className="text-[11px] font-bold text-[#64748B] block mb-1">
             Sort By
@@ -217,7 +217,7 @@ export default function SpecializationDetail({
         </div>
       </div>
 
-      {/* Main Empty State Content */}
+                                      
       <div className="bg-white rounded-[8px] border border-[#E2E8F0] shadow-[0_4px_16px_rgba(11,29,58,0.04)] p-12 sm:p-16 flex flex-col items-center justify-center text-center gap-3">
         <div className="w-14 h-14 rounded-full bg-[#F0F4FF] border border-[#0B1D3A]/[0.08] flex items-center justify-center text-[#C99A2E] mb-1">
           <ClipboardList className="w-6 h-6" />
@@ -230,7 +230,7 @@ export default function SpecializationDetail({
         </p>
       </div>
 
-      {/* Pagination Footer */}
+                               
       <div className="flex items-center justify-between text-xs text-[#64748B] font-medium pt-2">
         <span>Showing 0 of 0 tests</span>
 

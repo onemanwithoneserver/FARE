@@ -37,7 +37,7 @@ export default function MyLearningMobile({
 
   return (
     <div className="min-h-screen w-full bg-[#F8FAFD] flex flex-col font-['Outfit'] select-text relative pb-16">
-      {/* Mobile Top Header */}
+                               
       {!hideSidebar && (
         <header className="h-[52px] bg-white border-b border-slate-200 px-4 flex items-center justify-between sticky top-0 z-40">
           <div className="flex items-center gap-3">
@@ -75,7 +75,7 @@ export default function MyLearningMobile({
         </header>
       )}
 
-      {/* Common Mobile Sidebar Drawer */}
+                                          
       {!hideSidebar && (
         <Sidebar
           isMobile={true}
@@ -85,7 +85,7 @@ export default function MyLearningMobile({
         />
       )}
 
-      {/* Content */}
+                     
       <div className="p-4 flex flex-col gap-4">
         <div>
           <h1 className="text-xl font-black text-[#0B1D3A] tracking-tight">
@@ -96,7 +96,7 @@ export default function MyLearningMobile({
           </p>
         </div>
 
-        {/* Sponsored Ad Banner */}
+                                   
         <AdBanner variant="inline" label="SPONSORED" height={64} />
 
         {myCoursesData.length === 0 && (

@@ -26,7 +26,7 @@ export default function AdActionModal({
     e.preventDefault();
     setIsSubmitted(true);
     setTimeout(() => {
-      // Auto close after showing success
+                                         
     }, 2000);
   };
 
@@ -35,7 +35,7 @@ export default function AdActionModal({
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-white rounded-[12px] border border-[#E2E8F0] shadow-[0_24px_60px_rgba(11,29,58,0.25)] max-w-lg w-full p-6 flex flex-col gap-5 animate-in fade-in zoom-in-95 relative max-h-[90vh] overflow-y-auto">
-        {/* Modal Close Button */}
+                                  
         <button
           type="button"
           onClick={onClose}
@@ -65,7 +65,7 @@ export default function AdActionModal({
           </div>
         ) : (
           <>
-            {/* Header */}
+                          
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-[4px] bg-[#FFFDF5] text-[#A16207] border border-[#FDE68A]">
@@ -83,7 +83,7 @@ export default function AdActionModal({
               </p>
             </div>
 
-            {/* Form */}
+                        
             <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
               <div>
                 <label className="block text-[11px] font-bold text-[#0B1D3A] mb-1">
@@ -140,7 +140,7 @@ export default function AdActionModal({
                 </select>
               </div>
 
-              {/* Verified Perks Banner */}
+                                           
               <div className="bg-[#FEF9EE] border border-[#FDE68A] rounded-[8px] p-3 flex items-start gap-2.5">
                 <ShieldCheck className="w-4 h-4 text-[#C99A2E] shrink-0 mt-0.5" />
                 <div className="text-[11px] text-[#A16207] leading-relaxed">
@@ -148,7 +148,7 @@ export default function AdActionModal({
                 </div>
               </div>
 
-              {/* Form Action Controls */}
+                                          
               <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#E2E8F0] mt-1">
                 <button
                   type="button"

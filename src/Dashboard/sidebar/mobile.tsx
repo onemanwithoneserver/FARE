@@ -107,16 +107,16 @@ export default function MobileSidebar({
 
   return (
     <div className="fixed inset-0 z-50 flex font-['Outfit'] select-none">
-      {/* Backdrop */}
+                      
       <div
         className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity"
         onClick={onClose}
       />
 
-      {/* Drawer */}
+                    
       <div className="relative w-[270px] max-w-[80%] bg-[#0B1D3A] text-slate-300 flex flex-col justify-between h-full shadow-2xl p-4 z-10 overflow-y-auto">
         <div className="flex flex-col gap-4">
-          {/* Header with Close */}
+                                   
           <div className="flex items-center justify-between pb-2 border-b border-[#15315C]/60">
             <div className="bg-white rounded-xl p-1.5 w-9 h-9 flex items-center justify-center shadow-xs">
               <img
@@ -134,7 +134,7 @@ export default function MobileSidebar({
             </button>
           </div>
 
-          {/* Tenant Switcher */}
+                                 
           <div className="relative">
             <div
               onClick={() => setIsTenantMenuOpen(!isTenantMenuOpen)}
@@ -176,7 +176,7 @@ export default function MobileSidebar({
             )}
           </div>
 
-          {/* Nav Items */}
+                           
           <nav className="flex flex-col gap-3 mt-1">
             {sidebarSections.map((section, idx) => (
               <div key={idx} className="flex flex-col gap-1">
@@ -223,7 +223,7 @@ export default function MobileSidebar({
                         </div>
                       </div>
 
-                      {/* Expandable Sub-Folder Controls */}
+                                                            
                       {item.subItems && isExpanded && (
                         <div className="flex flex-col ml-5 pl-2.5 border-l border-[#1B2F56]/80 gap-0.5 my-1">
                           {item.subItems.map((sub, sIdx) => {
@@ -261,7 +261,7 @@ export default function MobileSidebar({
           </nav>
         </div>
 
-        {/* Bottom Sign Out */}
+                               
         <div className="pt-3 border-t border-[#15315C]/60">
           <div
             onClick={() => alert("Signing out...")}

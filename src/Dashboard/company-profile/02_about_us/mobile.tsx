@@ -97,7 +97,7 @@ export default function AboutUsMobile({ onOpenVideo }: AboutUsViewProps) {
           </div>
         </div>
 
-        {/* 2x3 Accreditations & Brand Logos */}
+                                                
         <div>
           <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#7B8DAA] mb-3">
             Accreditations & Guild Logos
@@ -141,7 +141,7 @@ export default function AboutUsMobile({ onOpenVideo }: AboutUsViewProps) {
           </div>
         </div>
 
-        {/* Photo Gallery */}
+                             
         <div>
           <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#7B8DAA] mb-3">
             Corporate Gallery
@@ -168,7 +168,7 @@ export default function AboutUsMobile({ onOpenVideo }: AboutUsViewProps) {
           </div>
         </div>
 
-        {/* Videos */}
+                      
         <div>
           <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#7B8DAA] mb-3">
             Corporate & Walkthrough Videos

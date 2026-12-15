@@ -32,7 +32,7 @@ export default function Desktop() {
       <AmbientBackdrop dark grid arcs />
 
       <div className="max-w-[1380px] mx-auto px-6 sm:px-10 xl:px-14 relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 xl:gap-14 items-end">
-        {/* Left Heading + CTA Column (No Subtitle) */}
+                                                       
         <motion.div
           variants={sequence}
           initial="hidden"
@@ -100,7 +100,7 @@ export default function Desktop() {
             </GoldButton>
           </motion.div>
 
-          {/* Animated Live Practice Topics Ticker */}
+                                                      
           <motion.div
             variants={reveal}
             className="mt-6 flex flex-wrap items-center gap-2 text-[12px] font-semibold text-white/75"
@@ -139,9 +139,9 @@ export default function Desktop() {
           </motion.div>
         </motion.div>
 
-        {/* Right Interactive Q&A Stage with True Downward-Pointing Message Shapes */}
+                                                                                      
         <div className="flex flex-col">
-          {/* Scenario Switcher Pills */}
+                                         
           <div className="flex justify-end mb-2.5">
             <div className="inline-flex items-center gap-1 bg-white/[0.08] backdrop-blur-md border border-white/15 rounded-full p-1">
               {data.exchanges.map((ex, idx) => (
@@ -168,7 +168,7 @@ export default function Desktop() {
             </div>
           </div>
 
-          {/* Non-overlapping 2-Column Speech Bubbles Aligned Above Each Speaker */}
+                                                                                    
           <AnimatePresence mode="wait">
             <motion.div
               key={qaIdx}

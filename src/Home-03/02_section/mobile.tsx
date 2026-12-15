@@ -67,7 +67,7 @@ export default function Mobile() {
         mobile
       />
 
-      {/* Content Card */}
+                          
       <div className="relative bg-white rounded-[4px] border border-[#DCE5F2] shadow-[0_12px_32px_-8px_rgba(11,29,58,0.1)] p-5 overflow-hidden">
         <h3 className="text-[19.5px] font-extrabold text-[#0B1D3A] leading-snug mb-1.5">
           {data.contentCard.title}
@@ -76,7 +76,7 @@ export default function Mobile() {
           {data.contentCard.description}
         </p>
 
-        {/* Interactive 3x2 Segment Grid */}
+                                            
         <ul className="grid grid-cols-3 gap-2">
           {data.contentCard.segments.map((seg, idx) => {
             const Icon = SEGMENT_ICONS[seg.key];
@@ -118,7 +118,7 @@ export default function Mobile() {
           </p>
         </div>
 
-        {/* Interactive Vertical Funnel */}
+                                           
         <p className="text-[13px] font-bold text-[#8A5A00] mt-4 mb-2">
           {data.contentCard.funnelLabel}
         </p>
@@ -161,7 +161,7 @@ export default function Mobile() {
         </div>
       </div>
 
-      {/* Tools Card (Navy) */}
+                               
       <div
         className="relative rounded-[4px] p-5 text-white mt-5 border border-white/15 shadow-[0_18px_40px_-10px_rgba(7,26,73,0.45)] overflow-hidden"
         style={{ background: BG_NAVY }}
@@ -171,7 +171,7 @@ export default function Mobile() {
         </h3>
 
         <div className="flex flex-col gap-3">
-          {/* Quiz */}
+                      
           <div className="bg-white/[0.08] border border-white/15 rounded-[4px] p-3.5">
             <div className="flex items-center justify-between mb-1.5">
               <span className="px-2 py-0.5 rounded-[2px] bg-[#E4C46A]/15 border border-[#E4C46A]/30 text-[#E4C46A] text-[9.5px] font-extrabold tracking-[0.12em] uppercase">
@@ -215,7 +215,7 @@ export default function Mobile() {
             <p className="text-[12.5px] text-white/75">{data.toolsCard.quiz.desc}</p>
           </div>
 
-          {/* Mock Sim with MessageBubble Shapes */}
+                                                    
           <div className="bg-white/[0.08] border border-white/15 rounded-[4px] p-3.5">
             <div className="flex items-center justify-between mb-2">
               <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#E4C46A]">
@@ -257,7 +257,7 @@ export default function Mobile() {
             <p className="text-[12.5px] text-white/75">{data.toolsCard.mock.desc}</p>
           </div>
 
-          {/* Workshops */}
+                           
           <div className="bg-white/[0.08] border border-white/15 rounded-t-[4px] p-3.5">
             <div className="flex flex-col items-center py-1 mb-2 gap-1.5">
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#10B981]/20 text-[#34D399] text-[10px] font-extrabold">
@@ -281,7 +281,7 @@ export default function Mobile() {
         </div>
       </div>
 
-      {/* Experts Card */}
+                          
       <div className="relative bg-white rounded-[4px] border border-[#DCE5F2] shadow-[0_12px_32px_-8px_rgba(11,29,58,0.1)] p-5 mt-5 overflow-hidden">
         <h3 className="text-[19.5px] font-extrabold text-[#0B1D3A] leading-snug mb-3.5">
           {data.expertsCard.title}

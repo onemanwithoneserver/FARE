@@ -142,13 +142,13 @@ export default function FaqsDesktop({ onConnectLiaison, onBack }: FaqsViewProps)
               background: `linear-gradient(170deg, ${NAVY} 0%, #071A49 50%, #0D2240 100%)`,
             }}
           >
-            {/* Top Gold Accent Bar */}
+                                       
             <div
               className="absolute top-0 left-0 right-0 h-[3px]"
               style={{ background: `linear-gradient(90deg, ${GOLD}, ${GOLD_MID})` }}
             />
 
-            {/* Subtle 24px Grid Overlay matching Trainer Directory dark card */}
+                                                                                 
             <div
               className="absolute inset-0 pointer-events-none opacity-[0.04]"
               style={{
@@ -158,7 +158,7 @@ export default function FaqsDesktop({ onConnectLiaison, onBack }: FaqsViewProps)
               }}
             />
 
-            {/* Ambient Gold Glow */}
+                                     
             <motion.div
               animate={{ scale: [1, 1.15, 1], opacity: [0.15, 0.25, 0.15] }}
               transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
@@ -168,7 +168,7 @@ export default function FaqsDesktop({ onConnectLiaison, onBack }: FaqsViewProps)
               }}
             />
 
-            {/* Header Bar */}
+                              
             <div className="flex items-center justify-between gap-2 relative z-10">
               <div
                 className="w-10 h-10 rounded-[4px] flex items-center justify-center text-white luxury-shadow-md"
@@ -183,7 +183,7 @@ export default function FaqsDesktop({ onConnectLiaison, onBack }: FaqsViewProps)
               </div>
             </div>
 
-            {/* Eyebrow, Heading & Subtitle */}
+                                               
             <div className="relative z-10">
               <div className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#D5AA45] mb-1">
                 Priority Liaison Desk
@@ -196,7 +196,7 @@ export default function FaqsDesktop({ onConnectLiaison, onBack }: FaqsViewProps)
               </p>
             </div>
 
-            {/* 3 Structured Glassmorphic Deliverable Rows */}
+                                                              
             <div className="flex flex-col gap-2.5 relative z-10">
               {[
                 {
@@ -243,7 +243,7 @@ export default function FaqsDesktop({ onConnectLiaison, onBack }: FaqsViewProps)
               })}
             </div>
 
-            {/* Actions Side-by-Side (Back on left, Schedule Briefing on right) */}
+                                                                                   
             <div className={`grid ${onBack ? "grid-cols-2" : "grid-cols-1"} gap-2.5 relative z-10 pt-1`}>
               {onBack && (
                 <button

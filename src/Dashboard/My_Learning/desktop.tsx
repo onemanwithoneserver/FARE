@@ -32,7 +32,7 @@ export default function MyLearningDesktop({
 
   const content = (
     <div className="w-full bg-[#F8FAFD] min-h-screen font-['Outfit'] select-text p-6 xl:p-8 flex flex-col gap-6">
-      {/* Header */}
+                    
       <div>
         <h1 className="text-2xl sm:text-3xl font-black text-[#0B1D3A] tracking-tight">
           {myLearningHeader.title}
@@ -42,10 +42,10 @@ export default function MyLearningDesktop({
         </p>
       </div>
 
-      {/* ADVERTISEMENT: My Learning Section */}
+                                                
       <AdBanner variant="leaderboard" label="SPONSORED" height={90} />
 
-      {/* When no content has been shared: Clean Coming Soon State */}
+                                                                      
       {myCoursesData.length === 0 ? (
         <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-12 text-center flex flex-col items-center justify-center gap-4 shadow-[0_4px_16px_rgba(11,29,58,0.04)]">
           <div className="w-16 h-16 rounded-[8px] bg-[#F0F4FF] border border-[#0B1D3A]/[0.08] flex items-center justify-center text-[#C99A2E]">

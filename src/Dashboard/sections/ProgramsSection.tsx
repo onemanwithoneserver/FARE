@@ -97,7 +97,7 @@ export default function ProgramsSection({ onNavigate }: ProgramsSectionProps) {
 
   return (
     <div className="w-full bg-[#F8FAFD] min-h-screen font-['Outfit'] select-text p-6 xl:p-8 flex flex-col gap-6">
-      {/* Header */}
+                    
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl xl:text-2xl font-bold text-[#0B1D3A] tracking-tight">
@@ -119,7 +119,7 @@ export default function ProgramsSection({ onNavigate }: ProgramsSectionProps) {
         </button>
       </div>
 
-      {/* Program Cards Grid */}
+                                
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {programs.map((prog) => (
           <div
@@ -161,7 +161,7 @@ export default function ProgramsSection({ onNavigate }: ProgramsSectionProps) {
                 </span>
               </div>
 
-              {/* Topics Highlight */}
+                                      
               <div className="mt-4 bg-[#F8FAFD] rounded-[8px] border border-[#E2E8F0] p-3.5">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#C99A2E] mb-2">
                   Curriculum Highlights
@@ -177,7 +177,7 @@ export default function ProgramsSection({ onNavigate }: ProgramsSectionProps) {
               </div>
             </div>
 
-            {/* Footer Status & Actions */}
+                                           
             <div>
               {prog.isEnrolled ? (
                 <div className="flex flex-col gap-2">

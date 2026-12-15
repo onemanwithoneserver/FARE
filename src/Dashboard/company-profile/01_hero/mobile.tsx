@@ -64,7 +64,7 @@ export default function HeroMobile({
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 flex flex-col items-center text-center"
       >
-        {/* Compact Visual Showcase */}
+                                       
         <div className="w-full max-w-[320px] sm:max-w-[360px] relative mb-10 group">
           <div className="absolute -inset-1 bg-gradient-to-br from-[#6366F1]/40 via-[#C99A2E]/40 to-[#06B6D4]/40 rounded-[4px] blur-lg transition-all duration-500 opacity-70" />
           <div className="relative w-full h-[320px] sm:h-[360px] rounded-[16px] overflow-hidden luxury-shadow-float border border-white/5">
@@ -107,7 +107,7 @@ export default function HeroMobile({
           {heroData.positioningStatement}
         </p>
 
-        {/* Highlight Chips */}
+                               
         <div className="flex flex-wrap justify-center gap-1.5 mb-6">
           {heroData.highlightChips.map((chip) => (
             <span
@@ -120,7 +120,7 @@ export default function HeroMobile({
           ))}
         </div>
 
-        {/* 2x2 KPI Stats */}
+                             
         <div className="grid grid-cols-2 gap-3 w-full mb-6 text-left">
           {heroData.stats.map((stat) => {
             const accent = statAccentMap[stat.accent];

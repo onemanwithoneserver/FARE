@@ -110,7 +110,7 @@ export default function SkillAssessmentMobile({
 
   return (
     <div className="min-h-screen w-full bg-[#F8FAFD] flex flex-col font-['Outfit'] select-text relative pb-16">
-      {/* Mobile Top Header */}
+                               
       {!hideSidebar && (
         <header className="h-[52px] bg-white border-b border-slate-200 px-4 flex items-center justify-between sticky top-0 z-40">
           <div className="flex items-center gap-3">
@@ -148,7 +148,7 @@ export default function SkillAssessmentMobile({
         </header>
       )}
 
-      {/* Common Mobile Sidebar Drawer */}
+                                          
       {!hideSidebar && (
         <Sidebar
           isMobile={true}
@@ -158,9 +158,9 @@ export default function SkillAssessmentMobile({
         />
       )}
 
-      {/* Main Content */}
+                          
       <div className="p-4 flex flex-col gap-4">
-        {/* Title & Warm Promo Card */}
+                                       
         <div className="flex flex-col gap-2.5">
           <button
             type="button"
@@ -190,7 +190,7 @@ export default function SkillAssessmentMobile({
           </div>
         </div>
 
-        {/* 3 Stat Cards Row */}
+                                
         <div className="grid grid-cols-3 gap-2">
           {skillAssessmentStats.map((stat: SkillStat) => (
             <div
@@ -210,7 +210,7 @@ export default function SkillAssessmentMobile({
           ))}
         </div>
 
-        {/* Format J - Leaderboard Banner */}
+                                             
         <AdBanner
           variant="leaderboard"
           brand="kalpavana"
@@ -219,7 +219,7 @@ export default function SkillAssessmentMobile({
           primaryCtaText="Apply now"
         />
 
-        {/* Specialization Filter Dropdown */}
+                                              
         <div className="relative">
           <button
             type="button"
@@ -253,7 +253,7 @@ export default function SkillAssessmentMobile({
           )}
         </div>
 
-        {/* Stack of Cards with In-Grid Horizontal Logo Ad */}
+                                                              
         <div className="flex flex-col gap-3">
           {filteredSpecializations.map((spec: SkillSpecialization, index: number) => (
             <React.Fragment key={spec.id}>
@@ -284,7 +284,7 @@ export default function SkillAssessmentMobile({
                 </div>
               </div>
 
-              {/* Format K - In-Grid Horizontal Logo Ad */}
+                                                           
               {index === 1 && (
                 <AdBanner
                   variant="in-grid-horizontal"

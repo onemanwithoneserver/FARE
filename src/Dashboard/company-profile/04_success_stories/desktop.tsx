@@ -217,7 +217,7 @@ export default function SuccessStoriesDesktop() {
                     </div>
                   </div>
 
-                  {/* Achievement Metric Boxes matching Section-09 Case Studies */}
+                                                                                   
                   <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-[#0B1D3A]/[0.06]">
                     {story.metrics.map((m) => (
                       <div

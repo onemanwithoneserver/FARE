@@ -81,7 +81,7 @@ export default function SkillAssessmentSection({
 
   return (
     <div className="w-full bg-[#F8FAFD] min-h-screen font-['Outfit'] select-text p-6 xl:p-8 flex flex-col gap-6">
-      {/* Header */}
+                    
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl xl:text-2xl font-bold text-[#0B1D3A] tracking-tight">
@@ -103,7 +103,7 @@ export default function SkillAssessmentSection({
         </button>
       </div>
 
-      {/* Domain Proficiency Summary */}
+                                        
       <div className="bg-white rounded-[8px] border border-[#E2E8F0] p-6 shadow-[0_4px_16px_rgba(11,29,58,0.04)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
@@ -152,7 +152,7 @@ export default function SkillAssessmentSection({
         </div>
       </div>
 
-      {/* Assessment Test Cards */}
+                                   
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {assessments.map((test) => (
           <div
@@ -222,7 +222,7 @@ export default function SkillAssessmentSection({
         ))}
       </div>
 
-      {/* Simulated Modal when Starting Test */}
+                                                
       {selectedAssessment && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-[8px] shadow-[0_20px_50px_rgba(11,29,58,0.3)] border border-[#E2E8F0] max-w-md w-full p-6 flex flex-col gap-4 animate-in fade-in zoom-in-95">

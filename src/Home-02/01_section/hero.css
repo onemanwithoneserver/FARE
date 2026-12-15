@@ -54,7 +54,7 @@
 .fare-hero-mobile .fare-hero-capability-icon { width: 28px; height: 28px; border-radius: 8px; }
 .fare-hero-mobile .fare-hero-capability-icon svg { width: 15px; height: 15px; }
 .fare-hero-mobile .fare-hero-telugu .fare-hero-title { font-size: clamp(18px, 8cqi, 30px); line-height: 1.6; letter-spacing: 0; }
-/* The same dashboard artwork is shared by desktop and the phone preview. */
+                                                                            
 .fare-dashboard-preview { min-width: 0; position: relative; }
 .fare-dashboard-preview-mobile { width: 100%; aspect-ratio: 840 / 660; margin-top: 20px; }
 .fare-dashboard-preview-mobile .fare-dashboard-preview-stage {
@@ -67,7 +67,7 @@
 }
 .fare-dashboard-preview-mobile .fare-hero-preview-desktop { display: flex; width: 760px; margin: 24px 40px 0; }
 
-/* Animate opacity and transforms so the compact layout stays in place. */
+                                                                          
 .fare-hero-desktop::before,
 .fare-hero-mobile::before {
   content: "";

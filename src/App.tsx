@@ -50,7 +50,7 @@ function CompanyProfileRoute({
       localStorage.getItem("fare_company_profile_name") ||
       undefined;
   } catch {
-    // ignore
+             
   }
   const companyName =
     routeState?.companyName ||
@@ -68,10 +68,10 @@ function CompanyProfileRoute({
   }, [location.pathname, location.search, companyName, routeState?.returnUrl, navigate]);
 
   const handleBack = () => {
-    // 1. Check history state returnUrl
+                                       
     let returnUrl = routeState?.returnUrl;
 
-    // 2. Check storage for the respective page where company profile was invoked from
+                                                                                      
     if (!returnUrl || returnUrl.includes("company-profile")) {
       try {
         const stored =
@@ -81,11 +81,11 @@ function CompanyProfileRoute({
           returnUrl = stored;
         }
       } catch {
-        // ignore
+                 
       }
     }
 
-    // 3. Fallback to dashboard courses
+                                       
     if (!returnUrl || returnUrl.includes("company-profile")) {
       returnUrl = `/${viewMode}/dashboard/courses`;
     }
@@ -211,7 +211,7 @@ export default function App() {
               path="/"
               element={<Navigate to={`/${defaultInitialMode}/home`} replace />}
             />
-            {/* Direct top-level routes without mode prefix */}
+                                                               
             <Route
               path="/courses"
               element={<Navigate to={`/${defaultInitialMode}/dashboard-courses`} replace />}

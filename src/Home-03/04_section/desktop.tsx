@@ -113,7 +113,7 @@ export default function Desktop() {
           compact
         />
 
-        {/* Single-Screen Circular Orbital Ecosystem (lg+) */}
+                                                              
         <div className="hidden lg:flex justify-center">
           <div className="relative w-[1140px] h-[552px] shrink-0 origin-top lg:scale-[0.84] xl:scale-[0.95] 2xl:scale-100 lg:-mb-[88px] xl:-mb-[28px] 2xl:mb-0">
             <EcosystemLinesSvg
@@ -121,7 +121,7 @@ export default function Desktop() {
               className="absolute inset-0 w-full h-full pointer-events-none"
             />
 
-            {/* Central FARE Architectural Core Plaque */}
+                                                          
             <motion.div
               initial={{ scale: 0.92, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
@@ -129,7 +129,7 @@ export default function Desktop() {
               transition={{ type: "spring", stiffness: 160, damping: 20 }}
               className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[176px] h-[116px] z-10"
             >
-              {/* Expanding Architectural Sonar Pulse Frames */}
+                                                                
               {!reduce && (
                 <>
                   <span
@@ -144,7 +144,7 @@ export default function Desktop() {
                 </>
               )}
 
-              {/* Rotating Conic Gold Border Frame */}
+                                                      
               <div className="relative w-full h-full rounded-[4px] p-[2px] shadow-[0_22px_50px_-10px_rgba(7,26,73,0.48)] overflow-hidden">
                 <motion.div
                   aria-hidden="true"
@@ -174,10 +174,10 @@ export default function Desktop() {
               </div>
             </motion.div>
 
-            {/* 4 Compact Aligned Corner Cards */}
+                                                  
             {data.cards.map((card) => renderCard(card, true))}
 
-            {/* 4 Orbital Pills Seated Directly at 12, 3, 6, 9 o'clock */}
+                                                                          
             {data.connectors.map((label, idx) => {
               const highlighted = activeCardObj?.connectedLabels.includes(idx);
               return (
@@ -197,7 +197,7 @@ export default function Desktop() {
           </div>
         </div>
 
-        {/* Tablet Fallback (< lg) */}
+                                      
         <div className="lg:hidden flex flex-col items-center gap-5">
           <div
             className="w-[156px] h-[96px] rounded-[4px] border-[2px] border-[#C99A2E] flex items-center justify-center my-1 shadow-[0_14px_32px_-8px_rgba(7,26,73,0.4)]"

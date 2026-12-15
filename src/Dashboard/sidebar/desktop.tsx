@@ -101,7 +101,7 @@ export default function DesktopSidebar({
       className={`w-[230px] xl:w-[240px] bg-[#0B1D3A] text-slate-300 flex flex-col justify-between shrink-0 border-r border-[#15315C]/60 py-4 h-full overflow-y-auto font-['Outfit'] select-none z-30 scrollbar-hide [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${className}`}
     >
       <div className="flex flex-col gap-5 px-4">
-        {/* FARE Logo Badge */}
+                               
         <div className="flex items-center gap-2">
           <div className="bg-white rounded-xl p-2 w-11 h-11 flex items-center justify-center shadow-[0_4px_14px_rgba(11,29,58,0.2)]">
             <img
@@ -112,7 +112,7 @@ export default function DesktopSidebar({
           </div>
         </div>
 
-        {/* Tenant / Organization Switcher */}
+                                              
         <div className="relative">
           <div
             onClick={() => setIsTenantMenuOpen(!isTenantMenuOpen)}
@@ -129,7 +129,7 @@ export default function DesktopSidebar({
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-white transition-colors shrink-0" />
           </div>
 
-          {/* Tenant Dropdown Menu */}
+                                      
           {isTenantMenuOpen && (
             <div className="absolute top-full left-0 right-0 mt-1 bg-[#101F3C] border border-[#1B2F56] rounded-[8px] shadow-[0_14px_34px_rgba(11,29,58,0.5)] py-1 z-50">
               {availableTenants.map((tenant) => (
@@ -155,7 +155,7 @@ export default function DesktopSidebar({
           )}
         </div>
 
-        {/* Navigation Sections */}
+                                   
         <nav className="flex flex-col gap-3 mt-1">
           {sidebarSections.map((section, idx) => (
             <div key={idx} className="flex flex-col gap-1">
@@ -203,7 +203,7 @@ export default function DesktopSidebar({
                       </div>
                     </div>
 
-                    {/* Expandable Sub-Folder Controls */}
+                                                          
                     {item.subItems && isExpanded && (
                       <div className="flex flex-col ml-5 pl-2.5 border-l border-[#1B2F56]/80 gap-0.5 my-1 animate-in fade-in duration-150">
                         {item.subItems.map((sub, sIdx) => {
@@ -241,7 +241,7 @@ export default function DesktopSidebar({
         </nav>
       </div>
 
-      {/* Sidebar Bottom Footer */}
+                                   
       <div className="px-4 pt-4 border-t border-[#15315C]/60">
         <div
           onClick={() => alert("Signing out...")}

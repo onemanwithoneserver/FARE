@@ -80,7 +80,7 @@ export default function Desktop() {
           compact
         />
 
-        {/* Card 1: Content — Clean Top Header + Aligned Segments & 7-Stage Funnel */}
+                                                                                      
         <motion.div
           variants={revealScale}
           initial="hidden"
@@ -88,7 +88,7 @@ export default function Desktop() {
           viewport={IN_VIEW}
           className="relative rounded-[4px] bg-white border border-[#DCE5F2] hover:border-[#C99A2E]/45 shadow-[0_16px_42px_-12px_rgba(11,29,58,0.1)] transition-all p-6 lg:p-8 overflow-hidden"
         >
-          {/* Aligned 2-Column Card Header */}
+                                              
           <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-4 lg:gap-8 items-center pb-5 mb-6 border-b border-[#E6ECF5]">
             <h3 className="text-[22px] lg:text-[26px] font-extrabold text-[#0B1D3A] leading-[1.18] tracking-[-0.025em]">
               {data.contentCard.title}
@@ -98,7 +98,7 @@ export default function Desktop() {
             </p>
           </div>
 
-          {/* 6 Equal-Height Property Segments */}
+                                                  
           <motion.ul
             variants={sequence}
             initial="hidden"
@@ -147,7 +147,7 @@ export default function Desktop() {
             })}
           </motion.ul>
 
-          {/* Dynamic Segment Preview Bar */}
+                                             
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSegment.key}
@@ -163,7 +163,7 @@ export default function Desktop() {
             </motion.div>
           </AnimatePresence>
 
-          {/* 7-Stage Sales Funnel */}
+                                      
           <div className="mt-6 pt-5 border-t border-[#E6ECF5]">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <p className="text-[13.5px] font-extrabold text-[#8A5A00]">
@@ -203,7 +203,7 @@ export default function Desktop() {
               })}
             </ol>
 
-            {/* Active Funnel Stage Insight + Plus Topics */}
+                                                             
             <div className="mt-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -237,9 +237,9 @@ export default function Desktop() {
           </div>
         </motion.div>
 
-        {/* Bottom Equal-Height 2-Column Row: Tools Deck (Navy) + Experts (White) */}
+                                                                                     
         <div className="grid grid-cols-1 xl:grid-cols-[1.18fr_0.92fr] gap-6 mt-6 items-stretch">
-          {/* Card 2: Deep Navy Interactive Tools Deck */}
+                                                          
           <motion.div
             variants={revealScale}
             initial="hidden"
@@ -253,7 +253,7 @@ export default function Desktop() {
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 flex-1 relative z-10">
-              {/* Interactive Quiz Module */}
+                                             
               <div className="bg-white/[0.08] hover:bg-white/[0.11] border border-white/15 border-b-0 rounded-t-[4px] p-3.5 flex flex-col justify-between transition-colors">
                 <div className="min-h-[154px] flex flex-col justify-center gap-2.5">
                   <div className="flex items-center justify-between">
@@ -320,7 +320,7 @@ export default function Desktop() {
                 </div>
               </div>
 
-              {/* Interactive Mock Simulation Module */}
+                                                        
               <div className="bg-white/[0.08] hover:bg-white/[0.11] border border-white/15 border-b-0 rounded-t-[4px] p-3.5 flex flex-col justify-between transition-colors">
                 <div className="min-h-[154px] flex flex-col justify-center gap-2">
                   <div className="flex items-center justify-between">
@@ -385,7 +385,7 @@ export default function Desktop() {
                 </div>
               </div>
 
-              {/* Workshops Module */}
+                                      
               <div className="bg-white/[0.08] hover:bg-white/[0.11] border border-white/15 border-b-0 rounded-t-[4px] p-3.5 flex flex-col justify-between transition-colors">
                 <div className="min-h-[154px] flex flex-col items-center justify-center gap-2">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#10B981]/20 border border-[#34D399]/35 text-[#34D399] text-[10px] font-extrabold tracking-[0.12em]">
@@ -408,7 +408,7 @@ export default function Desktop() {
               </div>
             </div>
 
-            {/* Bottom Gold LMS Banner */}
+                                          
             <div
               className="relative z-10 rounded-b-[4px] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[#0B1D3A]"
               style={{
@@ -425,7 +425,7 @@ export default function Desktop() {
             </div>
           </motion.div>
 
-          {/* Card 3: Experts — Equal-Height Aligned Cards */}
+                                                              
           <motion.div
             variants={revealScale}
             initial="hidden"
@@ -476,7 +476,7 @@ export default function Desktop() {
           </motion.div>
         </div>
 
-        {/* Conic Gold Closing Punchline Strip */}
+                                                  
         <motion.div
           variants={reveal}
           initial="hidden"

@@ -64,7 +64,7 @@ export function HeroTowersSvg({
       <circle cx="1115" cy="375" r="325" fill="#EEF4FF" className="h3-halo-outer" />
       <circle cx="1115" cy="375" r="232" fill="#E1ECFF" className="h3-halo-inner" />
 
-      {/* Tower 1: Learn */}
+                            
       <g
         className="h3-tower-loop"
         style={{ transformOrigin: "845px 790px", animationDelay: "0s" }}
@@ -97,7 +97,7 @@ export function HeroTowersSvg({
           Learn
         </text>
 
-        {/* Person 1 */}
+                        
         <g transform="translate(846 550) scale(1.02)">
           <g className="h3-person-idle">
             <path d="M-8 -2V-56M8 -2V-56" stroke="#1E3A74" strokeWidth="14" />
@@ -119,7 +119,7 @@ export function HeroTowersSvg({
         </g>
       </g>
 
-      {/* Tower 2: Practise */}
+                               
       <g
         className="h3-tower-loop"
         style={{ transformOrigin: "1058px 790px", animationDelay: "0.75s" }}
@@ -152,7 +152,7 @@ export function HeroTowersSvg({
           {practiceLabel}
         </text>
 
-        {/* Person 2 */}
+                        
         <g transform="translate(1058 410) scale(1.08)">
           <g className="h3-person-idle" style={{ animationDelay: "1.3s" }}>
             <path d="M-11 -118q-5 -30 12 -31q19 0 16 31l2 18h-32z" fill="#1A1420" />
@@ -174,7 +174,7 @@ export function HeroTowersSvg({
         </g>
       </g>
 
-      {/* Tower 3: Earn */}
+                           
       <g
         className="h3-tower-loop"
         style={{ transformOrigin: "1281px 790px", animationDelay: "1.5s" }}
@@ -208,7 +208,7 @@ export function HeroTowersSvg({
           Earn
         </text>
 
-        {/* Person 3 */}
+                        
         <g transform="translate(1282 252) scale(1.12)">
           <g className="h3-person-idle" style={{ animationDelay: "2.5s" }}>
             <path d="M-9 -2V-58M9 -2V-58" stroke="#1E3A74" strokeWidth="15" />
@@ -626,7 +626,7 @@ export function EcosystemLinesSvg({
 
   return (
     <svg className={className} viewBox="0 0 1140 552" aria-hidden="true">
-      {/* Horizontal Bridge 1: Companies <-> RE Professionals */}
+                                                                 
       <g style={{ transition: "opacity 250ms ease", opacity: topActive ? 1 : 0.2 }}>
         <path
           d="M352 74 L788 74"
@@ -651,7 +651,7 @@ export function EcosystemLinesSvg({
         </circle>
       </g>
 
-      {/* Horizontal Bridge 2: Trainers & Coaches <-> Subject Experts */}
+                                                                         
       <g style={{ transition: "opacity 250ms ease", opacity: bottomActive ? 1 : 0.2 }}>
         <path
           d="M352 478 L788 478"
@@ -676,7 +676,7 @@ export function EcosystemLinesSvg({
         </circle>
       </g>
 
-      {/* Vertical Bridge 3: Companies <-> Trainers */}
+                                                       
       <g style={{ transition: "opacity 250ms ease", opacity: leftActive ? 1 : 0.2 }}>
         <path
           d="M176 242 L176 310"
@@ -687,7 +687,7 @@ export function EcosystemLinesSvg({
         />
       </g>
 
-      {/* Vertical Bridge 4: RE Professionals <-> Subject Experts */}
+                                                                     
       <g style={{ transition: "opacity 250ms ease", opacity: rightActive ? 1 : 0.2 }}>
         <path
           d="M964 242 L964 310"
@@ -698,7 +698,7 @@ export function EcosystemLinesSvg({
         />
       </g>
 
-      {/* Subtle Architectural Guide Frame around Center Hub */}
+                                                                
       <rect
         x="430"
         y="175"
@@ -711,7 +711,7 @@ export function EcosystemLinesSvg({
         strokeWidth="1.5"
       />
 
-      {/* 4 Chamfered Architectural Circuit Traces to Central FARE Hub */}
+                                                                          
       {traces.map((t) => {
         const isOn = activeRole === null || activeRole === t.role;
         const isHi = activeRole === t.role;

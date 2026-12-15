@@ -25,7 +25,7 @@ export default function QuizModal({
   test,
   specializationTitle,
 }: QuizModalProps) {
-  // Modes: "quiz" (answering) or "quiz-end" (results screen)
+                                                             
   const [currentStep, setCurrentStep] = useState<"quiz" | "quiz-end">("quiz-end");
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(1);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -68,7 +68,7 @@ export default function QuizModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-xs font-['Outfit'] select-text animate-in fade-in duration-200">
       <div className="bg-[#F8FAFD] rounded-2xl w-full max-w-3xl max-h-[92vh] shadow-[0_25px_70px_rgba(11,29,58,0.3)] border border-slate-200 overflow-y-auto flex flex-col">
-        {/* Modal Top Header */}
+                                
         <div className="px-5 py-3.5 border-b border-slate-200/80 bg-white flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-900 shrink-0">
@@ -85,7 +85,7 @@ export default function QuizModal({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {/* Quick Step Switcher for Reviewing */}
+                                                     
             <button
               type="button"
               onClick={() => setCurrentStep(currentStep === "quiz" ? "quiz-end" : "quiz")}
@@ -103,9 +103,9 @@ export default function QuizModal({
           </div>
         </div>
 
-        {/* Modal Body */}
+                          
         <div className="p-5 sm:p-6 flex flex-col gap-6">
-          {/* STEP 1: ACTIVE QUIZ QUESTIONS */}
+                                               
           {currentStep === "quiz" && (
             <div className="flex flex-col gap-5">
               <div className="flex items-center justify-between">
@@ -118,7 +118,7 @@ export default function QuizModal({
                 </span>
               </div>
 
-              {/* Progress bar */}
+                                  
               <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
                 <div
                   className="bg-[#0B1D3A] h-full rounded-full transition-all duration-300"
@@ -160,7 +160,7 @@ export default function QuizModal({
                 </div>
               </div>
 
-              {/* Quiz Actions */}
+                                  
               <div className="flex items-center justify-between pt-2">
                 <button
                   type="button"
@@ -194,13 +194,13 @@ export default function QuizModal({
             </div>
           )}
 
-          {/* STEP 2: QUIZ END COMPLETION SCREEN WITH ADVERTISEMENTS & ACTION CONTROLS */}
+                                                                                          
           {currentStep === "quiz-end" && (
             <div className="flex flex-col gap-6">
-              {/* Score Summary Hero Banner */}
+                                               
               <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-[0_4px_20px_rgba(11,29,58,0.05)] flex flex-col md:flex-row items-center justify-between gap-6">
                 <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
-                  {/* Score Circular Badge */}
+                                              
                   <div className="w-20 h-20 rounded-full bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex flex-col items-center justify-center font-black shadow-lg shrink-0 border-4 border-emerald-100">
                     <span className="text-2xl leading-none">85%</span>
                     <span className="text-[9px] font-bold uppercase tracking-wider text-emerald-100 mt-0.5">
@@ -223,7 +223,7 @@ export default function QuizModal({
                   </div>
                 </div>
 
-                {/* Score Breakdown Pills */}
+                                             
                 <div className="grid grid-cols-2 gap-2.5 w-full md:w-auto shrink-0">
                   <div className="bg-slate-50 border border-slate-200/80 rounded-lg p-3 text-center">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
@@ -244,7 +244,7 @@ export default function QuizModal({
                 </div>
               </div>
 
-              {/* PRIMARY ACTION CONTROLS: Join Now, Apply, Retake, etc. */}
+                                                                            
               <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-xs">
                 <div>
                   <h4 className="text-xs font-bold text-slate-800">
@@ -287,7 +287,7 @@ export default function QuizModal({
                 </div>
               </div>
 
-              {/* ADVERTISEMENT INTEGRATION FOR QUIZ END (Format I) */}
+                                                                       
               <AdBanner
                 variant="quiz-pass"
                 title="You now qualify for roles at these companies"

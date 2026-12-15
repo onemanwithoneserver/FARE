@@ -30,7 +30,7 @@ export default function Mobile() {
         mobile
       />
 
-      {/* Central FARE Hub Plaque */}
+                                     
       <div className="flex flex-col items-center mb-6">
         <div
           className="w-[152px] h-[92px] rounded-[4px] border-[2px] border-[#C99A2E] flex items-center justify-center my-1 shadow-[0_14px_30px_-8px_rgba(7,26,73,0.4)]"
@@ -58,7 +58,7 @@ export default function Mobile() {
         </div>
       </div>
 
-      {/* Compact Aligned Role Cards Stack */}
+                                              
       <div className="flex flex-col gap-3.5">
         {orderedCards.map((card) => (
           <article

@@ -143,7 +143,7 @@ export default function KnowledgeBankDesktop({
 
   const content = (
     <div className="w-full bg-[#F8FAFD] min-h-screen font-['Outfit'] select-text p-6 xl:p-8">
-      {/* Top Header Row with Title & "Build your knowledge" Box */}
+                                                                    
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-xl xl:text-2xl font-bold text-[#0B1D3A] tracking-tight">
@@ -154,7 +154,7 @@ export default function KnowledgeBankDesktop({
           </p>
         </div>
 
-        {/* Top-Right Warm Cream Promo Card (matching Knowledge Bank reference) */}
+                                                                                   
         <button
           type="button"
           onClick={() => dispatchOpenCompanyProfile("Knowledge Bank Partner Program")}
@@ -172,7 +172,7 @@ export default function KnowledgeBankDesktop({
         </button>
       </div>
 
-      {/* Top 3 Stat Cards Row */}
+                                  
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
         {knowledgeBankStats.map((stat) => (
           <div
@@ -197,7 +197,7 @@ export default function KnowledgeBankDesktop({
         ))}
       </div>
 
-      {/* Format J Leaderboard Advertisement Banner */}
+                                                       
       <div className="mt-6">
         <AdBanner
           variant="leaderboard"
@@ -208,7 +208,7 @@ export default function KnowledgeBankDesktop({
         />
       </div>
 
-      {/* Choose a Specialization Header & Filter Dropdown */}
+                                                              
       <div className="flex items-end justify-between mt-8 mb-4">
         <div>
           <h2 className="text-sm font-bold text-[#0B1D3A]">
@@ -258,7 +258,7 @@ export default function KnowledgeBankDesktop({
         </div>
       </div>
 
-      {/* Specializations Grid (2-column layout) with Format K In-Grid Horizontal Logo Card */}
+                                                                                               
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {filteredSpecializations.map((spec, index) => (
           <React.Fragment key={spec.id}>
@@ -267,7 +267,7 @@ export default function KnowledgeBankDesktop({
               className="bg-white rounded-[12px] border border-[#E2E8F0] p-5 flex flex-col justify-between shadow-[0_4px_16px_rgba(11,29,58,0.04)] hover:shadow-[0_18px_40px_rgba(11,29,58,0.12)] hover:border-[#C99A2E]/50 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group min-h-[150px]"
             >
               <div>
-                {/* Icon Box */}
+                                
                 <div
                   className={`w-9 h-9 rounded-[8px] flex items-center justify-center mb-3 shadow-xs transition-transform group-hover:scale-105 ${getColorClasses(
                     spec.color
@@ -276,7 +276,7 @@ export default function KnowledgeBankDesktop({
                   {renderIcon(spec.icon, "w-4 h-4")}
                 </div>
 
-                {/* Title & Description */}
+                                           
                 <h3 className="text-[13px] font-bold text-[#0B1D3A] group-hover:text-[#C99A2E] transition-colors leading-snug">
                   {spec.title}
                 </h3>
@@ -285,7 +285,7 @@ export default function KnowledgeBankDesktop({
                 </p>
               </div>
 
-              {/* Bottom Status Row */}
+                                       
               <div className="flex items-center justify-between mt-4 pt-2 border-t border-slate-100">
                 {spec.testsCount > 0 ? (
                   <span className="text-xs font-bold text-[#C99A2E]">
@@ -300,7 +300,7 @@ export default function KnowledgeBankDesktop({
               </div>
             </div>
 
-            {/* Position K - IN-GRID HORIZONTAL LOGO CARD (160x130 logo) */}
+                                                                            
             {index === 1 && (
               <AdBanner
                 variant="in-grid-horizontal"

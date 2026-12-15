@@ -7,7 +7,7 @@ export type { SponsoredCardProps, AdSize, SponsorBrandId, SponsorBrandConfig };
 export { SponsoredCard, BrandLogoTile, SPONSOR_BRANDS };
 export default SponsoredCard;
 
-// Convenience size wrappers for clean semantic usage across pages
+                                                                  
 export const InGridCardAd = (props: Omit<SponsoredCardProps, "size">) => (
   <SponsoredCard size="card" {...props} />
 );

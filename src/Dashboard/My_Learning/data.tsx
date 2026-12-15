@@ -32,6 +32,6 @@ export const myLearningHeader = {
   subtitle: "Personal learning tracks and enrolled courses will appear here once published.",
 };
 
-// Only enable data when shared by user; empty until content is provided
+                                                                        
 export const myCoursesData: MyLearningCourse[] = [];
 export const certificatesData: CertificateItem[] = [];

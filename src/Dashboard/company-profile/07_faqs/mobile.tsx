@@ -111,7 +111,7 @@ export default function FaqsMobile({ onConnectLiaison, onBack }: FaqsViewProps) 
           })}
         </div>
 
-        {/* Liaison Support Card */}
+                                    
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -214,7 +214,7 @@ export default function FaqsMobile({ onConnectLiaison, onBack }: FaqsViewProps) 
             })}
           </div>
 
-          {/* Actions Side-by-Side (Back on left, Schedule Briefing on right) */}
+                                                                                 
           <div className={`grid ${onBack ? "grid-cols-2" : "grid-cols-1"} gap-2 relative z-10 pt-1`}>
             {onBack && (
               <button

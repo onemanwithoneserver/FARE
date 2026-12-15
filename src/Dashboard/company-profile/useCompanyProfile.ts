@@ -20,16 +20,16 @@ export interface CompanyProfileViewState {
   companyName?: string;
 }
 
-/**
- * Common dispatch function used across Dashboard sub-pages.
- * Opens in a new window by default ("it should open in window. give one common router").
- */
+   
+                                                            
+                                                                                         
+   
 export const dispatchOpenCompanyProfile = commonDispatchOpenCompanyProfile;
 
-/**
- * Listens for "open-fare-company-profile" events when active (e.g. root Dashboard
- * or standalone sub-pages rendered without the root Dashboard shell).
- */
+   
+                                                                                  
+                                                                      
+   
 export function useCompanyProfile(enabled = true) {
   const [state, setState] = useState<CompanyProfileViewState>({
     isOpen: false,

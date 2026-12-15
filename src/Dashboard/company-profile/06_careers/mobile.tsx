@@ -75,7 +75,7 @@ export default function CareersMobile({ onApplyCareer }: CareersViewProps) {
           title="Careers & Open Positions"
         />
 
-        {/* Modern Filter Dropdown for Mobile */}
+                                                 
         <div ref={dropdownRef} className="relative mb-5 w-full">
           <button
             type="button"

@@ -41,17 +41,17 @@ export function CompanyProfile({
   const [showSectionTabs, setShowSectionTabs] = useState(false);
   const [activeNavId, setActiveNavId] = useState(sectionNavItems[0].id);
 
-  // Video Modal state
+                      
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [selectedVideo, setSelectedVideo] = useState<CompanyVideoItem>(
     aboutUsData.videos[0]
   );
 
-  // Apply / Enquire Modal state
+                                
   const [actionModalOpen, setActionModalOpen] = useState(false);
   const [actionModalTitle, setActionModalTitle] = useState("");
 
-  // Priority Channel Partner Brochure Modal state
+                                                  
   const [partnerBrochureOpen, setPartnerBrochureOpen] = useState(false);
 
   const handleBackClick = () => {
@@ -220,7 +220,7 @@ export function CompanyProfile({
         }`}
       />
 
-      {/* Sticky Navy Glassmorphic Top Breadcrumb & Scroll-Triggered Section Tab Bar */}
+                                                                                        
       <motion.div
         ref={stickyHeaderRef}
         initial={{ opacity: 0, y: -10 }}
@@ -236,7 +236,7 @@ export function CompanyProfile({
         }}
       >
         <div className="px-4 sm:px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
-          {/* Left Back Arrow Control */}
+                                         
           <div className="flex items-center shrink-0">
             <button
               type="button"
@@ -253,7 +253,7 @@ export function CompanyProfile({
             </button>
           </div>
 
-          {/* Center Dynamic Content: Section Tabs (appears ONLY after scrolling past Hero) */}
+                                                                                               
           <div className="flex-1 flex items-center justify-center min-w-0 px-2 sm:px-4">
             <AnimatePresence>
               {!isMobile && showSectionTabs && (
@@ -301,11 +301,11 @@ export function CompanyProfile({
             </AnimatePresence>
           </div>
 
-          {/* Right Spacer to symmetrically balance the Left Back Button */}
+                                                                            
           <div className="w-8 shrink-0" aria-hidden="true" />
         </div>
 
-        {/* Mobile / Narrow Viewport Horizontal Section Tab Bar — appears ONLY after scrolling past Hero */}
+                                                                                                            
         <AnimatePresence>
           {showSectionTabs && (
             <motion.div
@@ -353,7 +353,7 @@ export function CompanyProfile({
         </AnimatePresence>
       </motion.div>
 
-      {/* 01 · Hero Banner & Corporate Stats */}
+                                                
       <HeroSection
         isMobile={isMobile}
         companyName={companyName}
@@ -363,16 +363,16 @@ export function CompanyProfile({
         onJumpToSection={scrollToSection}
       />
 
-      {/* 02 · About Us (Overview, Logos, Gallery & Videos) */}
+                                                               
       <AboutUsSection isMobile={isMobile} onOpenVideo={handleOpenVideo} />
 
-      {/* 03 · Management & Leadership */}
+                                          
       <ManagementLeadershipSection isMobile={isMobile} />
 
-      {/* 04 · Success Stories */}
+                                  
       <SuccessStoriesSection isMobile={isMobile} />
 
-      {/* 05 · Ongoing & Completed Projects (with Priority Channel Partner Slider & Brochure) */}
+                                                                                                 
       <ProjectsSection
         isMobile={isMobile}
         onInquireProject={(projectTitle) =>
@@ -381,7 +381,7 @@ export function CompanyProfile({
         onOpenBrochure={() => setPartnerBrochureOpen(true)}
       />
 
-      {/* 06 · Careers & Open Positions */}
+                                           
       <CareersSection
         isMobile={isMobile}
         onApplyCareer={(jobTitle) =>
@@ -389,7 +389,7 @@ export function CompanyProfile({
         }
       />
 
-      {/* 07 · Frequently Asked Questions (FAQs) */}
+                                                    
       <FaqsSection
         isMobile={isMobile}
         onConnectLiaison={() =>
@@ -398,7 +398,7 @@ export function CompanyProfile({
         onBack={handleBackClick}
       />
 
-      {/* Floating Scroll-to-Top Control (appears alongside section tabs) */}
+                                                                             
       <AnimatePresence>
         {showSectionTabs && (
           <motion.button
@@ -421,7 +421,7 @@ export function CompanyProfile({
         )}
       </AnimatePresence>
 
-      {/* Video Player Modal */}
+                                
       <VideoModal
         isOpen={videoModalOpen}
         onClose={() => setVideoModalOpen(false)}
@@ -429,7 +429,7 @@ export function CompanyProfile({
         title={selectedVideo.title}
       />
 
-      {/* Interactive Apply / Enquire Modal */}
+                                               
       <AdActionModal
         isOpen={actionModalOpen}
         onClose={() => setActionModalOpen(false)}
@@ -437,7 +437,7 @@ export function CompanyProfile({
         mandateTitle={actionModalTitle}
       />
 
-      {/* Priority Channel Partner Official Brochure Modal */}
+                                                              
       <PartnerBrochureModal
         isOpen={partnerBrochureOpen}
         onClose={() => setPartnerBrochureOpen(false)}

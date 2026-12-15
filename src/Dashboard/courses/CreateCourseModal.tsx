@@ -24,7 +24,7 @@ export default function CreateCourseModal({
   const [bannerUrl, setBannerUrl] = useState("");
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
 
-  // Generate a random 24-char hex code similar to MongoDB ObjectId
+                                                                   
   const generateHexCode = () => {
     return Array.from({ length: 24 }, () =>
       Math.floor(Math.random() * 16).toString(16)
@@ -99,7 +99,7 @@ export default function CreateCourseModal({
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto font-['Outfit'] select-text">
       <div className="bg-white rounded-[8px] shadow-[0_20px_50px_rgba(11,29,58,0.3)] border border-[#E2E8F0] w-full max-w-2xl p-6 sm:p-8 flex flex-col gap-6 my-8 animate-in fade-in zoom-in-95 duration-150 relative">
-        {/* Modal Header */}
+                            
         <div className="flex items-start justify-between pb-3 border-b border-slate-100">
           <div>
             <h2 className="text-xl font-bold text-[#0B1D3A] tracking-tight">
@@ -119,15 +119,15 @@ export default function CreateCourseModal({
           </button>
         </div>
 
-        {/* Modal Form */}
+                          
         <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-          {/* SECTION 1: BASIC INFO */}
+                                       
           <div className="flex flex-col gap-3.5">
             <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#C99A2E]">
               Basic Info
             </h3>
 
-            {/* Title */}
+                         
             <div>
               <label className="text-xs font-semibold text-[#0B1D3A] block mb-1.5">
                 Title *
@@ -142,7 +142,7 @@ export default function CreateCourseModal({
               />
             </div>
 
-            {/* Course Code */}
+                               
             <div>
               <label className="text-xs font-semibold text-[#0B1D3A] block mb-1.5">
                 Course Code *
@@ -174,15 +174,15 @@ export default function CreateCourseModal({
             </div>
           </div>
 
-          {/* SECTION 2: CLASSIFICATION */}
+                                           
           <div className="flex flex-col gap-3.5">
             <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#C99A2E]">
               Classification
             </h3>
 
-            {/* Row 1: Category & Language */}
+                                              
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {/* Category */}
+                              
               <div>
                 <label className="text-xs font-semibold text-[#0B1D3A] block mb-1.5">
                   Category
@@ -204,7 +204,7 @@ export default function CreateCourseModal({
                 </div>
               </div>
 
-              {/* Language */}
+                              
               <div>
                 <label className="text-xs font-semibold text-[#0B1D3A] block mb-1.5">
                   Language
@@ -227,9 +227,9 @@ export default function CreateCourseModal({
               </div>
             </div>
 
-            {/* Row 2: Skill Level, Duration & Status */}
+                                                         
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              {/* Skill Level */}
+                                 
               <div>
                 <label className="text-xs font-semibold text-[#0B1D3A] block mb-1.5">
                   Skill Level
@@ -250,7 +250,7 @@ export default function CreateCourseModal({
                 </div>
               </div>
 
-              {/* Duration */}
+                              
               <div>
                 <label className="text-xs font-semibold text-[#0B1D3A] block mb-1.5">
                   Duration (mins)
@@ -264,7 +264,7 @@ export default function CreateCourseModal({
                 />
               </div>
 
-              {/* Status */}
+                            
               <div>
                 <label className="text-xs font-semibold text-[#0B1D3A] block mb-1.5">
                   Status
@@ -285,14 +285,14 @@ export default function CreateCourseModal({
             </div>
           </div>
 
-          {/* SECTION 3: MEDIA */}
+                                  
           <div className="flex flex-col gap-3.5">
             <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#C99A2E]">
               Media
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Thumbnail Image Dropzone */}
+                                              
               <div>
                 <label className="text-xs font-semibold text-[#0B1D3A] block mb-1.5">
                   Thumbnail Image
@@ -321,7 +321,7 @@ export default function CreateCourseModal({
                 </label>
               </div>
 
-              {/* Banner URL */}
+                                
               <div>
                 <label className="text-xs font-semibold text-[#0B1D3A] block mb-1.5">
                   Banner URL
@@ -337,7 +337,7 @@ export default function CreateCourseModal({
             </div>
           </div>
 
-          {/* Modal Actions */}
+                               
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
             <button
               type="button"

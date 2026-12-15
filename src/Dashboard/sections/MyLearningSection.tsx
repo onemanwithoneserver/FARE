@@ -46,7 +46,7 @@ export default function MyLearningSection({ onNavigate }: MyLearningSectionProps
 
   return (
     <div className="w-full bg-[#F8FAFD] min-h-screen font-['Outfit'] select-text p-6 xl:p-8 flex flex-col gap-6">
-      {/* Header */}
+                    
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl xl:text-2xl font-bold text-[#0B1D3A] tracking-tight">
@@ -57,7 +57,7 @@ export default function MyLearningSection({ onNavigate }: MyLearningSectionProps
           </p>
         </div>
 
-        {/* Weekly Goal Widget */}
+                                  
         <div className="bg-white border border-[#E2E8F0] rounded-[8px] px-4 py-2.5 flex items-center gap-3 shadow-[0_4px_16px_rgba(11,29,58,0.04)]">
           <div className="w-9 h-9 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs shrink-0 border border-emerald-200">
             80%
@@ -73,10 +73,10 @@ export default function MyLearningSection({ onNavigate }: MyLearningSectionProps
         </div>
       </div>
 
-      {/* ADVERTISEMENT: Progress & Learning Track Banner */}
+                                                             
       <AdBanner variant="progress" label="SPONSORED AD" height={88} />
 
-      {/* Tabs */}
+                  
       <div className="flex items-center gap-2 border-b border-[#E2E8F0] pb-3 overflow-x-auto">
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -105,7 +105,7 @@ export default function MyLearningSection({ onNavigate }: MyLearningSectionProps
         })}
       </div>
 
-      {/* Tab Content */}
+                         
       {activeTab === "in-progress" && (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {coursesData.slice(0, 6).map((course) => (

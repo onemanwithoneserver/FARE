@@ -90,7 +90,7 @@ export default function DashboardMainMobile({
 
   return (
     <div className="min-h-screen w-full bg-[#F8FAFD] flex flex-col font-['Outfit'] select-text relative pb-16">
-      {/* Mobile Top Header */}
+                               
       {!hideSidebar && (
         <header className="h-[52px] bg-white border-b border-slate-200 px-4 flex items-center justify-between sticky top-0 z-40">
           <div className="flex items-center gap-3">
@@ -128,7 +128,7 @@ export default function DashboardMainMobile({
         </header>
       )}
 
-      {/* Common Mobile Sidebar Drawer */}
+                                          
       {!hideSidebar && (
         <Sidebar
           isMobile={true}
@@ -138,9 +138,9 @@ export default function DashboardMainMobile({
         />
       )}
 
-      {/* Main Body */}
+                       
       <div className="p-4 flex flex-col gap-5">
-        {/* Company Header */}
+                              
         <div className="flex flex-col gap-2">
           <div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] border border-[#C99A2E]/25 bg-gradient-to-r from-[#C99A2E]/[0.08] to-[#C99A2E]/[0.02] shadow-2xs mb-1">
@@ -166,7 +166,7 @@ export default function DashboardMainMobile({
           </button>
         </div>
 
-        {/* 4 Metric Cards (2x2 Grid) */}
+                                         
         <div className="grid grid-cols-2 gap-3">
           {metricCardsData.map((card: MetricCardData) => (
             <div
@@ -199,13 +199,13 @@ export default function DashboardMainMobile({
           ))}
         </div>
 
-        {/* Sponsored Banner Strip */}
+                                      
         <BannerStripAd
           label="SPONSORED"
           tagline="Pre-Launch Mandates · ORR Exits 6 to 9"
         />
 
-        {/* Zone-wise Learning Summary Stack */}
+                                                
         <div
           className={`bg-white rounded-xl border ${
             isZoneSummaryFocused
@@ -274,7 +274,7 @@ export default function DashboardMainMobile({
           </div>
         </div>
 
-        {/* Quick Actions Stack */}
+                                   
         <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-4 flex flex-col gap-3">
           <h2 className="text-sm font-bold text-slate-900 pb-2 border-b border-slate-100">
             Quick Actions
@@ -295,14 +295,14 @@ export default function DashboardMainMobile({
           </div>
         </div>
 
-        {/* In-Grid Sponsored Card */}
+                                      
         <InGridCardAd
           label="SPONSORED"
           className="min-h-[220px]"
         />
       </div>
 
-      {/* Mobile Modal */}
+                          
       {activeModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 flex flex-col gap-3 animate-in fade-in">

@@ -27,7 +27,7 @@ export interface ProgramDetailProps {
   isMobile?: boolean;
 }
 
-// Cityscape silhouette graphic matching the course detail hero banner
+                                                                      
 function HeroCityscapeGraphic() {
   return (
     <svg
@@ -78,7 +78,7 @@ export default function ProgramDetail({
   onBack,
   isMobile = false,
 }: ProgramDetailProps) {
-  // Stepper state
+                  
   const steps: ProgramStep[] = program.steps && program.steps.length > 0
     ? program.steps
     : [
@@ -92,7 +92,7 @@ export default function ProgramDetail({
         },
       ];
 
-  // Default active step: if program-one-edited default to step 2 (completed quiz matching screenshot), else step 1
+                                                                                                                   
   const defaultStep = program.id === "program-one-edited" ? 2 : 1;
   const [activeStepNumber, setActiveStepNumber] = useState<number>(defaultStep);
   const [activeTab, setActiveTab] = useState<string>("Modules");
@@ -103,11 +103,11 @@ export default function ProgramDetail({
     "mod-2-1": true,
   });
 
-  // Quiz modal state
+                     
   const [isQuizModalOpen, setIsQuizModalOpen] = useState(false);
   const [activeQuizTitle, setActiveQuizTitle] = useState("");
 
-  // Sponsored Ad Action Modal State
+                                    
   const [adModalOpen, setAdModalOpen] = useState(false);
   const [adActionType, setAdActionType] = useState<"apply" | "join">("apply");
   const [adMandateTitle, setAdMandateTitle] = useState("");
@@ -124,7 +124,7 @@ export default function ProgramDetail({
 
   const activeStep = steps.find((s) => s.stepNumber === activeStepNumber) || steps[0];
 
-  // Derived progress statistics
+                                
   const completedCount = steps.filter((s) => s.status === "completed").length;
   const totalCount = program.totalCount || steps.length;
   const progressPercent = Math.round((completedCount / totalCount) * 100);
@@ -132,7 +132,7 @@ export default function ProgramDetail({
     steps.find((s) => s.status === "continue")?.stepNumber ??
     (steps.find((s) => s.status !== "completed")?.stepNumber ?? 1);
 
-  // Find course matching the active step or default to New-Age Team Structure Mastery
+                                                                                      
   const currentCourse: Course =
     allCoursesData.find(
       (c) =>
@@ -160,7 +160,7 @@ export default function ProgramDetail({
         isMobile ? "p-4 pb-16" : "p-6 xl:p-8"
       }`}
     >
-      {/* Top Header: Breadcrumbs & Actions */}
+                                               
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <button
@@ -192,7 +192,7 @@ export default function ProgramDetail({
         </button>
       </div>
 
-      {/* Program Progress Card */}
+                                   
       <div className="w-full bg-white rounded-[10px] border border-[#E2E8F0] p-4 flex flex-col gap-2.5 shadow-2xs">
         <div className="flex items-center justify-between text-xs font-bold text-[#0B1D3A]">
           <span className="text-[#475569]">Program progress</span>
@@ -206,7 +206,7 @@ export default function ProgramDetail({
         </div>
       </div>
 
-      {/* Position P1 - FORMAT H: PROGRAM TITLE SPONSOR */}
+                                                           
       <AdBanner
         variant="program-sponsor"
         label={`LEAD HIRING PARTNER · ${program.title.toUpperCase()}`}
@@ -217,7 +217,7 @@ export default function ProgramDetail({
         onJoin={() => handleOpenAdAction("join", "Northstone Projects")}
       />
 
-      {/* Stepper Grid (3-column responsive grid matching reference screenshots) */}
+                                                                                    
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
         {steps.map((step) => {
           const isActive = step.stepNumber === activeStepNumber;
@@ -236,7 +236,7 @@ export default function ProgramDetail({
                   : "bg-white border border-[#E2E8F0] hover:border-slate-300 shadow-2xs"
               }`}
             >
-              {/* Step Top Badge */}
+                                    
               <div className="flex items-center gap-2">
                 {isCompleted ? (
                   <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0" />
@@ -258,7 +258,7 @@ export default function ProgramDetail({
                 </span>
               </div>
 
-              {/* Step Title */}
+                                
               <h2
                 className={`text-xs sm:text-[13px] leading-snug font-bold ${
                   isActive ? "text-[#0B1D3A]" : "text-[#334155]"
@@ -267,7 +267,7 @@ export default function ProgramDetail({
                 {step.title}
               </h2>
 
-              {/* Step Footer Type */}
+                                      
               <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
                 {isQuiz ? (
                   <>
@@ -291,11 +291,11 @@ export default function ProgramDetail({
         })}
       </div>
 
-      {/* Main Content Area: Dynamically switches based on active step type & completion status */}
+                                                                                                   
       {activeStep.type === "QUIZ" && activeStep.status === "completed" ? (
         /* Branch 1: Completed Quiz View with Format I Quiz Pass Logo Cards */
         <div className="w-full bg-white rounded-[12px] border border-[#E2E8F0] p-6 xl:p-8 flex flex-col gap-6 shadow-[0_4px_16px_rgba(11,29,58,0.03)]">
-          {/* State Badges */}
+                              
           <div className="flex items-center gap-2">
             <span className="bg-white border border-slate-200 text-[#0B1D3A] text-xs font-bold px-2.5 py-0.5 rounded-[4px] shadow-2xs">
               Quiz
@@ -305,12 +305,12 @@ export default function ProgramDetail({
             </span>
           </div>
 
-          {/* Quiz Title */}
+                            
           <h1 className="text-xl md:text-2xl font-black text-[#0B1D3A] tracking-tight">
             {activeStep.title}
           </h1>
 
-          {/* Green Completed Banner Container with Embedded Format I Quiz-Pass Logo Cards */}
+                                                                                              
           <div className="w-full bg-[#F0FDF4] border border-[#DCFCE7] rounded-[12px] p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-5">
             <div className="flex flex-col items-center gap-2">
               <div className="w-10 h-10 rounded-full border-2 border-emerald-500 flex items-center justify-center text-emerald-500 shadow-2xs">
@@ -324,7 +324,7 @@ export default function ProgramDetail({
               )}
             </div>
 
-            {/* FORMAT I: QUIZ-PASS LOGO CARDS (3 x 135px logo) */}
+                                                                   
             <AdBanner
               variant="quiz-pass"
               className="w-full"
@@ -334,7 +334,7 @@ export default function ProgramDetail({
             />
           </div>
 
-          {/* Action Button: Retake Quiz */}
+                                            
           <div className="flex items-center gap-3 pt-1">
             <button
               type="button"
@@ -352,7 +352,7 @@ export default function ProgramDetail({
       ) : activeStep.type === "QUIZ" ? (
         /* Branch 2: In-Progress / Locked Quiz View */
         <div className="w-full bg-white rounded-[12px] border border-[#E2E8F0] p-6 xl:p-8 flex flex-col gap-6 shadow-[0_4px_16px_rgba(11,29,58,0.03)]">
-          {/* State Badges */}
+                              
           <div className="flex items-center gap-2">
             <span className="bg-white border border-slate-200 text-[#0B1D3A] text-xs font-bold px-2.5 py-0.5 rounded-[4px] shadow-2xs">
               Quiz
@@ -362,12 +362,12 @@ export default function ProgramDetail({
             </span>
           </div>
 
-          {/* Quiz Title */}
+                            
           <h1 className="text-xl md:text-2xl font-black text-[#0B1D3A] tracking-tight">
             {activeStep.title}
           </h1>
 
-          {/* Quiz Start Card */}
+                                 
           <div className="w-full bg-[#F8FAFD] border border-[#E2E8F0] rounded-[10px] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex flex-col gap-2 max-w-xl">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#C99A2E]">
@@ -406,7 +406,7 @@ export default function ProgramDetail({
             </button>
           </div>
 
-          {/* Format I Preview for Passing Candidates */}
+                                                         
           <AdBanner
             variant="quiz-pass"
             title="Score 70%+ to unlock interviews at these companies"
@@ -417,7 +417,7 @@ export default function ProgramDetail({
       ) : activeStep.type === "MOCK" ? (
         /* Branch 3: Voice Mock Simulator View */
         <div className="w-full bg-white rounded-[12px] border border-[#E2E8F0] p-6 xl:p-8 flex flex-col gap-6 shadow-[0_4px_16px_rgba(11,29,58,0.03)]">
-          {/* State Badges */}
+                              
           <div className="flex items-center gap-2">
             <span className="bg-white border border-slate-200 text-[#0B1D3A] text-xs font-bold px-2.5 py-0.5 rounded-[4px] shadow-2xs">
               Mock
@@ -427,12 +427,12 @@ export default function ProgramDetail({
             </span>
           </div>
 
-          {/* Mock Title */}
+                            
           <h1 className="text-xl md:text-2xl font-black text-[#0B1D3A] tracking-tight">
             {activeStep.title}
           </h1>
 
-          {/* Voice Simulator Card */}
+                                      
           <div className="w-full bg-[#F8FAFD] border border-[#E2E8F0] rounded-[10px] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex flex-col gap-2 max-w-xl">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#C99A2E]">
@@ -468,7 +468,7 @@ export default function ProgramDetail({
             </button>
           </div>
 
-          {/* Format I Preview for Passing Candidates */}
+                                                         
           <AdBanner
             variant="quiz-pass"
             title="Score 70%+ to unlock interviews at these companies"
@@ -479,7 +479,7 @@ export default function ProgramDetail({
       ) : (
         /* Branch 4: Course View (Matching Reference Screenshot 1) */
         <div className="w-full bg-white rounded-[12px] border border-[#E2E8F0] p-6 xl:p-8 flex flex-col gap-6 shadow-[0_4px_16px_rgba(11,29,58,0.03)]">
-          {/* Course State Badges */}
+                                     
           <div className="flex items-center gap-2">
             <span className="bg-white border border-slate-200 text-[#0B1D3A] text-xs font-bold px-2.5 py-0.5 rounded-[4px] shadow-2xs">
               Course
@@ -495,19 +495,19 @@ export default function ProgramDetail({
             </span>
           </div>
 
-          {/* Hero Banner Card with Format F Hero Sponsor Tile */}
+                                                                  
           <div className="w-full shrink-0 min-h-[190px] bg-gradient-to-r from-[#0B1D3A] via-[#102548] to-[#1A3463] rounded-[12px] overflow-hidden shadow-[0_10px_30px_rgba(11,29,58,0.2)] border border-[#1A3463]/50 relative flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 p-6 xl:p-8 text-white">
             <HeroCityscapeGraphic />
 
             <div className="relative z-10 flex flex-col gap-3 flex-1 min-w-0 w-full">
-              {/* Top Category Badge */}
+                                        
               <div>
                 <span className="bg-[#FFFDF5] text-[#A16207] border border-[#FDE68A] text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-[4px]">
                   {currentCourse.category}
                 </span>
               </div>
 
-              {/* Watermark and Main Title */}
+                                              
               <div className="relative mt-1">
                 <span className="text-white/10 text-xl md:text-2xl font-serif font-black absolute -top-4 left-0 pointer-events-none select-none uppercase">
                   {currentCourse.coverTitle}
@@ -517,12 +517,12 @@ export default function ProgramDetail({
                 </h1>
               </div>
 
-              {/* Course Meta */}
+                                 
               <p className="text-white/70 text-xs font-mono">
                 {currentCourse.id} · {currentCourse.modulesCount} Modules · {currentCourse.lessonsCount} lessons · {currentCourse.duration}
               </p>
 
-              {/* Large Start / Resume CTA Button */}
+                                                     
               <div className="mt-3">
                 <button
                   type="button"
@@ -536,7 +536,7 @@ export default function ProgramDetail({
               </div>
             </div>
 
-            {/* FORMAT F: HERO SPONSOR TILE */}
+                                               
             <div className="relative z-10 shrink-0 w-full sm:w-auto">
               <AdBanner
                 variant="hero-tile"
@@ -548,7 +548,7 @@ export default function ProgramDetail({
             </div>
           </div>
 
-          {/* Tab Navigation */}
+                                
           <div className="flex items-center gap-6 border-b border-[#E2E8F0] overflow-x-auto no-scrollbar">
             {["Overview", "Modules", "Assignments", "Resources", "Discussion"].map((tab) => {
               const isActive = activeTab === tab;
@@ -572,11 +572,11 @@ export default function ProgramDetail({
             })}
           </div>
 
-          {/* Tab Content: Modules Layout */}
+                                             
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-            {/* Left Column (Span 2): Modules Accordion */}
+                                                           
             <div className="lg:col-span-2 flex flex-col gap-4">
-              {/* Top Add Module Button */}
+                                           
               <div className="flex items-center justify-end">
                 <button
                   type="button"
@@ -588,7 +588,7 @@ export default function ProgramDetail({
                 </button>
               </div>
 
-              {/* Modules Accordion List */}
+                                            
               <div className="flex flex-col gap-3">
                 {currentCourse.modules.map((mod, idx) => {
                   const isExpanded = expandedModules[mod.id] ?? false;
@@ -597,7 +597,7 @@ export default function ProgramDetail({
                   return (
                     <div key={mod.id || idx} className="flex flex-col gap-3">
                       <div className="border border-[#E2E8F0] rounded-[8px] bg-white overflow-hidden transition-all shadow-2xs">
-                        {/* Module Accordion Header */}
+                                                       
                         <div
                           onClick={() => toggleModule(mod.id)}
                           className="p-4 flex items-center justify-between cursor-pointer hover:bg-slate-50/60 transition-colors select-none"
@@ -636,7 +636,7 @@ export default function ProgramDetail({
                           </div>
                         </div>
 
-                        {/* Expanded Lessons List */}
+                                                     
                         {isExpanded && (
                           <div className="border-t border-[#E2E8F0] p-4 bg-[#F8FAFD]/40 flex flex-col gap-2.5">
                             {mod.lessons.map((lesson, lIdx) => (
@@ -670,7 +670,7 @@ export default function ProgramDetail({
                               </div>
                             ))}
 
-                            {/* Add Lesson Button */}
+                                                     
                             <div className="pt-1">
                               <button
                                 type="button"
@@ -685,7 +685,7 @@ export default function ProgramDetail({
                         )}
                       </div>
 
-                      {/* Position C4 - FORMAT A BILLBOARD (Between Module 1 and Module 2) */}
+                                                                                              
                       {idx === 0 && (
                         <div className="my-1">
                           <AdBanner
@@ -706,9 +706,9 @@ export default function ProgramDetail({
               </div>
             </div>
 
-            {/* Right Column (Span 1): Progress Card, Sponsored Ad, Instructor (Sticky with independent scroll) */}
+                                                                                                                   
             <div className="flex flex-col gap-4 lg:sticky lg:top-4 self-start max-h-[calc(100vh-2rem)] overflow-y-auto pr-1 scrollbar-hide [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-              {/* Your Progress Card */}
+                                        
               <div className="bg-white border border-[#E2E8F0] rounded-[8px] p-5 flex flex-col gap-4 shadow-2xs">
                 <div className="flex items-center justify-between">
                   <h2 className="text-xs font-bold text-[#0B1D3A] uppercase tracking-wider">
@@ -743,7 +743,7 @@ export default function ProgramDetail({
                 </button>
               </div>
 
-              {/* FORMAT G: SIDEBAR 2x2 LOGO GRID BELOW PROGRESS */}
+                                                                    
               <AdBanner
                 variant="sidebar-grid"
                 label="HIRING FROM THIS COURSE"
@@ -753,7 +753,7 @@ export default function ProgramDetail({
                 className="w-full"
               />
 
-              {/* Instructor Card */}
+                                     
               <div className="bg-white border border-[#E2E8F0] rounded-[8px] p-5 flex flex-col gap-3 shadow-2xs">
                 <h2 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                   Instructor
@@ -777,7 +777,7 @@ export default function ProgramDetail({
         </div>
       )}
 
-      {/* Interactive Quiz Runner / Results Modal */}
+                                                     
       {isQuizModalOpen && (
         <QuizModal
           isOpen={isQuizModalOpen}
@@ -795,7 +795,7 @@ export default function ProgramDetail({
         />
       )}
 
-      {/* Sponsored Ad Action Modal (Apply Now) */}
+                                                   
       <AdActionModal
         isOpen={adModalOpen}
         onClose={() => setAdModalOpen(false)}

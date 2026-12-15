@@ -186,7 +186,7 @@ export default function Dashboard({
   if (isMobile) {
     return (
       <div className="min-h-screen w-full bg-[#F8FAFD] flex flex-col font-['Outfit'] select-text relative pb-16">
-        {/* Mobile Top App Bar */}
+                                  
         <header className="h-[52px] bg-white border-b border-[#E2E8F0] px-4 flex items-center justify-between sticky top-0 z-40 shadow-[0_2px_8px_rgba(11,29,58,0.03)]">
           <div className="flex items-center gap-3">
             <button
@@ -224,7 +224,7 @@ export default function Dashboard({
           </div>
         </header>
 
-        {/* Common Mobile Sidebar Drawer */}
+                                            
         <Sidebar
           isMobile={true}
           isOpen={isMobileDrawerOpen}
@@ -234,7 +234,7 @@ export default function Dashboard({
           onSelectItem={handleSectionSelect}
         />
 
-        {/* Dynamic Section Content */}
+                                       
         <main className="flex-1">
           {renderSectionContent()}
         </main>
@@ -245,7 +245,7 @@ export default function Dashboard({
   // Desktop View
   return (
     <div className="h-full w-full bg-[#F8FAFD] flex overflow-hidden font-['Outfit'] select-text">
-      {/* Common Desktop Left Pane Sidebar */}
+                                              
       <Sidebar
         activeItem={activeSection}
         activeSubItem={activeSubSection}
@@ -253,9 +253,9 @@ export default function Dashboard({
         className="h-full overflow-y-auto shrink-0"
       />
 
-      {/* Main Content Area (Right Pane with independent scroll) */}
+                                                                    
       <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#F8FAFD]">
-        {/* Top Header */}
+                          
         <header className="h-[60px] bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] px-6 xl:px-8 flex items-center justify-between gap-4 shrink-0 z-40 shadow-[0_2px_10px_rgba(11,29,58,0.03)]">
           <h1 className="text-[17px] font-extrabold text-[#0B1D3A] tracking-tight shrink-0">
             {currentHeaderTitle}
@@ -291,7 +291,7 @@ export default function Dashboard({
           </div>
         </header>
 
-        {/* Dynamic Body View */}
+                                 
         <main className="flex-1 min-h-0 overflow-y-auto scrollbar-hide [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {renderSectionContent()}
         </main>

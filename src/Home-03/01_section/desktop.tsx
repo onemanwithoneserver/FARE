@@ -41,11 +41,11 @@ export default function Desktop() {
           "linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 65%, #F4F7FC 100%)",
       }}
     >
-      {/* Full Hyderabad Skyline Silhouette Anchored Flush Along the Bottom */}
+                                                                               
       <HyderabadSkylineSvg className="absolute left-0 bottom-0 w-[56%] max-w-[820px] pointer-events-none z-[1] opacity-90" />
 
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 xl:px-14 relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(380px,0.9fr)_minmax(0,1.1fr)] items-end gap-8 xl:gap-10">
-        {/* Left Copy Column — Kept Exactly as Current Design */}
+                                                                 
         <motion.div
           variants={sequence}
           initial={reduce ? false : "hidden"}
@@ -91,7 +91,7 @@ export default function Desktop() {
             {data.lead}
           </motion.p>
 
-          {/* Dual CTA Row */}
+                              
           <motion.div variants={reveal} className="flex flex-wrap items-center gap-3.5">
             <NavyButton href={FARE_LINKS.quiz}>{data.primaryCta}</NavyButton>
             <GlassButton
@@ -103,7 +103,7 @@ export default function Desktop() {
           </motion.div>
         </motion.div>
 
-        {/* Right Side Open-Canvas Towers & Tower-Anchored Interactive Cards */}
+                                                                                
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -115,7 +115,7 @@ export default function Desktop() {
             className="w-full h-auto block select-none"
           />
 
-          {/* Card 1: Anchored on Tower 1 ("Learn") */}
+                                                       
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
@@ -170,7 +170,7 @@ export default function Desktop() {
             </p>
           </motion.div>
 
-          {/* Card 2: Anchored on Tower 2 ("Practise") */}
+                                                          
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
@@ -221,7 +221,7 @@ export default function Desktop() {
             </AnimatePresence>
           </motion.div>
 
-          {/* Card 3: Anchored on Tower 3 ("Earn") */}
+                                                      
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}

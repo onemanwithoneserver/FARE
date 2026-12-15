@@ -36,7 +36,7 @@ export default function ProjectsMobile({
           title="Ongoing & Completed Projects"
         />
 
-        {/* Priority Channel Partner Card & Brochure CTA */}
+                                                            
         <div
           className="rounded-[4px] text-white p-5 mb-5 border border-white/[0.1] luxury-shadow-float relative overflow-hidden"
           style={{
@@ -91,7 +91,7 @@ export default function ProjectsMobile({
           </div>
         </div>
 
-        {/* Filters */}
+                       
         <div className="flex items-center gap-1.5 overflow-x-auto pb-3 mb-4 scrollbar-hide">
           {(["All", "Ongoing", "Completed"] as const).map((status) => {
             const isActive = projectFilter === status;
@@ -125,7 +125,7 @@ export default function ProjectsMobile({
           })}
         </div>
 
-        {/* Projects Grid List */}
+                                  
         <motion.div layout className="flex flex-col gap-4">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => {

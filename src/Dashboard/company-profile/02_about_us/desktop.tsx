@@ -41,7 +41,7 @@ export default function AboutUsDesktop({ onOpenVideo }: AboutUsViewProps) {
       id="company-sec-about-us"
       className="w-full py-16 px-10 bg-white border-b border-[#0B1D3A]/[0.06] font-['Outfit'] relative overflow-hidden scroll-mt-[72px] fare-noise-overlay"
     >
-      {/* Ambient Radial Blur Orbs */}
+                                      
       <motion.div
         animate={{ x: [0, 24, 0], y: [0, -24, 0], scale: [1, 1.08, 1] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
@@ -60,7 +60,7 @@ export default function AboutUsDesktop({ onOpenVideo }: AboutUsViewProps) {
       />
 
       <div className="max-w-[1200px] mx-auto w-full flex flex-col gap-12 relative z-10">
-        {/* Overview + Mission / Vision */}
+                                           
         <div>
           <SectionHeader
             eyebrow="02 · About Us"
@@ -139,7 +139,7 @@ export default function AboutUsDesktop({ onOpenVideo }: AboutUsViewProps) {
           </motion.div>
         </div>
 
-        {/* Statutory Accreditations & Brand Logos */}
+                                                      
         <div>
           <div className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#7B8DAA] mb-4">
             Official Accreditations, Sanctions & Guild Logos
@@ -194,7 +194,7 @@ export default function AboutUsDesktop({ onOpenVideo }: AboutUsViewProps) {
           </motion.div>
         </div>
 
-        {/* Photo Gallery */}
+                             
         <div>
           <div className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#7B8DAA] mb-4">
             Corporate Gallery & Infrastructure Highlights
@@ -245,7 +245,7 @@ export default function AboutUsDesktop({ onOpenVideo }: AboutUsViewProps) {
           </motion.div>
         </div>
 
-        {/* Corporate Video Showcase */}
+                                        
         <div>
           <div className="text-[13px] font-bold uppercase tracking-[0.1em] text-[#7B8DAA] mb-4">
             Corporate Introduction & Walkthrough Videos

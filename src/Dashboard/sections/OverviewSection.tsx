@@ -114,7 +114,7 @@ export default function OverviewSection({ onNavigate }: OverviewSectionProps) {
 
   return (
     <div className="w-full bg-[#F8FAFD] min-h-screen font-['Outfit'] select-text p-6 xl:p-8 flex flex-col gap-6">
-      {/* Welcome Banner */}
+                            
       <div className="relative rounded-[8px] bg-gradient-to-r from-[#0B1D3A] via-[#102548] to-[#1A3463] border border-[#1A3463]/50 text-white p-6 sm:p-8 overflow-hidden shadow-[0_10px_30px_rgba(11,29,58,0.2)]">
         <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 bg-[radial-gradient(#E5C158_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
 
@@ -150,7 +150,7 @@ export default function OverviewSection({ onNavigate }: OverviewSectionProps) {
         </div>
       </div>
 
-      {/* KPI Cards Row */}
+                           
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {kpis.map((kpi) => {
           const Icon = kpi.icon;
@@ -182,15 +182,15 @@ export default function OverviewSection({ onNavigate }: OverviewSectionProps) {
         })}
       </div>
 
-      {/* Sponsored Leaderboard Banner */}
+                                          
       <LeaderboardAd
         label="SPONSORED"
         tagline="Direct Developer Token Desk & Priority Broker Allocations"
       />
 
-      {/* Main Grid: In Progress Courses & Activity Feed */}
+                                                            
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left 2 Cols: In-Progress Courses */}
+                                                
         <div className="lg:col-span-2 flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <div>
@@ -261,9 +261,9 @@ export default function OverviewSection({ onNavigate }: OverviewSectionProps) {
           </div>
         </div>
 
-        {/* Right 1 Col: Recent Activity & Quick Action */}
+                                                           
         <div className="flex flex-col gap-5">
-          {/* Recent Activity Card */}
+                                      
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs flex flex-col gap-4">
             <h2 className="text-sm font-bold text-slate-900 tracking-tight">
               Recent Milestones
@@ -293,7 +293,7 @@ export default function OverviewSection({ onNavigate }: OverviewSectionProps) {
             </div>
           </div>
 
-          {/* Specialization Recommendation Promo */}
+                                                     
           <div className="bg-[#FFFDF3] border border-[#F6D47B] rounded-2xl p-5 shadow-2xs flex flex-col gap-3">
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-full bg-amber-100 flex items-center justify-center text-amber-600">

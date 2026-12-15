@@ -102,7 +102,7 @@ export default function DashboardMainDesktop({
 
   const content = (
     <div className="w-full bg-[#F8FAFD] min-h-screen font-['Outfit'] select-text p-6 xl:p-8 flex flex-col gap-6">
-      {/* Top Header Row with Company Admin Tag & Invite Members Button */}
+                                                                           
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] border border-[#C99A2E]/25 bg-gradient-to-r from-[#C99A2E]/[0.08] to-[#C99A2E]/[0.02] shadow-2xs mb-1.5">
@@ -129,7 +129,7 @@ export default function DashboardMainDesktop({
         </button>
       </div>
 
-      {/* 4 Metric Cards Row */}
+                                
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         {metricCardsData.map((card: MetricCardData) => (
           <div
@@ -162,15 +162,15 @@ export default function DashboardMainDesktop({
         ))}
       </div>
 
-      {/* Prominent Billboard Sponsored Showcase Banner */}
+                                                           
       <BillboardAd
         label="SPONSORED"
         tagline="Priority channel partner broker allocations with direct developer token desk agreements"
       />
 
-      {/* Two Columns Grid: Zone-wise Learning Summary & Quick Actions */}
+                                                                          
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left Column (8 cols): Zone-wise Learning Summary */}
+                                                                
         <div
           className={`lg:col-span-8 bg-white rounded-[8px] border ${
             isZoneSummaryFocused
@@ -178,7 +178,7 @@ export default function DashboardMainDesktop({
               : "border-[#E2E8F0] hover:border-[#C99A2E]/40"
           } shadow-[0_4px_16px_rgba(11,29,58,0.04)] p-5 sm:p-6 flex flex-col gap-4 transition-all duration-300`}
         >
-          {/* Card Header */}
+                             
           <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
             <h2 className="text-base font-extrabold text-[#0B1D3A] tracking-tight">
               Zone-wise Learning Summary
@@ -193,7 +193,7 @@ export default function DashboardMainDesktop({
             </button>
           </div>
 
-          {/* Table */}
+                       
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -259,7 +259,7 @@ export default function DashboardMainDesktop({
           </div>
         </div>
 
-        {/* Right Column (4 cols): Quick Actions & Sponsored Widget */}
+                                                                       
         <div className="lg:col-span-4 flex flex-col gap-5 self-start w-full">
           <div className="bg-white rounded-[8px] border border-[#E2E8F0] hover:border-[#C99A2E]/40 shadow-[0_4px_16px_rgba(11,29,58,0.04)] p-5 sm:p-6 flex flex-col gap-4 w-full transition-all duration-300">
             <h2 className="text-base font-extrabold text-[#0B1D3A] tracking-tight pb-3 border-b border-[#E2E8F0]">
@@ -293,7 +293,7 @@ export default function DashboardMainDesktop({
         </div>
       </div>
 
-      {/* Interactive Modal for Invite Members / Quick Actions */}
+                                                                  
       {activeModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 flex flex-col gap-4 animate-in fade-in zoom-in-95 relative">

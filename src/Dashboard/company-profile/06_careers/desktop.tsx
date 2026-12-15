@@ -95,7 +95,7 @@ export default function CareersDesktop({ onApplyCareer }: CareersViewProps) {
             title="Careers & Open Positions"
           />
 
-          {/* Modern Filter Dropdown */}
+                                        
           <div ref={dropdownRef} className="relative mb-2 md:mb-10 self-start md:self-auto">
             <button
               type="button"

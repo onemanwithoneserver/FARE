@@ -58,7 +58,7 @@ export default function ProgramsDesktop({
 
   const content = (
     <div className="w-full bg-[#F8FAFD] min-h-screen font-['Outfit'] select-text p-6 xl:p-8 flex flex-col gap-6">
-      {/* Header */}
+                    
       <div>
         <h1 className="text-xl xl:text-2xl font-black text-[#0B1D3A] tracking-tight">
           {programsHeader.title}
@@ -68,10 +68,10 @@ export default function ProgramsDesktop({
         </p>
       </div>
 
-      {/* ADVERTISEMENT: Programs Leaderboard Banner */}
+                                                        
       <AdBanner variant="leaderboard" />
 
-      {/* Program Cards Grid with In-Grid Sponsored Card */}
+                                                            
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
         {filteredPrograms.map((prog: ProgramItem, index: number) => (
           <React.Fragment key={prog.id}>
@@ -79,7 +79,7 @@ export default function ProgramsDesktop({
               className="bg-white rounded-[8px] border border-[#E2E8F0] p-6 flex flex-col justify-between gap-5 shadow-[0_4px_16px_rgba(11,29,58,0.04)] hover:-translate-y-1.5 hover:border-[#C99A2E]/50 hover:shadow-[0_18px_40px_rgba(11,29,58,0.14)] transition-all duration-300 group"
             >
               <div>
-                {/* Card Top Row: Title & Book Icon */}
+                                                       
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <h2 className="text-base font-extrabold text-[#0B1D3A] tracking-tight leading-snug">
@@ -99,26 +99,26 @@ export default function ProgramsDesktop({
                   </div>
                 </div>
 
-                {/* Summary Text */}
+                                    
                 <p className="text-xs text-[#64748B] font-medium mt-3.5 leading-relaxed">
                   {prog.summaryText}
                 </p>
 
-                {/* Three Metric Pills: [Courses] [Quizzes] [Mocks] */}
+                                                                       
                 <div className="flex items-center gap-2 mt-4">
-                  {/* Courses Count */}
+                                       
                   <div className="bg-[#F0F4FF] border border-[#0B1D3A]/[0.08] rounded-[6px] px-2.5 py-1 text-xs font-bold text-[#0B1D3A] flex items-center gap-1.5 shadow-2xs hover:bg-[#E6EEFF] transition-colors">
                     <BookOpen className="w-3.5 h-3.5 text-[#C99A2E]" />
                     <span>{prog.coursesCount}</span>
                   </div>
 
-                  {/* Quizzes Count */}
+                                       
                   <div className="bg-[#F0F4FF] border border-[#0B1D3A]/[0.08] rounded-[6px] px-2.5 py-1 text-xs font-bold text-[#0B1D3A] flex items-center gap-1.5 shadow-2xs hover:bg-[#E6EEFF] transition-colors">
                     <FileText className="w-3.5 h-3.5 text-[#C99A2E]" />
                     <span>{prog.quizzesCount}</span>
                   </div>
 
-                  {/* Mocks Count */}
+                                     
                   <div className="bg-[#F0F4FF] border border-[#0B1D3A]/[0.08] rounded-[6px] px-2.5 py-1 text-xs font-bold text-[#0B1D3A] flex items-center gap-1.5 shadow-2xs hover:bg-[#E6EEFF] transition-colors">
                     <Target className="w-3.5 h-3.5 text-[#C99A2E]" />
                     <span>{prog.mocksCount}</span>
@@ -126,7 +126,7 @@ export default function ProgramsDesktop({
                 </div>
               </div>
 
-              {/* Bottom Full-width Preview Button */}
+                                                      
               <button
                 type="button"
                 onClick={() => setSelectedProgram(prog)}
@@ -139,7 +139,7 @@ export default function ProgramsDesktop({
               </button>
             </div>
 
-            {/* In-Grid Sponsored Card matching Courses Grid */}
+                                                                
             {index === 0 && (
               <AdBanner
                 variant="card"
