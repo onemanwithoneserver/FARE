@@ -78,10 +78,10 @@ const DATA: Record<Language, EcosystemSectionData> = {
       },
     ],
     connectors: [
-      { text: "Jobs and opportunities", left: "50%", top: "12.3%" },
-      { text: "Learning and practice", left: "50%", top: "87.7%" },
-      { text: "Training requirements", left: "32.8%", top: "50%" },
-      { text: "Real market experience", left: "67.2%", top: "50%" },
+      { text: "Jobs and opportunities", left: "50%", top: "13.4%" },
+      { text: "Learning and practice", left: "50%", top: "86.6%" },
+      { text: "Training requirements", left: "15.44%", top: "50%" },
+      { text: "Real market experience", left: "84.56%", top: "50%" },
     ],
   },
   te: {
@@ -127,10 +127,10 @@ const DATA: Record<Language, EcosystemSectionData> = {
       },
     ],
     connectors: [
-      { text: "Jobs, Opportunities", left: "50%", top: "12.3%" },
-      { text: "Learning, Practice", left: "50%", top: "87.7%" },
-      { text: "Training Requirements", left: "32.8%", top: "50%" },
-      { text: "Real Market Experience", left: "67.2%", top: "50%" },
+      { text: "Jobs, Opportunities", left: "50%", top: "13.4%" },
+      { text: "Learning, Practice", left: "50%", top: "86.6%" },
+      { text: "Training Requirements", left: "15.44%", top: "50%" },
+      { text: "Real Market Experience", left: "84.56%", top: "50%" },
     ],
   },
 };

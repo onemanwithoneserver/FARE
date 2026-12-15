@@ -2,28 +2,23 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
-import EventAvailableRoundedIcon from "@mui/icons-material/EventAvailableRounded";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import WorkspacePremiumRoundedIcon from "@mui/icons-material/WorkspacePremiumRounded";
 import { useLanguage } from "../../context/LanguageContext";
-import { FARE_LINKS, scrollToSection, type PlanTabKey } from "../common/types";
+import { FARE_LINKS, scrollToSection } from "../common/types";
 import { HeroTowersSvg, HyderabadSkylineSvg } from "../common/illustrations";
 import {
   Eyebrow,
   GlassButton,
   GoldBar,
   GoldText,
+  MessageBubble,
   NavyButton,
   PointerGlowSection,
 } from "../common/primitives";
 import { reveal, sequence } from "../common/tokens";
 import { getData } from "./data";
 
-interface DesktopProps {
-  onOpenPlan: (tab: PlanTabKey) => void;
-}
-
-export default function Desktop({ onOpenPlan }: DesktopProps) {
+export default function Desktop() {
   const { language } = useLanguage();
   const data = getData(language);
   const reduce = useReducedMotion();
@@ -34,12 +29,13 @@ export default function Desktop({ onOpenPlan }: DesktopProps) {
   const [chatIdx, setChatIdx] = useState<number>(0);
 
   const activeChat = data.floatingChats[chatIdx] || data.floatingChats[0];
+  const isQuizCorrect = selectedQuizIdx === data.floatingQuiz.correctIndex;
 
   return (
     <PointerGlowSection
       id="top"
       ariaLabel={data.headlineLines.join(" ")}
-      className="w-full relative overflow-hidden font-['Outfit'] text-[#0B1D3A] pt-6 lg:pt-8 pb-0"
+      className="w-full relative overflow-hidden font-['Outfit'] text-[#0B1D3A] pt-2"
       style={{
         background:
           "linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 65%, #F4F7FC 100%)",
@@ -105,29 +101,6 @@ export default function Desktop({ onOpenPlan }: DesktopProps) {
               {data.secondaryCta}
             </GlassButton>
           </motion.div>
-
-          {/* Compact Inline Rollout Roadmap Trigger */}
-          <motion.button
-            variants={reveal}
-            type="button"
-            onClick={() => onOpenPlan("professionals")}
-            whileHover={reduce ? undefined : { x: 2 }}
-            className="mt-6 inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white hover:bg-[#FBF5E7]/70 border border-[#DCE5F2] hover:border-[#C99A2E] text-[12.5px] font-semibold text-[#0B1D3A] shadow-[0_4px_14px_rgba(11,29,58,0.05)] transition-colors cursor-pointer group"
-          >
-            <span className="w-2 h-2 rounded-full bg-[#C99A2E] shrink-0" />
-            <span className="text-[#8A5A00] font-extrabold tracking-[0.06em] uppercase text-[11px]">
-              {data.launchStrip.tag}
-            </span>
-            <span className="text-[#94A3B8]">·</span>
-            <span className="inline-flex items-center gap-1 font-bold text-[#0B1D3A] group-hover:text-[#8A5A00] transition-colors">
-              <EventAvailableRoundedIcon sx={{ fontSize: 14, color: "#C99A2E" }} />
-              {data.launchStrip.cta}
-              <ArrowForwardRoundedIcon
-                sx={{ fontSize: 14 }}
-                className="transition-transform group-hover:translate-x-0.5"
-              />
-            </span>
-          </motion.button>
         </motion.div>
 
         {/* Right Side Open-Canvas Towers & Tower-Anchored Interactive Cards */}
@@ -145,11 +118,22 @@ export default function Desktop({ onOpenPlan }: DesktopProps) {
           {/* Card 1: Anchored on Tower 1 ("Learn") */}
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25, duration: 0.45 }}
-            className="absolute left-[0%] bottom-[2.5%] w-[31%] min-w-[178px] max-w-[214px] bg-white text-[#0B1D3A] rounded-[4px] border border-[#E6ECF5] shadow-[0_14px_34px_-6px_rgba(11,29,58,0.16)] p-3 z-20"
+            animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            transition={{
+              opacity: { delay: 0.25, duration: 0.45 },
+              y: { delay: 0.7, duration: 5.2, repeat: Infinity, ease: "easeInOut" },
+            }}
+            className="absolute left-[0%] bottom-[2%] w-[31%] min-w-[180px] max-w-[214px] bg-white text-[#0B1D3A] rounded-[4px] border border-[#DCE5F2] shadow-[0_16px_38px_-6px_rgba(11,29,58,0.18)] p-3 z-20"
           >
-            <p className="font-extrabold text-[12px] xl:text-[12.5px] leading-[1.32] text-[#0B1D3A]">
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] bg-[#EEF4FF] text-[#1D4ED8] text-[9.5px] font-extrabold tracking-[0.12em] uppercase">
+                {data.floatingQuiz.label}
+              </span>
+              <span className="text-[9.5px] font-bold text-[#8A5A00]">
+                Sec 13
+              </span>
+            </div>
+            <p className="font-extrabold text-[12px] xl:text-[12.5px] leading-[1.35] text-[#0B1D3A]">
               {data.floatingQuiz.question}
             </p>
             <div className="flex gap-1.5 mt-2.5">
@@ -161,12 +145,12 @@ export default function Desktop({ onOpenPlan }: DesktopProps) {
                     key={opt}
                     type="button"
                     onClick={() => setSelectedQuizIdx(idx)}
-                    className={`flex-1 inline-flex items-center justify-center gap-0.5 rounded-[4px] py-1.5 text-[11.5px] font-extrabold border transition-all cursor-pointer ${
+                    className={`flex-1 inline-flex items-center justify-center gap-0.5 rounded-[2px] py-1.5 text-[11.5px] font-extrabold border transition-all cursor-pointer ${
                       chosen && right
-                        ? "bg-[#0F8B6D] border-[#0F8B6D] text-white flex-[1.35] shadow-xs"
+                        ? "bg-[#059669] border-[#059669] text-white flex-[1.35] shadow-[0_4px_12px_-2px_rgba(5,150,105,0.4)]"
                         : chosen
                           ? "bg-[#FFF0F3] border-[#E11D48] text-[#BE123C]"
-                          : "bg-white border-[#CBD5E1] text-[#0B1D3A] hover:border-[#C99A2E]"
+                          : "bg-[#FAFCFF] border-[#CBD5E1] text-[#0B1D3A] hover:border-[#C99A2E] hover:bg-[#FBF5E7]/60"
                     }`}
                   >
                     <span>{opt}</span>
@@ -175,13 +159,25 @@ export default function Desktop({ onOpenPlan }: DesktopProps) {
                 );
               })}
             </div>
+            <p
+              className={`mt-2 text-[10.5px] font-bold leading-snug ${
+                isQuizCorrect ? "text-[#047857]" : "text-[#BE123C]"
+              }`}
+            >
+              {isQuizCorrect
+                ? data.floatingQuiz.correctFeedback
+                : data.floatingQuiz.wrongFeedback}
+            </p>
           </motion.div>
 
           {/* Card 2: Anchored on Tower 2 ("Practise") */}
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.38, duration: 0.45 }}
+            animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            transition={{
+              opacity: { delay: 0.38, duration: 0.45 },
+              y: { delay: 1.4, duration: 5.8, repeat: Infinity, ease: "easeInOut" },
+            }}
             onClick={() =>
               setChatIdx((prev) => (prev + 1) % data.floatingChats.length)
             }
@@ -194,7 +190,7 @@ export default function Desktop({ onOpenPlan }: DesktopProps) {
               }
             }}
             title="Click to switch scenario"
-            className="absolute left-[29%] top-[59.5%] w-[34%] min-w-[196px] max-w-[232px] bg-white text-[#0B1D3A] rounded-[4px] border border-[#E6ECF5] hover:border-[#C99A2E]/60 shadow-[0_14px_34px_-6px_rgba(11,29,58,0.16)] p-2.5 z-20 cursor-pointer transition-colors"
+            className="absolute left-[33.5%] top-[58%] w-[33.5%] min-w-[196px] max-w-[232px] bg-white text-[#0B1D3A] rounded-[4px] border border-[#E6ECF5] hover:border-[#C99A2E]/60 shadow-[0_14px_34px_-6px_rgba(11,29,58,0.16)] p-2.5 z-20 cursor-pointer transition-colors"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -203,14 +199,24 @@ export default function Desktop({ onOpenPlan }: DesktopProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.18 }}
-                className="flex flex-col gap-2 text-[11.5px] xl:text-[12px] leading-[1.35]"
+                className="flex flex-col gap-2 px-1.5"
               >
-                <p className="bg-[#EEF4FF] text-[#0B1D3A] rounded-[4px] rounded-bl-[2px] px-2.5 py-2 font-medium mr-2">
+                <MessageBubble
+                  variant="customer"
+                  tail="chat-left"
+                  compact
+                  className="mr-2"
+                >
                   {activeChat.customer}
-                </p>
-                <p className="bg-[#FDF4E1] text-[#0B1D3A] rounded-[4px] rounded-br-[2px] px-2.5 py-2 font-semibold ml-3">
+                </MessageBubble>
+                <MessageBubble
+                  variant="agent"
+                  tail="chat-right"
+                  compact
+                  className="ml-2"
+                >
                   {activeChat.agent}
-                </p>
+                </MessageBubble>
               </motion.div>
             </AnimatePresence>
           </motion.div>
@@ -218,9 +224,12 @@ export default function Desktop({ onOpenPlan }: DesktopProps) {
           {/* Card 3: Anchored on Tower 3 ("Earn") */}
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.45 }}
-            className="absolute left-[60%] top-[39.5%] w-[31%] min-w-[172px] max-w-[210px] bg-white text-[#0B1D3A] rounded-[4px] border border-[#E6ECF5] shadow-[0_14px_34px_-6px_rgba(11,29,58,0.16)] px-3.5 py-3 z-20"
+            animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+            transition={{
+              opacity: { delay: 0.5, duration: 0.45 },
+              y: { delay: 2.1, duration: 6.2, repeat: Infinity, ease: "easeInOut" },
+            }}
+            className="absolute left-[62%] top-[38.5%] w-[31%] min-w-[172px] max-w-[210px] bg-white text-[#0B1D3A] rounded-[4px] border border-[#E6ECF5] shadow-[0_14px_34px_-6px_rgba(11,29,58,0.16)] px-3.5 py-3 z-20"
           >
             <div className="flex items-center gap-1 font-extrabold text-[12.5px] xl:text-[13px] text-[#0B1D3A]">
               <span>{data.floatingApplication.title}</span>

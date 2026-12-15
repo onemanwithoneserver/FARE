@@ -12,6 +12,7 @@ import {
   useSpring,
 } from "motion/react";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
+import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
 import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import { GOLD, IN_VIEW, NAVY, reveal, revealScale, sequence } from "./tokens";
 import "./home03.css";
@@ -130,7 +131,7 @@ export function GoldBar({
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className={`block h-[3px] rounded-full bg-gradient-to-r from-[#C99A2E] via-[#E4C46A] to-[#C99A2E] ${
+      className={`block h-[2px] rounded-full bg-[#C99A2E] ${
         mobile ? "w-12" : "w-16"
       } ${center ? "mx-auto origin-center" : "origin-left"}`}
     />
@@ -211,15 +212,15 @@ export function SectionHeading({
 }
 
 export function AccentHairline({
-  gradient = "linear-gradient(90deg, #1E3A74 0%, #C99A2E 50%, #2563EB 100%)",
+  color = "#C99A2E",
 }: {
-  gradient?: string;
+  color?: string;
 }) {
   return (
     <span
       aria-hidden="true"
-      className="absolute top-0 left-0 right-0 h-[3px] pointer-events-none z-20"
-      style={{ background: gradient }}
+      className="absolute top-0 left-0 right-0 h-[2px] pointer-events-none z-20"
+      style={{ backgroundColor: color }}
     />
   );
 }
@@ -291,39 +292,16 @@ export function MessageBubble({
         </div>
       </div>
 
-      {/* Seamless SVG Speech Pointer Tails */}
-      {tail === "down-left" && (
+      {/* Seamless SVG Speech Pointer Tails (overlapping 2px into box to hide seam) */}
+      {(tail === "down-left" || tail === "down-right") && (
         <svg
           aria-hidden="true"
-          viewBox="0 0 22 13"
-          className="absolute left-7 -bottom-[12px] w-[22px] h-[13px] overflow-visible pointer-events-none"
+          viewBox="0 -2 22 15"
+          className="absolute left-1/2 -translate-x-1/2 -bottom-[11px] w-[22px] h-[15px] overflow-visible pointer-events-none"
         >
+          <path d="M0 -2 L11 12 L22 -2 Z" fill={fill} />
           <path
-            d="M1 0 L5 12 L19 0 Z"
-            fill={fill}
-          />
-          <path
-            d="M1 0 L5 12 L19 0"
-            fill="none"
-            stroke={stroke}
-            strokeWidth="1.2"
-            strokeLinejoin="round"
-          />
-        </svg>
-      )}
-
-      {tail === "down-right" && (
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 22 13"
-          className="absolute right-7 -bottom-[12px] w-[22px] h-[13px] overflow-visible pointer-events-none"
-        >
-          <path
-            d="M3 0 L17 12 L21 0 Z"
-            fill={fill}
-          />
-          <path
-            d="M3 0 L17 12 L21 0"
+            d="M1 0 L11 12 L21 0"
             fill="none"
             stroke={stroke}
             strokeWidth="1.2"
@@ -336,9 +314,9 @@ export function MessageBubble({
         <svg
           aria-hidden="true"
           viewBox="0 0 12 12"
-          className="absolute -left-[8px] bottom-2 w-[9px] h-[10px] overflow-visible pointer-events-none"
+          className="absolute -left-[7px] bottom-2 w-[9px] h-[10px] overflow-visible pointer-events-none"
         >
-          <path d="M10 1 L1 9 L10 10 Z" fill={fill} />
+          <path d="M11 1 L1 9 L11 10 Z" fill={fill} />
           <path
             d="M10 1 L1 9 L10 10"
             fill="none"
@@ -353,9 +331,9 @@ export function MessageBubble({
         <svg
           aria-hidden="true"
           viewBox="0 0 12 12"
-          className="absolute -right-[8px] bottom-2 w-[9px] h-[10px] overflow-visible pointer-events-none"
+          className="absolute -right-[7px] bottom-2 w-[9px] h-[10px] overflow-visible pointer-events-none"
         >
-          <path d="M2 1 L11 9 L2 10 Z" fill={fill} />
+          <path d="M1 1 L11 9 L1 10 Z" fill={fill} />
           <path
             d="M2 1 L11 9 L2 10"
             fill="none"
@@ -673,6 +651,38 @@ function BtnShell({
   );
 }
 
+export function HoverArrow({
+  size = 18,
+  nestedGroup = false,
+}: {
+  size?: number;
+  nestedGroup?: boolean;
+}) {
+  const chevronHover = nestedGroup
+    ? "group-hover/btn:opacity-0 group-hover/btn:translate-x-1"
+    : "group-hover:opacity-0 group-hover:translate-x-1";
+  const arrowHover = nestedGroup
+    ? "group-hover/btn:opacity-100 group-hover/btn:translate-x-0.5"
+    : "group-hover:opacity-100 group-hover:translate-x-0.5";
+
+  return (
+    <span
+      aria-hidden="true"
+      className="relative inline-flex items-center justify-center shrink-0"
+      style={{ width: size, height: size }}
+    >
+      <ChevronRightRoundedIcon
+        sx={{ fontSize: size }}
+        className={`absolute inset-0 transition-all duration-300 opacity-100 ${chevronHover}`}
+      />
+      <ArrowForwardRoundedIcon
+        sx={{ fontSize: size - 1 }}
+        className={`absolute inset-0 transition-all duration-300 opacity-0 -translate-x-1 ${arrowHover}`}
+      />
+    </span>
+  );
+}
+
 export function NavyButton({
   children,
   href,
@@ -694,10 +704,7 @@ export function NavyButton({
         className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out pointer-events-none"
       />
       <span className="relative tracking-wide">{children}</span>
-      <ArrowForwardRoundedIcon
-        sx={{ fontSize: 18 }}
-        className="relative transition-transform duration-200 group-hover:translate-x-1"
-      />
+      <HoverArrow size={18} />
     </BtnShell>
   );
 }
@@ -731,10 +738,7 @@ export function GoldButton({
         className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out pointer-events-none"
       />
       <span className="relative">{children}</span>
-      <ArrowForwardRoundedIcon
-        sx={{ fontSize: 18 }}
-        className="relative transition-transform duration-200 group-hover:translate-x-1"
-      />
+      <HoverArrow size={18} />
     </BtnShell>
   );
 }

@@ -2,26 +2,22 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
-import EventAvailableRoundedIcon from "@mui/icons-material/EventAvailableRounded";
 import WorkspacePremiumRoundedIcon from "@mui/icons-material/WorkspacePremiumRounded";
 import { useLanguage } from "../../context/LanguageContext";
-import { FARE_LINKS, scrollToSection, type PlanTabKey } from "../common/types";
+import { FARE_LINKS, scrollToSection } from "../common/types";
 import { HeroTowersSvg, HyderabadSkylineSvg } from "../common/illustrations";
 import {
   Eyebrow,
   GlassButton,
   GoldBar,
   GoldText,
+  MessageBubble,
   NavyButton,
 } from "../common/primitives";
 import { reveal, sequence } from "../common/tokens";
 import { getData } from "./data";
 
-interface MobileProps {
-  onOpenPlan: (tab: PlanTabKey) => void;
-}
-
-export default function Mobile({ onOpenPlan }: MobileProps) {
+export default function Mobile() {
   const { language } = useLanguage();
   const data = getData(language);
   const [selectedQuizIdx, setSelectedQuizIdx] = useState<number>(
@@ -29,6 +25,7 @@ export default function Mobile({ onOpenPlan }: MobileProps) {
   );
   const [chatIdx, setChatIdx] = useState<number>(0);
   const activeChat = data.floatingChats[chatIdx] || data.floatingChats[0];
+  const isQuizCorrect = selectedQuizIdx === data.floatingQuiz.correctIndex;
 
   return (
     <section
@@ -98,23 +95,18 @@ export default function Mobile({ onOpenPlan }: MobileProps) {
           </GlassButton>
         </motion.div>
 
-        <motion.button
-          variants={reveal}
-          type="button"
-          onClick={() => onOpenPlan("professionals")}
-          className="mt-4 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-[#DCE5F2] text-[12px] font-bold text-[#0B1D3A] shadow-xs cursor-pointer"
-        >
-          <EventAvailableRoundedIcon sx={{ fontSize: 15, color: "#C99A2E" }} />
-          <span className="text-[#8A5A00]">{data.launchStrip.tag}</span>
-          <span>· {data.launchStrip.cta} →</span>
-        </motion.button>
-
         {/* Open-Canvas Towers with Compact Anchored Cards on Mobile */}
         <div className="relative w-full max-w-[360px] mx-auto mt-6">
           <HeroTowersSvg language={language} className="w-full h-auto block" />
 
           {/* Quiz Card on Learn Tower */}
-          <div className="absolute left-0 bottom-[2%] w-[44%] bg-white rounded-[4px] border border-[#E6ECF5] shadow-[0_10px_24px_-4px_rgba(11,29,58,0.16)] p-2 z-20">
+          <div className="absolute left-0 bottom-[2%] w-[46%] bg-white rounded-[4px] border border-[#DCE5F2] shadow-[0_12px_26px_-4px_rgba(11,29,58,0.18)] p-2.5 z-20">
+            <div className="flex items-center justify-between mb-1">
+              <span className="px-1.5 py-0.5 rounded-[2px] bg-[#EEF4FF] text-[#1D4ED8] text-[8px] font-extrabold tracking-[0.1em] uppercase">
+                {data.floatingQuiz.label}
+              </span>
+              <span className="text-[8px] font-bold text-[#8A5A00]">Sec 13</span>
+            </div>
             <p className="font-extrabold text-[9.5px] leading-tight text-[#0B1D3A]">
               {data.floatingQuiz.question}
             </p>
@@ -127,19 +119,29 @@ export default function Mobile({ onOpenPlan }: MobileProps) {
                     key={opt}
                     type="button"
                     onClick={() => setSelectedQuizIdx(idx)}
-                    className={`flex-1 inline-flex items-center justify-center rounded-[2px] py-1 text-[9.5px] font-extrabold border cursor-pointer ${
+                    className={`flex-1 inline-flex items-center justify-center gap-0.5 rounded-[2px] py-1 text-[9.5px] font-extrabold border cursor-pointer ${
                       chosen && right
-                        ? "bg-[#0F8B6D] border-[#0F8B6D] text-white"
+                        ? "bg-[#059669] border-[#059669] text-white"
                         : chosen
                           ? "bg-[#FFF0F3] border-[#E11D48] text-[#BE123C]"
-                          : "bg-white border-[#CBD5E1] text-[#0B1D3A]"
+                          : "bg-[#FAFCFF] border-[#CBD5E1] text-[#0B1D3A]"
                     }`}
                   >
-                    {opt}
+                    <span>{opt}</span>
+                    {chosen && right && <CheckRoundedIcon sx={{ fontSize: 10 }} />}
                   </button>
                 );
               })}
             </div>
+            <p
+              className={`mt-1 text-[8px] font-bold leading-tight ${
+                isQuizCorrect ? "text-[#047857]" : "text-[#BE123C]"
+              }`}
+            >
+              {isQuizCorrect
+                ? data.floatingQuiz.correctFeedback
+                : data.floatingQuiz.wrongFeedback}
+            </p>
           </div>
 
           {/* Chat Card on Practise Tower */}
@@ -163,14 +165,24 @@ export default function Mobile({ onOpenPlan }: MobileProps) {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="flex flex-col gap-1 text-[9px] leading-tight"
+                className="flex flex-col gap-1.5 px-1"
               >
-                <p className="bg-[#EEF4FF] text-[#0B1D3A] rounded-[2px] px-1.5 py-1 font-medium">
+                <MessageBubble
+                  variant="customer"
+                  tail="chat-left"
+                  compact
+                  className="mr-1.5 [&>div]:px-2 [&>div]:py-1 [&>div]:text-[9.5px]"
+                >
                   {activeChat.customer}
-                </p>
-                <p className="bg-[#FDF4E1] text-[#0B1D3A] rounded-[2px] px-1.5 py-1 font-semibold ml-1.5">
+                </MessageBubble>
+                <MessageBubble
+                  variant="agent"
+                  tail="chat-right"
+                  compact
+                  className="ml-1.5 [&>div]:px-2 [&>div]:py-1 [&>div]:text-[9.5px]"
+                >
                   {activeChat.agent}
-                </p>
+                </MessageBubble>
               </motion.div>
             </AnimatePresence>
           </div>

@@ -1,7 +1,7 @@
 export type PlanTabKey = "professionals" | "companies" | "trainers" | "experts";
 
 export const FARE_LINKS: Record<"quiz" | PlanTabKey, string> = {
-  quiz: "https://fare.training",
+  quiz: "https://onemanwithoneserver.github.io/FARE_GAME/#/fix-my-pipe/light",
   professionals: "https://fare.training",
   companies: "https://fare.training",
   trainers: "https://fare.training",

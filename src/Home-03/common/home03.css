@@ -65,11 +65,156 @@
   }
 }
 
+.h3-halo-outer {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: h3-halo-outer 7s ease-in-out infinite;
+}
+
+.h3-halo-inner {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: h3-halo-inner 5.6s ease-in-out infinite -2.2s;
+}
+
+@keyframes h3-halo-outer {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.032);
+    opacity: 1;
+  }
+}
+
+@keyframes h3-halo-inner {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+.h3-win-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: h3-win-glow 2.8s ease-in-out infinite;
+}
+
+@keyframes h3-win-glow {
+  0%,
+  100% {
+    opacity: 0.42;
+    fill: #fff8e8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    fill: #ffffff;
+    transform: scale(1.06);
+  }
+}
+
+.h3-win-dark-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: h3-win-dark-glow 3.4s ease-in-out infinite;
+}
+
+@keyframes h3-win-dark-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+    fill: #9e6e10;
+  }
+  50% {
+    opacity: 0.92;
+    fill: #ffe8a3;
+  }
+}
+
+.h3-person-idle {
+  transform-origin: 0px 0px;
+  animation: h3-person-idle 4.4s ease-in-out infinite;
+}
+
+@keyframes h3-person-idle {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.018);
+  }
+}
+
+.h3-skyline-pulse {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: h3-skyline-pulse 7s ease-in-out infinite;
+}
+
+@keyframes h3-skyline-pulse {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.035);
+  }
+}
+
+.h3-tower-loop {
+  animation: h3-tower-loop 4.8s ease-in-out infinite;
+}
+
+@keyframes h3-tower-loop {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.035);
+  }
+}
+
+.h3-hub-radar {
+  animation: h3-hub-radar 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes h3-hub-radar {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.26, 1.38);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .h3-flow,
   .h3-flow-reverse,
   .h3-ambient::before,
-  .h3-dot {
+  .h3-dot,
+  .h3-halo-outer,
+  .h3-halo-inner,
+  .h3-win-glow,
+  .h3-win-dark-glow,
+  .h3-person-idle,
+  .h3-skyline-pulse,
+  .h3-tower-loop,
+  .h3-hub-radar {
     animation: none !important;
   }
 }

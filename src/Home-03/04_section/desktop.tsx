@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import EventNoteRoundedIcon from "@mui/icons-material/EventNoteRounded";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import HubRoundedIcon from "@mui/icons-material/HubRounded";
 import { useLanguage } from "../../context/LanguageContext";
 import logoTrimmed from "../../Components/FARE_Logo/SVG/Primary Logo Trimmed.svg";
@@ -13,16 +11,13 @@ import {
 import {
   AccentHairline,
   AmbientBackdrop,
+  HoverArrow,
   SectionHeading,
 } from "../common/primitives";
 import { BG_SOFT, IN_VIEW } from "../common/tokens";
 import { getData, type EcosystemCardData } from "./data";
 
-interface DesktopProps {
-  onOpenPlan: (tab: PlanTabKey) => void;
-}
-
-export default function Desktop({ onOpenPlan }: DesktopProps) {
+export default function Desktop() {
   const { language } = useLanguage();
   const data = getData(language);
   const reduce = useReducedMotion();
@@ -43,7 +38,7 @@ export default function Desktop({ onOpenPlan }: DesktopProps) {
         transition={{ type: "spring", stiffness: 280, damping: 22 }}
         className={`${
           absolutePositioned
-            ? `absolute w-[352px] h-[212px] ${card.positionClass}`
+            ? `absolute w-[352px] h-[242px] ${card.positionClass}`
             : "relative w-full"
         } bg-white rounded-[4px] overflow-hidden flex flex-col scroll-mt-[110px] border transition-all duration-300 ${
           isHi
@@ -53,21 +48,21 @@ export default function Desktop({ onOpenPlan }: DesktopProps) {
       >
         <AccentHairline />
         <div
-          className="h-[78px] overflow-hidden shrink-0 relative flex items-center"
+          className="h-[104px] overflow-hidden shrink-0 relative flex items-center border-b border-[#E6ECF5]"
           style={{
             background:
-              "linear-gradient(135deg, #071A49 0%, #0B1D3A 55%, #0D2654 100%)",
+              "radial-gradient(circle at 25% 20%, rgba(201,154,46,0.16), transparent 55%), linear-gradient(135deg, #071A49 0%, #0B1D3A 55%, #0D2654 100%)",
           }}
         >
           <EcosystemCardSceneSvg
             role={card.id}
             className={`w-full h-full object-contain transition-transform duration-500 ${
-              isHi ? "scale-[1.05]" : ""
+              isHi ? "scale-[1.04]" : ""
             }`}
           />
         </div>
 
-        <div className="p-3.5 flex flex-col flex-1 justify-between">
+        <div className="p-4 flex flex-col flex-1 justify-between">
           <div>
             <h3 className="text-[17.5px] font-extrabold text-[#0B1D3A] tracking-[-0.02em] leading-tight">
               {card.title}
@@ -77,32 +72,22 @@ export default function Desktop({ onOpenPlan }: DesktopProps) {
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5 mt-2.5">
+          <div className="mt-2.5 flex justify-end">
             <a
               href={FARE_LINKS[card.id]}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/btn relative overflow-hidden flex-1 inline-flex items-center justify-center gap-1 h-[34px] px-2.5 rounded-[4px] font-semibold text-[11.5px] text-white whitespace-nowrap bg-gradient-to-br from-[#16316A] to-[#0B1D3A] hover:from-[#1E3F85] hover:to-[#0F274D] shadow-[0_6px_14px_-4px_rgba(11,29,58,0.38)] transition-all"
+              className="group/btn relative overflow-hidden w-fit inline-flex items-center justify-center gap-1.5 h-[36px] px-4 rounded-[4px] font-semibold text-[12px] text-white whitespace-nowrap bg-gradient-to-br from-[#16316A] to-[#0B1D3A] hover:from-[#1E3F85] hover:to-[#0F274D] shadow-[0_6px_14px_-4px_rgba(11,29,58,0.38)] transition-all"
             >
               <span
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 pointer-events-none"
               />
               <span className="relative">{card.primaryCta}</span>
-              <ArrowForwardRoundedIcon
-                sx={{ fontSize: 13 }}
-                className="relative shrink-0 transition-transform duration-200 group-hover/btn:translate-x-0.5"
-              />
+              <span className="relative shrink-0">
+                <HoverArrow size={14} nestedGroup />
+              </span>
             </a>
-
-            <button
-              type="button"
-              onClick={() => onOpenPlan(card.id)}
-              className="shrink-0 inline-flex items-center justify-center gap-1 h-[34px] px-2.5 rounded-[4px] bg-[#F8FAFD] border border-[#DCE5F2] hover:border-[#C99A2E] hover:bg-[#FBF5E7] text-[#0B1D3A] hover:text-[#8A5A00] font-semibold text-[11.5px] whitespace-nowrap transition-all cursor-pointer"
-            >
-              <EventNoteRoundedIcon sx={{ fontSize: 13, color: "#C99A2E" }} />
-              <span>{card.secondaryCta}</span>
-            </button>
           </div>
         </div>
       </motion.article>
@@ -130,44 +115,62 @@ export default function Desktop({ onOpenPlan }: DesktopProps) {
 
         {/* Single-Screen Circular Orbital Ecosystem (lg+) */}
         <div className="hidden lg:flex justify-center">
-          <div className="relative w-[1140px] h-[520px] shrink-0 origin-top lg:scale-[0.84] xl:scale-[0.95] 2xl:scale-100 lg:-mb-[84px] xl:-mb-[26px] 2xl:mb-0">
+          <div className="relative w-[1140px] h-[552px] shrink-0 origin-top lg:scale-[0.84] xl:scale-[0.95] 2xl:scale-100 lg:-mb-[88px] xl:-mb-[28px] 2xl:mb-0">
             <EcosystemLinesSvg
               activeRole={hoveredRole}
               className="absolute inset-0 w-full h-full pointer-events-none"
             />
 
-            {/* Central FARE Hub Circle */}
+            {/* Central FARE Architectural Core Plaque */}
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.92, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={IN_VIEW}
               transition={{ type: "spring", stiffness: 160, damping: 20 }}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[144px] h-[144px] rounded-full p-[4px] z-10 shadow-[0_0_0_12px_rgba(201,154,46,0.14),0_22px_48px_-10px_rgba(7,26,73,0.48)] overflow-hidden"
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[176px] h-[116px] z-10"
             >
-              <motion.div
-                aria-hidden="true"
-                animate={reduce ? undefined : { rotate: 360 }}
-                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                className="absolute -inset-[60%]"
-                style={{
-                  background:
-                    "conic-gradient(from 0deg, #C99A2E 0%, #E8CA74 25%, #8A5A00 50%, #E4C46A 75%, #C99A2E 100%)",
-                }}
-              />
-              <div
-                className="relative w-full h-full rounded-full flex items-center justify-center"
-                style={{
-                  background:
-                    "radial-gradient(circle at 35% 30%, #16316A 0%, #0B1D3A 58%, #071A49 100%)",
-                }}
-              >
-                <motion.img
-                  src={logoTrimmed}
-                  alt="FARE"
-                  animate={reduce ? undefined : { scale: [1, 1.03, 1] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                  className="w-[100px] h-auto brightness-0 invert"
+              {/* Expanding Architectural Sonar Pulse Frames */}
+              {!reduce && (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="h3-hub-radar absolute inset-0 rounded-[4px] border border-[#C99A2E]/60 pointer-events-none"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="h3-hub-radar absolute inset-0 rounded-[4px] border border-[#C99A2E]/40 pointer-events-none"
+                    style={{ animationDelay: "1.8s" }}
+                  />
+                </>
+              )}
+
+              {/* Rotating Conic Gold Border Frame */}
+              <div className="relative w-full h-full rounded-[4px] p-[2px] shadow-[0_22px_50px_-10px_rgba(7,26,73,0.48)] overflow-hidden">
+                <motion.div
+                  aria-hidden="true"
+                  animate={reduce ? undefined : { rotate: 360 }}
+                  transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                  className="absolute -inset-[80%]"
+                  style={{
+                    background:
+                      "conic-gradient(from 0deg, transparent 0 55%, #C99A2E 78%, #F3D98B 88%, transparent 100%)",
+                  }}
                 />
+                <div
+                  className="relative w-full h-full rounded-[4px] flex items-center justify-center"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 30% 25%, #16316A 0%, #0B1D3A 58%, #071A49 100%)",
+                  }}
+                >
+                  <motion.img
+                    src={logoTrimmed}
+                    alt="FARE"
+                    animate={reduce ? undefined : { scale: [1, 1.03, 1] }}
+                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                    className="w-[116px] h-auto brightness-0 invert"
+                  />
+                </div>
               </div>
             </motion.div>
 
@@ -197,17 +200,16 @@ export default function Desktop({ onOpenPlan }: DesktopProps) {
         {/* Tablet Fallback (< lg) */}
         <div className="lg:hidden flex flex-col items-center gap-5">
           <div
-            className="w-[136px] h-[136px] rounded-full border-[4px] border-[#C99A2E] flex items-center justify-center my-1"
+            className="w-[156px] h-[96px] rounded-[4px] border-[2px] border-[#C99A2E] flex items-center justify-center my-1 shadow-[0_14px_32px_-8px_rgba(7,26,73,0.4)]"
             style={{
               background:
                 "linear-gradient(135deg, #071A49 0%, #0B1D3A 55%, #16316A 100%)",
-              boxShadow: "0 0 0 10px rgba(201,154,46,0.16)",
             }}
           >
             <img
               src={logoTrimmed}
               alt="FARE"
-              className="w-[96px] h-auto brightness-0 invert"
+              className="w-[104px] h-auto brightness-0 invert"
             />
           </div>
 

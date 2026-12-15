@@ -1,15 +1,13 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
-import EventNoteRoundedIcon from "@mui/icons-material/EventNoteRounded";
 import QuestionAnswerRoundedIcon from "@mui/icons-material/QuestionAnswerRounded";
 import { useLanguage } from "../../context/LanguageContext";
-import { FARE_LINKS, type PlanTabKey } from "../common/types";
+import { FARE_LINKS } from "../common/types";
 import { ClosingQaIllustrationSvg } from "../common/illustrations";
 import {
   AmbientBackdrop,
   Eyebrow,
-  GlassButton,
   GoldBar,
   GoldButton,
   GoldText,
@@ -18,11 +16,7 @@ import {
 import { BG_NAVY } from "../common/tokens";
 import { getData } from "./data";
 
-interface MobileProps {
-  onOpenPlan: (tab: PlanTabKey) => void;
-}
-
-export default function Mobile({ onOpenPlan }: MobileProps) {
+export default function Mobile() {
   const { language } = useLanguage();
   const data = getData(language);
   const [qaIdx, setQaIdx] = useState(0);
@@ -61,19 +55,10 @@ export default function Mobile({ onOpenPlan }: MobileProps) {
 
         <GoldBar center={false} mobile />
 
-        <div className="mt-6 flex flex-col gap-3">
+        <div className="mt-6">
           <GoldButton href={FARE_LINKS.quiz} mobile full>
             {data.ctaLabel}
           </GoldButton>
-          <GlassButton
-            dark
-            mobile
-            full
-            onClick={() => onOpenPlan("professionals")}
-            icon={<EventNoteRoundedIcon sx={{ fontSize: 14 }} />}
-          >
-            {data.planCtaLabel}
-          </GlassButton>
         </div>
 
         {/* Scenario Switcher */}
@@ -124,7 +109,7 @@ export default function Mobile({ onOpenPlan }: MobileProps) {
           </motion.div>
         </AnimatePresence>
 
-        <div className="w-full max-w-[330px] mx-auto mt-3">
+        <div className="w-full max-w-[330px] mx-auto -mt-2">
           <ClosingQaIllustrationSvg className="w-full h-auto block" />
         </div>
       </div>

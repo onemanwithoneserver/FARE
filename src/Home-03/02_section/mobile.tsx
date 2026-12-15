@@ -1,14 +1,11 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import MenuBookRoundedIcon from "@mui/icons-material/MenuBookRounded";
 import HomeWorkRoundedIcon from "@mui/icons-material/HomeWorkRounded";
 import LocationOnRoundedIcon from "@mui/icons-material/LocationOnRounded";
 import ApartmentRoundedIcon from "@mui/icons-material/ApartmentRounded";
 import ParkRoundedIcon from "@mui/icons-material/ParkRounded";
 import PieChartRoundedIcon from "@mui/icons-material/PieChartRounded";
 import TrendingUpRoundedIcon from "@mui/icons-material/TrendingUpRounded";
-import TrackChangesRoundedIcon from "@mui/icons-material/TrackChangesRounded";
-import GroupsRoundedIcon from "@mui/icons-material/GroupsRounded";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
@@ -19,7 +16,6 @@ import {
   WorkshopIllustrationSvg,
 } from "../common/illustrations";
 import {
-  AccentHairline,
   ConicFrame,
   MessageBubble,
   SectionHeading,
@@ -73,17 +69,7 @@ export default function Mobile() {
 
       {/* Content Card */}
       <div className="relative bg-white rounded-[4px] border border-[#DCE5F2] shadow-[0_12px_32px_-8px_rgba(11,29,58,0.1)] p-5 overflow-hidden">
-        <AccentHairline gradient="linear-gradient(90deg, #2563EB, #C99A2E, #10B981)" />
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#EEF4FF] font-bold text-[12.5px] text-[#0B1D3A]">
-          <span
-            className="w-5 h-5 rounded-[4px] inline-flex items-center justify-center text-white"
-            style={{ background: "linear-gradient(135deg, #2563EB, #1D4ED8)" }}
-          >
-            <MenuBookRoundedIcon sx={{ fontSize: 13 }} />
-          </span>
-          <span>{data.contentCard.kicker}</span>
-        </div>
-        <h3 className="text-[19.5px] font-extrabold text-[#0B1D3A] leading-snug mt-3 mb-1.5">
+        <h3 className="text-[19.5px] font-extrabold text-[#0B1D3A] leading-snug mb-1.5">
           {data.contentCard.title}
         </h3>
         <p className="text-[13.5px] text-[#546175] leading-relaxed mb-4">
@@ -177,25 +163,24 @@ export default function Mobile() {
 
       {/* Tools Card (Navy) */}
       <div
-        className="rounded-[4px] p-5 text-white mt-5 border border-white/15 shadow-[0_18px_40px_-10px_rgba(7,26,73,0.45)]"
+        className="relative rounded-[4px] p-5 text-white mt-5 border border-white/15 shadow-[0_18px_40px_-10px_rgba(7,26,73,0.45)] overflow-hidden"
         style={{ background: BG_NAVY }}
       >
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 font-bold text-[12.5px]">
-          <span
-            className="w-5 h-5 rounded-[4px] inline-flex items-center justify-center text-white"
-            style={{ background: "linear-gradient(135deg, #8B5CF6, #6D28D9)" }}
-          >
-            <TrackChangesRoundedIcon sx={{ fontSize: 13 }} />
-          </span>
-          <span>{data.toolsCard.kicker}</span>
-        </div>
-        <h3 className="text-[19.5px] font-extrabold text-white leading-snug mt-3 mb-4">
+        <h3 className="text-[19.5px] font-extrabold text-white leading-snug mb-4">
           {data.toolsCard.title}
         </h3>
 
         <div className="flex flex-col gap-3">
           {/* Quiz */}
           <div className="bg-white/[0.08] border border-white/15 rounded-[4px] p-3.5">
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="px-2 py-0.5 rounded-[2px] bg-[#E4C46A]/15 border border-[#E4C46A]/30 text-[#E4C46A] text-[9.5px] font-extrabold tracking-[0.12em] uppercase">
+                Quick Quiz
+              </span>
+              <span className="text-[10px] font-semibold text-white/60">
+                RERA Sec 13
+              </span>
+            </div>
             <strong className="block text-[13.5px] font-bold leading-snug text-white mb-2">
               {data.toolsCard.quiz.question}
             </strong>
@@ -298,17 +283,7 @@ export default function Mobile() {
 
       {/* Experts Card */}
       <div className="relative bg-white rounded-[4px] border border-[#DCE5F2] shadow-[0_12px_32px_-8px_rgba(11,29,58,0.1)] p-5 mt-5 overflow-hidden">
-        <AccentHairline gradient="linear-gradient(90deg, #10B981, #047857)" />
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#E9FBF3] font-bold text-[12.5px] text-[#0B1D3A]">
-          <span
-            className="w-5 h-5 rounded-[4px] inline-flex items-center justify-center text-white"
-            style={{ background: "linear-gradient(135deg, #10B981, #047857)" }}
-          >
-            <GroupsRoundedIcon sx={{ fontSize: 13 }} />
-          </span>
-          <span>{data.expertsCard.kicker}</span>
-        </div>
-        <h3 className="text-[19.5px] font-extrabold text-[#0B1D3A] leading-snug mt-3 mb-3.5">
+        <h3 className="text-[19.5px] font-extrabold text-[#0B1D3A] leading-snug mb-3.5">
           {data.expertsCard.title}
         </h3>
 
