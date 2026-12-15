@@ -242,7 +242,6 @@ export default function Dashboard({
     );
   }
 
-  // Desktop View
   return (
     <div className="h-full w-full bg-[#F8FAFD] flex overflow-hidden font-['Outfit'] select-text">
                                               

@@ -293,7 +293,6 @@ export default function ProgramDetail({
 
                                                                                                    
       {activeStep.type === "QUIZ" && activeStep.status === "completed" ? (
-        /* Branch 1: Completed Quiz View with Format I Quiz Pass Logo Cards */
         <div className="w-full bg-white rounded-[12px] border border-[#E2E8F0] p-6 xl:p-8 flex flex-col gap-6 shadow-[0_4px_16px_rgba(11,29,58,0.03)]">
                               
           <div className="flex items-center gap-2">
@@ -350,7 +349,6 @@ export default function ProgramDetail({
           </div>
         </div>
       ) : activeStep.type === "QUIZ" ? (
-        /* Branch 2: In-Progress / Locked Quiz View */
         <div className="w-full bg-white rounded-[12px] border border-[#E2E8F0] p-6 xl:p-8 flex flex-col gap-6 shadow-[0_4px_16px_rgba(11,29,58,0.03)]">
                               
           <div className="flex items-center gap-2">
@@ -415,7 +413,6 @@ export default function ProgramDetail({
           />
         </div>
       ) : activeStep.type === "MOCK" ? (
-        /* Branch 3: Voice Mock Simulator View */
         <div className="w-full bg-white rounded-[12px] border border-[#E2E8F0] p-6 xl:p-8 flex flex-col gap-6 shadow-[0_4px_16px_rgba(11,29,58,0.03)]">
                               
           <div className="flex items-center gap-2">
@@ -477,7 +474,6 @@ export default function ProgramDetail({
           />
         </div>
       ) : (
-        /* Branch 4: Course View (Matching Reference Screenshot 1) */
         <div className="w-full bg-white rounded-[12px] border border-[#E2E8F0] p-6 xl:p-8 flex flex-col gap-6 shadow-[0_4px_16px_rgba(11,29,58,0.03)]">
                                      
           <div className="flex items-center gap-2">

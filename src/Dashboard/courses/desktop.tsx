@@ -294,7 +294,6 @@ export default function Desktop({
     setAllCourses(updateCourseList);
   };
 
-  // Add a new lesson
   const handleAddLesson = (
     courseId: string,
     moduleId: string,

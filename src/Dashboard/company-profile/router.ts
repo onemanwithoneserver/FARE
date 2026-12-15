@@ -42,17 +42,12 @@ export function buildCompanyProfileUrl(options?: CompanyProfileRouteOptions): st
   return `/${detectedMode}/${COMPANY_PROFILE_PATH}`;
 }
 
-/**
- * Opens the company profile in a new browser tab.
- * Respects Vite's base path for GitHub Pages and production hosting.
- */
 export function openCompanyProfileInWindow(
   companyName?: string,
   mode?: "desktop" | "mobile"
 ): Window | null {
   if (typeof window === "undefined") return null;
 
-  // Persist invoking path so that clicking back returns to the page where it was invoked
   const currentPath = getNormalizedCurrentPath();
   if (currentPath && !currentPath.includes(COMPANY_PROFILE_PATH)) {
     try {
@@ -82,7 +77,6 @@ export function openCompanyProfileInWindow(
   const baseUrl = rawBase.endsWith("/") ? rawBase.slice(0, -1) : rawBase;
   const fullUrl = `${window.location.origin}${baseUrl}${relativeUrl}`;
 
-  // Use an anchor with target="_blank" to reliably open in a new browser tab
   try {
     const link = document.createElement("a");
     link.href = fullUrl;
@@ -97,10 +91,6 @@ export function openCompanyProfileInWindow(
   }
 }
 
-/**
- * Unified Common Router function for opening / navigating to Company Profile.
- * By default, opens in a new tab per user requirement.
- */
 export function openCompanyProfile(
   companyName?: string,
   options?: { inWindow?: boolean; mode?: "desktop" | "mobile" }
@@ -122,7 +112,6 @@ export function openCompanyProfile(
     return;
   }
 
-  // Only used when inWindow is explicitly false:
   window.dispatchEvent(
     new CustomEvent("open-fare-company-profile", {
       detail: { companyName, inWindow: false, returnUrl: currentPath },
@@ -130,10 +119,6 @@ export function openCompanyProfile(
   );
 }
 
-/**
- * Backwards-compatible dispatch helper used across Dashboard sub-pages.
- * Always opens the Company Profile page in a new tab.
- */
 export function dispatchOpenCompanyProfile(companyName?: string) {
   openCompanyProfile(companyName, { inWindow: true });
 }

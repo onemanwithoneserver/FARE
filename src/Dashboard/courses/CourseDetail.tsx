@@ -215,14 +215,12 @@ export default function CourseDetail({
     setIsAddModuleOpen(false);
   };
 
-  // Calculations
   const totalLessons = modules.reduce((acc, m) => acc + m.lessons.length, 0);
   const completedLessons = modules.reduce(
     (acc, m) => acc + m.lessons.filter((l) => l.isCompleted).length,
     0
   );
 
-  // Lesson Player View (Positions L1, L2, L3)
   const [isL3Saved, setIsL3Saved] = useState(false);
 
   if (activeLesson) {

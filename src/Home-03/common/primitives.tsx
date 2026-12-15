@@ -225,11 +225,6 @@ export function AccentHairline({
   );
 }
 
-/**
- * Crafted speech-bubble message shape with seamless geometric pointer tails.
- * - "down-left" / "down-right": speech tail points downward to a standing speaker below.
- * - "chat-left" / "chat-right": speech tail sits on bottom corner for chat threads.
- */
 export function MessageBubble({
   children,
   variant = "customer",

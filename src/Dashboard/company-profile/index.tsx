@@ -84,7 +84,6 @@ export function CompanyProfile({
     const headerRect = stickyHeaderRef.current?.getBoundingClientRect();
     const headerBottom = headerRect?.bottom ?? 120;
 
-    // Show section tab control only once user scrolls past Hero into 02_about_us or deeper
     const aboutEl = document.getElementById("company-sec-about-us");
     const passedHero = aboutEl
       ? aboutEl.getBoundingClientRect().top <= headerBottom + 160
@@ -92,7 +91,6 @@ export function CompanyProfile({
 
     setShowSectionTabs(passedHero);
 
-    // Compute whether scrolled to bottom for scroll-spy
     let scrollEl: HTMLElement | null = rootRef.current?.parentElement ?? null;
     while (scrollEl && scrollEl.scrollHeight <= scrollEl.clientHeight + 8) {
       scrollEl = scrollEl.parentElement;
@@ -111,7 +109,6 @@ export function CompanyProfile({
 
     if (isProgrammaticScrollRef.current) return;
 
-    // Scroll-spy: switch active tab based on the current section in view
     if (atBottom && passedHero) {
       setActiveNavId(sectionNavItems[sectionNavItems.length - 1].id);
       return;

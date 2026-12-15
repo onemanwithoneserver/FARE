@@ -90,14 +90,12 @@ function CompanyProfileRoute({
       returnUrl = `/${viewMode}/dashboard/courses`;
     }
 
-    // Strip Vite base prefix (/FARE) if stored with full pathname
     const rawBase = import.meta.env.BASE_URL || "/";
     const basePrefix = rawBase.endsWith("/") ? rawBase.slice(0, -1) : rawBase;
     if (basePrefix && returnUrl.startsWith(basePrefix)) {
       returnUrl = returnUrl.slice(basePrefix.length) || "/";
     }
 
-    // Adapt mode prefix if current mode differs
     if (returnUrl.startsWith("/mobile/") && viewMode === "desktop") {
       returnUrl = returnUrl.replace("/mobile/", "/desktop/");
     } else if (returnUrl.startsWith("/desktop/") && viewMode === "mobile") {

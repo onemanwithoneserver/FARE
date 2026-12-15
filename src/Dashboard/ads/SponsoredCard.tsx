@@ -75,7 +75,6 @@ export default function SponsoredCard({
     ...(height ? { minHeight: typeof height === "number" ? `${height}px` : height } : {}),
   };
 
-  // FORMAT E: HIRING PARTNERS LOGO WALL (Full-width larger wall)
   if (size === "hiring-wall") {
     const wallBrands: SponsorBrandId[] = [
       "northstone",
@@ -136,7 +135,6 @@ export default function SponsoredCard({
     );
   }
 
-  // FORMAT F: HERO SPONSOR TILE (Wider right-side course hero partner card)
   if (size === "hero-tile") {
     return (
       <>
@@ -175,7 +173,6 @@ export default function SponsoredCard({
     );
   }
 
-  // FORMAT G: SIDEBAR 2x2 LOGO GRID
   if (size === "sidebar-grid") {
     const gridBrands: SponsorBrandId[] = [
       "northstone",
@@ -232,7 +229,6 @@ export default function SponsoredCard({
     );
   }
 
-  // FORMAT H: PROGRAM TITLE SPONSOR (Wider 340-400x145 logo + wider partner row)
   if (size === "program-sponsor") {
     const partnerRow: SponsorBrandId[] = ["kalpavana", "riverbend", "skyline", "greenacre"];
     return (
@@ -297,7 +293,6 @@ export default function SponsoredCard({
     );
   }
 
-  // FORMAT I: QUIZ-PASS LOGO CARDS (Full-width 3 wider logo cards)
   if (size === "quiz-pass") {
     const passRoles: { brand: SponsorBrandId; role: string; meta: string }[] = [
       { brand: "greenacre", role: "Team Leader", meta: "Medchal · Freelance" },
@@ -382,7 +377,6 @@ export default function SponsoredCard({
     );
   }
 
-  // FORMAT K: IN-GRID HORIZONTAL LOGO CARD (Wider 210-240x145 logo + Apply / Join Now)
   if (size === "in-grid-horizontal") {
     return (
       <>
@@ -438,7 +432,6 @@ export default function SponsoredCard({
     );
   }
 
-  // FORMAT A: LOGO BILLBOARD (Dark navy, wider 260-340x130 logo)
   if (size === "billboard") {
     return (
       <>
@@ -489,7 +482,6 @@ export default function SponsoredCard({
     );
   }
 
-  // FORMAT J: LEADERBOARD BANNER (Full width dark navy, wider 290-380x115 logo) & BANNER-STRIP
   if (size === "leaderboard" || size === "banner-strip") {
     return (
       <>
@@ -547,7 +539,6 @@ export default function SponsoredCard({
     );
   }
 
-  // FORMAT B: SIDEBAR LOGO CARD (Warm cream card with full-width logo)
   if (size === "sidebar-widget" || size === "sidebar-tower") {
     return (
       <>
@@ -604,7 +595,6 @@ export default function SponsoredCard({
     );
   }
 
-  // FORMAT C: LOGO THUMBNAIL CARD (Course-card size) - also handles "card" and "square"
   if (size === "card" || size === "square") {
     return (
       <>
@@ -667,7 +657,6 @@ export default function SponsoredCard({
     );
   }
 
-  // COMPACT-BADGE FORMAT
   return (
     <>
       <div
