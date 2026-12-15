@@ -55,8 +55,8 @@ export default function Mobile() {
 
         <GoldBar center={false} mobile />
 
-        <div className="mt-6">
-          <GoldButton href={FARE_LINKS.quiz} mobile full>
+        <div className="mt-6 flex justify-start">
+          <GoldButton href={FARE_LINKS.quiz} mobile>
             {data.ctaLabel}
           </GoldButton>
         </div>

@@ -26,7 +26,7 @@ import {
   WorkshopIllustrationSvg,
 } from "../common/illustrations";
 import { MessageBubble, SectionHeading } from "../common/primitives";
-import { BG_NAVY, BG_SOFT } from "../common/tokens";
+import { BG_NAVY, BG_SOFT, useAutoStageCycle } from "../common/tokens";
 import { getData, type SegmentIconKey } from "./data";
 
 type ToolTabKey = "quiz" | "mock" | "workshops";
@@ -54,7 +54,11 @@ export default function Mobile() {
   const { language } = useLanguage();
   const data = getData(language);
   const [activeSegIdx, setActiveSegIdx] = useState(0);
-  const [activeStageIdx, setActiveStageIdx] = useState(5);
+  const {
+    activeIdx: activeStageIdx,
+    paused: stagePaused,
+    selectStage,
+  } = useAutoStageCycle(data.contentCard.funnelStages.length);
   const [activeToolTab, setActiveToolTab] = useState<ToolTabKey>("quiz");
   const [selectedReraIdx, setSelectedReraIdx] = useState<number>(
     data.toolsCard.quiz.correctIndex
@@ -160,7 +164,12 @@ export default function Mobile() {
           <h3 className="text-[18px] font-extrabold text-[#0B1D3A] leading-snug">
             {rightHeading}
           </h3>
-          <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#DCE5F2] text-[11px] font-extrabold text-[#1E3A74]">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-[#DCE5F2] text-[11px] font-extrabold text-[#1E3A74]">
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                stagePaused ? "bg-[#C99A2E]" : "bg-[#10B981] animate-pulse"
+              }`}
+            />
             0{activeStageIdx + 1} / 0{data.contentCard.funnelStages.length}
           </span>
         </div>
@@ -188,7 +197,7 @@ export default function Mobile() {
                   <button
                     type="button"
                     aria-label={stage.label}
-                    onClick={() => setActiveStageIdx(i)}
+                    onClick={() => selectStage(i)}
                     className={`w-7 h-7 rounded-full text-[10px] font-black inline-flex items-center justify-center border-2 cursor-pointer transition-all ${
                       selected
                         ? "bg-[#C99A2E] border-[#C99A2E] text-[#0B1D3A] scale-110 shadow-xs"
@@ -396,35 +405,33 @@ export default function Mobile() {
         </div>
       </div>
 
-      <div className="mt-7">
-        <h3 className="text-[18px] font-extrabold text-[#0B1D3A] leading-snug mb-3">
-          {data.expertsCard.title}
-        </h3>
+      <h3 className="text-[18px] font-extrabold text-[#0B1D3A] leading-snug mt-7 mb-3">
+        {data.expertsCard.title}
+      </h3>
 
-        <ul className="flex flex-col gap-2.5">
-          {data.expertsCard.items.map((item) => (
-            <li
-              key={item.variant}
-              className="flex items-center gap-3 bg-white border border-[#DCE5F2] rounded-[4px] h-[82px] overflow-hidden pr-3.5 shadow-[0_6px_18px_-8px_rgba(11,29,58,0.08)]"
-            >
-              <div className="w-[70px] h-full bg-[#EEF4FF] border-r border-[#DCE5F2] flex items-end justify-center shrink-0 overflow-hidden">
-                <ExpertAvatarSvg
-                  variant={item.variant}
-                  className="w-[68px] h-[100px] -mb-[16px]"
-                />
-              </div>
-              <div className="py-2 min-w-0">
-                <b className="block text-[15px] font-extrabold text-[#0B1D3A] leading-snug truncate">
-                  {item.title}
-                </b>
-                <p className="text-[12.5px] font-medium text-[#546175] leading-snug">
-                  {item.description}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className="flex flex-col gap-2.5">
+        {data.expertsCard.items.map((item) => (
+          <li
+            key={item.variant}
+            className="flex items-center gap-3 bg-white border border-[#DCE5F2] rounded-[4px] h-[82px] overflow-hidden pr-3.5 shadow-[0_6px_18px_-8px_rgba(11,29,58,0.08)]"
+          >
+            <div className="w-[70px] h-full bg-[#EEF4FF] border-r border-[#DCE5F2] flex items-end justify-center shrink-0 overflow-hidden">
+              <ExpertAvatarSvg
+                variant={item.variant}
+                className="w-[68px] h-[100px] -mb-[16px]"
+              />
+            </div>
+            <div className="py-2 min-w-0">
+              <b className="block text-[15px] font-extrabold text-[#0B1D3A] leading-snug truncate">
+                {item.title}
+              </b>
+              <p className="text-[12.5px] font-medium text-[#546175] leading-snug">
+                {item.description}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

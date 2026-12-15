@@ -186,7 +186,7 @@ export default function Mobile() {
             >
               <AccentHairline />
               <div
-                className="w-full h-[96px] overflow-hidden flex items-center border-b border-[#E6ECF5]"
+                className="w-full h-[108px] overflow-hidden flex items-center border-b border-[#E6ECF5]"
                 style={{
                   background:
                     "radial-gradient(circle at 25% 20%, rgba(201,154,46,0.16), transparent 55%), linear-gradient(135deg, #071A49 0%, #0B1D3A 55%, #0D2654 100%)",

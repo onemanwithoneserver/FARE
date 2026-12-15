@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import type { Variants } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useReducedMotion, type Variants } from "motion/react";
 
 export const NAVY = "#0B1D3A";
 export const NAVY_DEEP = "#071A49";
@@ -42,23 +42,48 @@ export const revealScale: Variants = {
 
 export const IN_VIEW = { once: true, amount: 0.14 } as const;
 
-export const LAUNCH_ISO = "2026-12-23T00:00:00+05:30";
+export function useAutoStageCycle(
+  length: number,
+  intervalMs = 2400,
+  pauseMs = 7000
+) {
+  const reduce = useReducedMotion();
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const pauseUntilRef = useRef(0);
+  const hoveringRef = useRef(false);
 
-export function useCountdown(targetIso: string) {
-  const target = new Date(targetIso).getTime();
-  const [now, setNow] = useState(() => Date.now());
+  const selectStage = useCallback(
+    (next: number | ((prev: number) => number)) => {
+      setActiveIdx((prev) => {
+        const resolved = typeof next === "function" ? next(prev) : next;
+        return ((resolved % length) + length) % length;
+      });
+      pauseUntilRef.current = Date.now() + pauseMs;
+      setPaused(true);
+    },
+    [length, pauseMs]
+  );
 
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(id);
+  const setHovering = useCallback((isHovering: boolean) => {
+    hoveringRef.current = isHovering;
+    if (isHovering) {
+      setPaused(true);
+    } else if (Date.now() >= pauseUntilRef.current) {
+      setPaused(false);
+    }
   }, []);
 
-  const diff = Math.max(0, target - now);
-  return {
-    done: diff === 0,
-    days: Math.floor(diff / 86_400_000),
-    hours: Math.floor((diff / 3_600_000) % 24),
-    minutes: Math.floor((diff / 60_000) % 60),
-    seconds: Math.floor((diff / 1000) % 60),
-  };
+  useEffect(() => {
+    if (reduce || length <= 1) return;
+    const id = window.setInterval(() => {
+      if (hoveringRef.current) return;
+      if (Date.now() < pauseUntilRef.current) return;
+      setPaused(false);
+      setActiveIdx((prev) => (prev + 1) % length);
+    }, intervalMs);
+    return () => window.clearInterval(id);
+  }, [length, intervalMs, reduce]);
+
+  return { activeIdx, paused, selectStage, setHovering };
 }

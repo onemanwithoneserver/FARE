@@ -40,6 +40,7 @@ import {
   reveal,
   revealScale,
   sequence,
+  useAutoStageCycle,
 } from "../common/tokens";
 import { getData, type SegmentIconKey } from "./data";
 
@@ -69,7 +70,12 @@ export default function Desktop() {
   const data = getData(language);
 
   const [activeSegIdx, setActiveSegIdx] = useState(0);
-  const [activeStageIdx, setActiveStageIdx] = useState(5);
+  const {
+    activeIdx: activeStageIdx,
+    paused: stagePaused,
+    selectStage,
+    setHovering: setStageHovering,
+  } = useAutoStageCycle(data.contentCard.funnelStages.length);
   const [activeToolTab, setActiveToolTab] = useState<ToolTabKey>("quiz");
   const [selectedReraIdx, setSelectedReraIdx] = useState<number>(
     data.toolsCard.quiz.correctIndex
@@ -129,66 +135,53 @@ export default function Desktop() {
           initial="hidden"
           whileInView="visible"
           viewport={IN_VIEW}
-          className="rounded-[4px] bg-white border border-[#DCE5F2] shadow-[0_18px_46px_-14px_rgba(11,29,58,0.1)] p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-[0.96fr_1.04fr] gap-7 lg:gap-8"
+          className="grid grid-cols-1 lg:grid-cols-[0.96fr_1.04fr] gap-8 lg:gap-12 items-start"
         >
           <div className="flex flex-col justify-between">
-            <div>
-              <h3 className="text-[19px] lg:text-[21px] font-extrabold text-[#0B1D3A] tracking-[-0.02em] mb-4">
-                {leftCardHeading}
-              </h3>
+            <h3 className="text-[19px] lg:text-[21px] font-extrabold text-[#0B1D3A] tracking-[-0.02em] mb-4">
+              {leftCardHeading}
+            </h3>
 
-              <motion.ul
-                variants={sequence}
-                initial="hidden"
-                whileInView="visible"
-                viewport={IN_VIEW}
-                className="grid grid-cols-3 gap-2.5"
-              >
-                {data.contentCard.segments.map((seg, idx) => {
-                  const Icon = SEGMENT_ICONS[seg.key];
-                  const isActive = activeSegIdx === idx;
-                  return (
-                    <motion.li key={seg.key} variants={reveal} className="flex">
-                      <button
-                        type="button"
-                        onClick={() => setActiveSegIdx(idx)}
-                        className={`relative w-full flex flex-col items-center justify-center text-center px-2.5 py-3 rounded-[4px] border transition-all duration-250 cursor-pointer group ${
-                          isActive
-                            ? "border-[#C99A2E] shadow-[0_10px_22px_-8px_rgba(201,154,46,0.34)] -translate-y-0.5"
-                            : "bg-[#FAFCFF] border-[#E6ECF5] hover:bg-white hover:border-[#0B1D3A]/20"
+            <motion.ul
+              variants={sequence}
+              initial="hidden"
+              whileInView="visible"
+              viewport={IN_VIEW}
+              className="grid grid-cols-3 gap-2.5 flex-1"
+            >
+              {data.contentCard.segments.map((seg, idx) => {
+                const Icon = SEGMENT_ICONS[seg.key];
+                const isActive = activeSegIdx === idx;
+                return (
+                  <motion.li key={seg.key} variants={reveal} className="flex">
+                    <button
+                      type="button"
+                      onClick={() => setActiveSegIdx(idx)}
+                      className={`relative w-full flex flex-col items-center justify-center text-center px-2.5 py-3.5 rounded-[4px] border transition-all duration-250 cursor-pointer group ${
+                        isActive
+                          ? "border-[#C99A2E] bg-[#FBF5E7] shadow-[0_10px_22px_-8px_rgba(201,154,46,0.34)] -translate-y-0.5"
+                          : "bg-white border-[#DCE5F2] hover:border-[#0B1D3A]/25"
+                      }`}
+                    >
+                      <span
+                        className={`relative z-10 w-10 h-10 rounded-[4px] inline-flex items-center justify-center text-white mb-2 transition-transform duration-250 ${
+                          isActive ? "scale-105" : "group-hover:scale-105"
                         }`}
+                        style={{
+                          background: seg.gradient,
+                          boxShadow: `0 6px 14px -5px ${seg.glow}`,
+                        }}
                       >
-                        {isActive && (
-                          <motion.span
-                            layoutId="h3-active-seg"
-                            transition={{
-                              type: "spring",
-                              stiffness: 360,
-                              damping: 30,
-                            }}
-                            className="absolute inset-0 rounded-[4px] bg-[#FBF5E7]/75 pointer-events-none"
-                          />
-                        )}
-                        <span
-                          className={`relative z-10 w-10 h-10 rounded-[4px] inline-flex items-center justify-center text-white mb-2 transition-transform duration-250 ${
-                            isActive ? "scale-105" : "group-hover:scale-105"
-                          }`}
-                          style={{
-                            background: seg.gradient,
-                            boxShadow: `0 6px 14px -5px ${seg.glow}`,
-                          }}
-                        >
-                          <Icon sx={{ fontSize: 20 }} />
-                        </span>
-                        <b className="relative z-10 text-[12px] font-bold text-[#0B1D3A] leading-tight">
-                          {seg.label}
-                        </b>
-                      </button>
-                    </motion.li>
-                  );
-                })}
-              </motion.ul>
-            </div>
+                        <Icon sx={{ fontSize: 20 }} />
+                      </span>
+                      <b className="relative z-10 text-[12px] font-bold text-[#0B1D3A] leading-tight">
+                        {seg.label}
+                      </b>
+                    </button>
+                  </motion.li>
+                );
+              })}
+            </motion.ul>
 
             <AnimatePresence mode="wait">
               <motion.div
@@ -197,7 +190,7 @@ export default function Desktop() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -3 }}
                 transition={{ duration: 0.16 }}
-                className="mt-4 px-3.5 py-2.5 rounded-[4px] bg-[#F8FAFD] border border-[#DCE5F2] flex items-center gap-2 text-[13px]"
+                className="mt-4 pl-3.5 border-l-2 border-[#C99A2E] flex items-center gap-2 text-[13.5px]"
               >
                 <AutoAwesomeRoundedIcon
                   sx={{ fontSize: 15, color: "#C99A2E", flexShrink: 0 }}
@@ -212,166 +205,159 @@ export default function Desktop() {
             </AnimatePresence>
           </div>
 
-          <div className="flex flex-col justify-between lg:border-l lg:border-[#E6ECF5] lg:pl-8">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-5">
-                <h3 className="text-[19px] lg:text-[21px] font-extrabold text-[#0B1D3A] tracking-[-0.02em]">
-                  {rightCardHeading}
-                </h3>
-                <div className="inline-flex items-center gap-1.5 shrink-0">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#EEF4FF] border border-[#DCE5F2] text-[11px] font-extrabold text-[#1E3A74]">
-                    0{activeStageIdx + 1} / 0{data.contentCard.funnelStages.length}
-                  </span>
-                  <button
-                    type="button"
-                    aria-label="Previous stage"
-                    onClick={() =>
-                      setActiveStageIdx((prev) =>
-                        prev === 0
-                          ? data.contentCard.funnelStages.length - 1
-                          : prev - 1
-                      )
-                    }
-                    className="w-6 h-6 rounded-[4px] border border-[#DCE5F2] bg-white hover:border-[#C99A2E] text-[#0B1D3A] inline-flex items-center justify-center cursor-pointer transition-colors"
-                  >
-                    <ChevronLeftRoundedIcon sx={{ fontSize: 16 }} />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next stage"
-                    onClick={() =>
-                      setActiveStageIdx(
-                        (prev) =>
-                          (prev + 1) % data.contentCard.funnelStages.length
-                      )
-                    }
-                    className="w-6 h-6 rounded-[4px] border border-[#DCE5F2] bg-white hover:border-[#C99A2E] text-[#0B1D3A] inline-flex items-center justify-center cursor-pointer transition-colors"
-                  >
-                    <ChevronRightRoundedIcon sx={{ fontSize: 16 }} />
-                  </button>
-                </div>
-              </div>
-
-              <div className="relative pt-1 pb-2">
-                <div
-                  aria-hidden="true"
-                  className="absolute left-[7%] right-[7%] top-[20px] h-[2px] bg-[#E2E8F0]"
-                >
-                  <motion.div
-                    className="h-full bg-gradient-to-r from-[#0B1D3A] via-[#2563EB] to-[#C99A2E]"
-                    animate={{
-                      width: `${(activeStageIdx / (data.contentCard.funnelStages.length - 1)) * 100}%`,
-                    }}
-                    transition={{ type: "spring", stiffness: 260, damping: 28 }}
+          <div
+            onMouseEnter={() => setStageHovering(true)}
+            onMouseLeave={() => setStageHovering(false)}
+            className="flex flex-col justify-between lg:border-l lg:border-[#DCE5F2] lg:pl-10"
+          >
+            <div className="flex items-center justify-between gap-2 mb-5">
+              <h3 className="text-[19px] lg:text-[21px] font-extrabold text-[#0B1D3A] tracking-[-0.02em]">
+                {rightCardHeading}
+              </h3>
+              <div className="inline-flex items-center gap-1.5 shrink-0">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EEF4FF] border border-[#DCE5F2] text-[11px] font-extrabold text-[#1E3A74]">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      stagePaused
+                        ? "bg-[#C99A2E]"
+                        : "bg-[#10B981] animate-pulse"
+                    }`}
                   />
-                </div>
-
-                <ol className="relative z-10 grid grid-cols-7 gap-1">
-                  {data.contentCard.funnelStages.map((stage, i) => {
-                    const selected = activeStageIdx === i;
-                    const completed = i < activeStageIdx;
-                    return (
-                      <li key={i} className="flex flex-col items-center">
-                        <button
-                          type="button"
-                          onMouseEnter={() => setActiveStageIdx(i)}
-                          onClick={() => setActiveStageIdx(i)}
-                          className="group flex flex-col items-center text-center cursor-pointer w-full"
-                        >
-                          <span className="relative flex items-center justify-center mb-2">
-                            {selected && (
-                              <motion.span
-                                layoutId="h3-stage-ring"
-                                transition={{
-                                  type: "spring",
-                                  stiffness: 320,
-                                  damping: 26,
-                                }}
-                                className="absolute -inset-1.5 rounded-full bg-[#C99A2E]/20 border border-[#C99A2E]/50 pointer-events-none"
-                              />
-                            )}
-                            <span
-                              className={`relative z-10 w-8 h-8 rounded-full text-[11px] font-black inline-flex items-center justify-center border-2 transition-all duration-200 ${
-                                selected
-                                  ? "bg-[#C99A2E] border-[#C99A2E] text-[#0B1D3A] scale-110 shadow-[0_6px_16px_-2px_rgba(201,154,46,0.55)]"
-                                  : completed
-                                    ? "bg-[#0B1D3A] border-[#0B1D3A] text-white"
-                                    : "bg-white border-[#CBD5E1] text-[#64748B] group-hover:border-[#C99A2E] group-hover:text-[#0B1D3A]"
-                              }`}
-                            >
-                              {completed ? (
-                                <CheckRoundedIcon sx={{ fontSize: 14 }} />
-                              ) : (
-                                `0${i + 1}`
-                              )}
-                            </span>
-                          </span>
-                          <span
-                            className={`text-[10.5px] leading-[1.2] px-0.5 transition-colors ${
-                              selected
-                                ? "font-extrabold text-[#0B1D3A]"
-                                : completed
-                                  ? "font-semibold text-[#334155]"
-                                  : "font-medium text-[#64748B] group-hover:text-[#0B1D3A]"
-                            }`}
-                          >
-                            {stage.label}
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ol>
+                  0{activeStageIdx + 1} / 0{data.contentCard.funnelStages.length}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Previous stage"
+                  onClick={() => selectStage((prev) => prev - 1)}
+                  className="w-6 h-6 rounded-[4px] border border-[#DCE5F2] bg-white hover:border-[#C99A2E] text-[#0B1D3A] inline-flex items-center justify-center cursor-pointer transition-colors"
+                >
+                  <ChevronLeftRoundedIcon sx={{ fontSize: 16 }} />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next stage"
+                  onClick={() => selectStage((prev) => prev + 1)}
+                  className="w-6 h-6 rounded-[4px] border border-[#DCE5F2] bg-white hover:border-[#C99A2E] text-[#0B1D3A] inline-flex items-center justify-center cursor-pointer transition-colors"
+                >
+                  <ChevronRightRoundedIcon sx={{ fontSize: 16 }} />
+                </button>
               </div>
-
-              <AnimatePresence mode="wait">
-                {(() => {
-                  const StageIcon =
-                    STAGE_ICONS[activeStageIdx] || QueryStatsRoundedIcon;
-                  return (
-                    <motion.div
-                      key={activeStageIdx}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.18 }}
-                      className="mt-3.5 p-4 rounded-[4px] border border-[#C99A2E]/35 flex items-center gap-3.5 shadow-[0_8px_24px_-12px_rgba(11,29,58,0.1)]"
-                      style={{
-                        background:
-                          "linear-gradient(135deg, #FAFCFF 0%, #FBF5E7 100%)",
-                      }}
-                    >
-                      <span
-                        className="w-10 h-10 rounded-[4px] inline-flex items-center justify-center text-white shrink-0 shadow-sm"
-                        style={{ backgroundColor: activeStage.color }}
-                      >
-                        <StageIcon sx={{ fontSize: 20 }} />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 mb-0.5">
-                          <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#8A5A00]">
-                            Stage 0{activeStageIdx + 1}
-                          </span>
-                          <span className="w-1 h-1 rounded-full bg-[#C99A2E]" />
-                          <b className="text-[14px] font-extrabold text-[#0B1D3A] leading-tight">
-                            {activeStage.label}
-                          </b>
-                        </div>
-                        <p className="text-[13px] font-medium text-[#475569] leading-snug">
-                          {activeStage.tip}
-                        </p>
-                      </div>
-                    </motion.div>
-                  );
-                })()}
-              </AnimatePresence>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#E6ECF5] flex flex-wrap items-center gap-1.5">
+            <div className="relative pt-1 pb-2">
+              <div
+                aria-hidden="true"
+                className="absolute left-[7%] right-[7%] top-[20px] h-[2px] bg-[#E2E8F0]"
+              >
+                <motion.div
+                  className="h-full bg-gradient-to-r from-[#0B1D3A] via-[#2563EB] to-[#C99A2E]"
+                  animate={{
+                    width: `${(activeStageIdx / (data.contentCard.funnelStages.length - 1)) * 100}%`,
+                  }}
+                  transition={{ type: "spring", stiffness: 260, damping: 28 }}
+                />
+              </div>
+
+              <ol className="relative z-10 grid grid-cols-7 gap-1">
+                {data.contentCard.funnelStages.map((stage, i) => {
+                  const selected = activeStageIdx === i;
+                  const completed = i < activeStageIdx;
+                  return (
+                    <li key={i} className="flex flex-col items-center">
+                      <button
+                        type="button"
+                        onClick={() => selectStage(i)}
+                        className="group flex flex-col items-center text-center cursor-pointer w-full"
+                      >
+                        <span className="relative flex items-center justify-center mb-2">
+                          {selected && (
+                            <motion.span
+                              layoutId="h3-stage-ring"
+                              transition={{
+                                type: "spring",
+                                stiffness: 320,
+                                damping: 26,
+                              }}
+                              className="absolute -inset-1.5 rounded-full bg-[#C99A2E]/20 border border-[#C99A2E]/50 pointer-events-none"
+                            />
+                          )}
+                          <span
+                            className={`relative z-10 w-8 h-8 rounded-full text-[11px] font-black inline-flex items-center justify-center border-2 transition-all duration-200 ${
+                              selected
+                                ? "bg-[#C99A2E] border-[#C99A2E] text-[#0B1D3A] scale-110 shadow-[0_6px_16px_-2px_rgba(201,154,46,0.55)]"
+                                : completed
+                                  ? "bg-[#0B1D3A] border-[#0B1D3A] text-white"
+                                  : "bg-white border-[#CBD5E1] text-[#64748B] group-hover:border-[#C99A2E] group-hover:text-[#0B1D3A]"
+                            }`}
+                          >
+                            {completed ? (
+                              <CheckRoundedIcon sx={{ fontSize: 14 }} />
+                            ) : (
+                              `0${i + 1}`
+                            )}
+                          </span>
+                        </span>
+                        <span
+                          className={`text-[10.5px] leading-[1.2] px-0.5 transition-colors ${
+                            selected
+                              ? "font-extrabold text-[#0B1D3A]"
+                              : completed
+                                ? "font-semibold text-[#334155]"
+                                : "font-medium text-[#64748B] group-hover:text-[#0B1D3A]"
+                          }`}
+                        >
+                          {stage.label}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+
+            <AnimatePresence mode="wait">
+              {(() => {
+                const StageIcon =
+                  STAGE_ICONS[activeStageIdx] || QueryStatsRoundedIcon;
+                return (
+                  <motion.div
+                    key={activeStageIdx}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.18 }}
+                    className="mt-3.5 p-4 rounded-[4px] bg-white border border-[#C99A2E]/40 flex items-center gap-3.5 shadow-[0_10px_26px_-10px_rgba(11,29,58,0.1)]"
+                  >
+                    <span
+                      className="w-10 h-10 rounded-[4px] inline-flex items-center justify-center text-white shrink-0 shadow-sm"
+                      style={{ backgroundColor: activeStage.color }}
+                    >
+                      <StageIcon sx={{ fontSize: 20 }} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="flex items-center gap-2 mb-0.5">
+                        <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#8A5A00]">
+                          Stage 0{activeStageIdx + 1}
+                        </span>
+                        <span className="w-1 h-1 rounded-full bg-[#C99A2E]" />
+                        <b className="text-[14px] font-extrabold text-[#0B1D3A] leading-tight">
+                          {activeStage.label}
+                        </b>
+                      </p>
+                      <p className="text-[13px] font-medium text-[#475569] leading-snug">
+                        {activeStage.tip}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })()}
+            </AnimatePresence>
+
+            <div className="mt-4 pt-3 border-t border-[#DCE5F2] flex flex-wrap items-center gap-1.5">
               {data.contentCard.plusTopics.map((topic) => (
                 <span
                   key={topic}
-                  className="px-2.5 py-1 rounded-full bg-[#F4F7FB] border border-[#DCE5F2] text-[11.5px] font-semibold text-[#0B1D3A]"
+                  className="px-2.5 py-1 rounded-full bg-white border border-[#DCE5F2] text-[11.5px] font-semibold text-[#0B1D3A]"
                 >
                   {topic}
                 </span>
@@ -380,7 +366,7 @@ export default function Desktop() {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-[1.18fr_0.82fr] gap-6 mt-6 items-stretch">
+        <div className="grid grid-cols-1 xl:grid-cols-[1.18fr_0.82fr] gap-8 mt-10 items-stretch">
           <motion.div
             variants={revealScale}
             initial="hidden"
@@ -389,49 +375,48 @@ export default function Desktop() {
             className="rounded-[4px] p-6 lg:p-7 text-white flex flex-col justify-between relative overflow-hidden shadow-[0_22px_54px_-14px_rgba(7,26,73,0.48)] border border-white/15"
             style={{ background: BG_NAVY }}
           >
-            <div>
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-                <h3 className="text-[20px] lg:text-[23px] font-extrabold text-white leading-tight tracking-[-0.02em]">
-                  {data.toolsCard.title}
-                </h3>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+              <h3 className="text-[20px] lg:text-[23px] font-extrabold text-white leading-tight tracking-[-0.02em]">
+                {data.toolsCard.title}
+              </h3>
 
-                <div className="inline-flex items-center gap-1 p-1 rounded-[4px] bg-white/[0.08] border border-white/15 shrink-0">
-                  {toolTabs.map((tab) => {
-                    const Icon = tab.icon;
-                    const active = activeToolTab === tab.key;
-                    return (
-                      <button
-                        key={tab.key}
-                        type="button"
-                        onClick={() => setActiveToolTab(tab.key)}
-                        className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] text-[12px] font-bold transition-colors cursor-pointer ${
-                          active
-                            ? "text-[#0B1D3A]"
-                            : "text-white/75 hover:text-white"
-                        }`}
-                      >
-                        {active && (
-                          <motion.span
-                            layoutId="h3-tool-pill"
-                            transition={{
-                              type: "spring",
-                              stiffness: 360,
-                              damping: 28,
-                            }}
-                            className="absolute inset-0 rounded-[2px] bg-[#E4C46A]"
-                          />
-                        )}
-                        <Icon sx={{ fontSize: 14 }} className="relative z-10" />
-                        <span className="relative z-10 whitespace-nowrap">
-                          {tab.label}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="inline-flex items-center gap-1 p-1 rounded-[4px] bg-white/[0.08] border border-white/15 shrink-0">
+                {toolTabs.map((tab) => {
+                  const Icon = tab.icon;
+                  const active = activeToolTab === tab.key;
+                  return (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      onClick={() => setActiveToolTab(tab.key)}
+                      className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] text-[12px] font-bold transition-colors cursor-pointer ${
+                        active
+                          ? "text-[#0B1D3A]"
+                          : "text-white/75 hover:text-white"
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="h3-tool-pill"
+                          transition={{
+                            type: "spring",
+                            stiffness: 360,
+                            damping: 28,
+                          }}
+                          className="absolute inset-0 rounded-[2px] bg-[#E4C46A]"
+                        />
+                      )}
+                      <Icon sx={{ fontSize: 14 }} className="relative z-10" />
+                      <span className="relative z-10 whitespace-nowrap">
+                        {tab.label}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
+            </div>
 
-              <div className="bg-white/[0.07] border border-white/15 rounded-[4px] p-5 min-h-[214px] flex flex-col justify-center">
+            <div className="min-h-[200px] flex-1 flex flex-col justify-center">
                 <AnimatePresence mode="wait">
                   {activeToolTab === "quiz" && (
                     <motion.div
@@ -563,7 +548,7 @@ export default function Desktop() {
                       transition={{ duration: 0.2 }}
                       className="flex flex-col sm:flex-row items-center gap-6"
                     >
-                      <div className="shrink-0 bg-white/[0.06] border border-white/10 rounded-[4px] p-4 flex items-center justify-center">
+                      <div className="shrink-0 flex items-center justify-center py-2">
                         <WorkshopIllustrationSvg className="w-[156px] h-auto" />
                       </div>
                       <div className="flex flex-col items-start gap-2.5">
@@ -581,7 +566,6 @@ export default function Desktop() {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </div>
             </div>
 
             <div
@@ -606,9 +590,9 @@ export default function Desktop() {
             initial="hidden"
             whileInView="visible"
             viewport={IN_VIEW}
-            className="rounded-[4px] bg-white border border-[#DCE5F2] shadow-[0_18px_46px_-14px_rgba(11,29,58,0.1)] p-6 lg:p-7 flex flex-col justify-between"
+            className="flex flex-col justify-between"
           >
-            <h3 className="text-[20px] lg:text-[23px] font-extrabold text-[#0B1D3A] leading-tight tracking-[-0.02em] mb-5">
+            <h3 className="text-[20px] lg:text-[23px] font-extrabold text-[#0B1D3A] leading-tight tracking-[-0.02em] mb-4">
               {data.expertsCard.title}
             </h3>
 
@@ -618,7 +602,7 @@ export default function Desktop() {
                   key={item.variant}
                   max={3}
                   spotlight="rgba(201,154,46,0.12)"
-                  className="flex-1 flex items-center gap-4 bg-[#F8FAFD] hover:bg-white border border-[#DCE5F2] hover:border-[#C99A2E] rounded-[4px] min-h-[88px] overflow-hidden pr-4 transition-all shadow-[0_4px_12px_rgba(11,29,58,0.03)] hover:shadow-[0_12px_26px_-8px_rgba(11,29,58,0.12)]"
+                  className="flex-1 flex items-center gap-4 bg-white border border-[#DCE5F2] hover:border-[#C99A2E] rounded-[4px] min-h-[94px] overflow-hidden pr-4 transition-all shadow-[0_6px_18px_-8px_rgba(11,29,58,0.08)] hover:shadow-[0_14px_28px_-8px_rgba(11,29,58,0.14)]"
                 >
                   <div className="w-[78px] h-full bg-[#EEF4FF] border-r border-[#DCE5F2] flex items-end justify-center shrink-0 overflow-hidden">
                     <ExpertAvatarSvg
