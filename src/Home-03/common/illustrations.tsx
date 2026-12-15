@@ -1,4 +1,5 @@
 import type { Language } from "../../context/LanguageContext";
+import type { PlanTabKey } from "./types";
 
 export function HyderabadSkylineSvg({ className = "" }: { className?: string }) {
   return (
@@ -48,18 +49,30 @@ export function HeroTowersSvg({
 }) {
   const practiceLabel = language === "te" ? "Practice" : "Practise";
   return (
-    <svg
-      viewBox="730 40 710 750"
-      className={className}
-      aria-hidden="true"
-    >
-      <circle cx="1120" cy="380" r="330" fill="#EEF4FF" />
-      <circle cx="1120" cy="380" r="235" fill="#DDEAFF" />
+    <svg viewBox="730 40 710 750" className={className} aria-hidden="true">
+      <defs>
+        <radialGradient id="h3TowerHalo" cx="50%" cy="46%" r="50%">
+          <stop offset="0%" stopColor="#DDEAFF" stopOpacity="0.95" />
+          <stop offset="65%" stopColor="#EEF4FF" stopOpacity="0.6" />
+          <stop offset="100%" stopColor="#EEF4FF" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="h3TowerFace" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#E4C46A" />
+          <stop offset="52%" stopColor="#D5AA45" />
+          <stop offset="100%" stopColor="#B8871F" />
+        </linearGradient>
+        <linearGradient id="h3TowerSide" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#9E6E10" />
+          <stop offset="100%" stopColor="#724D05" />
+        </linearGradient>
+      </defs>
+      <circle cx="1120" cy="380" r="340" fill="url(#h3TowerHalo)" />
+      <circle cx="1120" cy="380" r="228" fill="#DDEAFF" opacity="0.65" />
 
       {/* Tower 1: Learn */}
-      <polygon points="902,560 938,538 938,800 902,800" fill="#A87A18" />
+      <polygon points="902,560 938,538 938,800 902,800" fill="url(#h3TowerSide)" />
       <polygon points="752,560 788,538 938,538 902,560" fill="#F0D898" />
-      <rect x="752" y="560" width="150" height="240" fill="#D5AA45" />
+      <rect x="752" y="560" width="150" height="240" fill="url(#h3TowerFace)" />
       {[634, 672, 710, 748, 786].map((y, row) =>
         [770, 814, 858].map((x, col) => {
           const dark = (row + col) % 3 === 2;
@@ -70,27 +83,21 @@ export function HeroTowersSvg({
               y={y}
               width="26"
               height="20"
-              fill={dark ? "#A87A18" : "#F0D898"}
-              opacity={dark ? 0.45 : 0.75}
+              rx="2"
+              fill={dark ? "#9E6E10" : "#FFF8E8"}
+              opacity={dark ? 0.45 : 0.72}
             />
           );
         })
       )}
-      <text
-        x="827"
-        y="608"
-        textAnchor="middle"
-        fontSize="35"
-        fontWeight="800"
-        fill="#0B1D3A"
-      >
+      <text x="827" y="608" textAnchor="middle" fontSize="35" fontWeight="800" fill="#0B1D3A">
         Learn
       </text>
 
-      {/* Tower 2: Practise / Practice */}
-      <polygon points="1120,420 1156,398 1156,800 1120,800" fill="#A87A18" />
+      {/* Tower 2: Practise */}
+      <polygon points="1120,420 1156,398 1156,800 1120,800" fill="url(#h3TowerSide)" />
       <polygon points="960,420 996,398 1156,398 1120,420" fill="#F0D898" />
-      <rect x="960" y="420" width="160" height="380" fill="#D5AA45" />
+      <rect x="960" y="420" width="160" height="380" fill="url(#h3TowerFace)" />
       {[494, 532, 570, 608, 646, 684, 722, 760, 798].map((y, row) =>
         [978, 1027, 1076].map((x, col) => {
           const dark = (row + col) % 3 === 2;
@@ -101,27 +108,21 @@ export function HeroTowersSvg({
               y={y}
               width="26"
               height="20"
-              fill={dark ? "#A87A18" : "#F0D898"}
-              opacity={dark ? 0.45 : 0.75}
+              rx="2"
+              fill={dark ? "#9E6E10" : "#FFF8E8"}
+              opacity={dark ? 0.45 : 0.72}
             />
           );
         })
       )}
-      <text
-        x="1040"
-        y="468"
-        textAnchor="middle"
-        fontSize="35"
-        fontWeight="800"
-        fill="#0B1D3A"
-      >
+      <text x="1040" y="468" textAnchor="middle" fontSize="35" fontWeight="800" fill="#0B1D3A">
         {practiceLabel}
       </text>
 
       {/* Tower 3: Earn */}
-      <polygon points="1346,262 1382,240 1382,800 1346,800" fill="#A87A18" />
+      <polygon points="1346,262 1382,240 1382,800 1346,800" fill="url(#h3TowerSide)" />
       <polygon points="1180,262 1216,240 1382,240 1346,262" fill="#F0D898" />
-      <rect x="1180" y="262" width="166" height="538" fill="#D5AA45" />
+      <rect x="1180" y="262" width="166" height="538" fill="url(#h3TowerFace)" />
       {[336, 374, 412, 450, 488, 526, 564, 602, 640, 678, 716, 754, 792].map(
         (y, row) =>
           [1198, 1250, 1302].map((x, col) => {
@@ -133,190 +134,73 @@ export function HeroTowersSvg({
                 y={y}
                 width="26"
                 height="20"
-                fill={dark ? "#A87A18" : "#F0D898"}
-                opacity={dark ? 0.45 : 0.75}
+                rx="2"
+                fill={dark ? "#9E6E10" : "#FFF8E8"}
+                opacity={dark ? 0.45 : 0.72}
               />
             );
           })
       )}
-      <text
-        x="1263"
-        y="310"
-        textAnchor="middle"
-        fontSize="35"
-        fontWeight="800"
-        fill="#0B1D3A"
-      >
+      <text x="1263" y="310" textAnchor="middle" fontSize="35" fontWeight="800" fill="#0B1D3A">
         Earn
       </text>
 
-      {/* Person 1 on Learn tower */}
+      {/* Person 1 */}
       <g transform="translate(846 550) scale(1.02)">
         <path d="M-8 -2V-56M8 -2V-56" stroke="#1E3A74" strokeWidth="14" />
-        <path
-          d="M-17 0h14M4 0h14"
-          stroke="#0B1D3A"
-          strokeWidth="6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M-19 -52L-20 -96q1 -9 11 -11h18q10 2 11 11L19 -52z"
-          fill="#fff"
-        />
+        <path d="M-17 0h14M4 0h14" stroke="#0B1D3A" strokeWidth="6" strokeLinecap="round" />
+        <path d="M-19 -52L-20 -96q1 -9 11 -11h18q10 2 11 11L19 -52z" fill="#fff" />
         <path d="M-19 -55h38v5h-38z" fill="#0B1D3A" />
-        <path
-          d="M-6 -107L0 -100L6 -107"
-          fill="none"
-          stroke="#C9D3EA"
-          strokeWidth="3"
-        />
+        <path d="M-6 -107L0 -100L6 -107" fill="none" stroke="#C9D3EA" strokeWidth="3" />
         <path d="M0 -99V-56" stroke="#DCE4F6" strokeWidth="1.5" />
-        <path
-          d="M-17 -95L-25 -74L-6 -66M17 -95L25 -74L8 -66"
-          fill="none"
-          stroke="#E3E9F7"
-          strokeWidth="9.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        <path d="M-17 -95L-25 -74L-6 -66M17 -95L25 -74L8 -66" fill="none" stroke="#E3E9F7" strokeWidth="9.5" strokeLinecap="round" strokeLinejoin="round" />
         <rect x="-14" y="-86" width="28" height="21" rx="2.5" fill="#102B63" />
         <rect x="-11" y="-83" width="22" height="15" fill="#F0D898" />
         <circle cx="-10" cy="-65" r="4.5" fill="#8A5230" />
         <circle cx="10" cy="-65" r="4.5" fill="#8A5230" />
         <rect x="-5.5" y="-117" width="11" height="14" fill="#7A4627" />
         <ellipse cx="0" cy="-128" rx="14.5" ry="16.5" fill="#8A5230" />
-        <path
-          d="M-15.5 -129q-2 -19 15 -19.5q18 0 16 20q-3 -3 -4 -9q-12 1 -20 -2q-5 3 -7 10.5z"
-          fill="#1A1420"
-        />
-        <path
-          d="M-5 -121q5 3.5 10 0"
-          stroke="#FCEBDD"
-          strokeWidth="2"
-          fill="none"
-          strokeLinecap="round"
-        />
+        <path d="M-15.5 -129q-2 -19 15 -19.5q18 0 16 20q-3 -3 -4 -9q-12 1 -20 -2q-5 3 -7 10.5z" fill="#1A1420" />
+        <path d="M-5 -121q5 3.5 10 0" stroke="#FCEBDD" strokeWidth="2" fill="none" strokeLinecap="round" />
       </g>
 
-      {/* Person 2 on Practise tower */}
+      {/* Person 2 */}
       <g transform="translate(1058 410) scale(1.08)">
-        <path
-          d="M-11 -118q-5 -30 12 -31q19 0 16 31l2 18h-32z"
-          fill="#1A1420"
-        />
+        <path d="M-11 -118q-5 -30 12 -31q19 0 16 31l2 18h-32z" fill="#1A1420" />
         <path d="M-8 -2V-58M8 -2V-58" stroke="#16316A" strokeWidth="14" />
-        <path
-          d="M-17 0h14M4 0h14"
-          stroke="#0B1D3A"
-          strokeWidth="6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M-18 -50L-19 -96q1 -9 11 -11h16q10 2 11 11L18 -50z"
-          fill="#0891B2"
-        />
+        <path d="M-17 0h14M4 0h14" stroke="#0B1D3A" strokeWidth="6" strokeLinecap="round" />
+        <path d="M-18 -50L-19 -96q1 -9 11 -11h16q10 2 11 11L18 -50z" fill="#0891B2" />
         <path d="M-7 -107L0 -76L7 -107z" fill="#fff" />
-        <path
-          d="M-7 -107L-11 -92L0 -72L11 -92L7 -107"
-          fill="none"
-          stroke="#0E7490"
-          strokeWidth="2.5"
-        />
-        <path
-          d="M-17 -94L-27 -72L-40 -84"
-          fill="none"
-          stroke="#0E7490"
-          strokeWidth="9.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        <path d="M-7 -107L-11 -92L0 -72L11 -92L7 -107" fill="none" stroke="#0E7490" strokeWidth="2.5" />
+        <path d="M-17 -94L-27 -72L-40 -84" fill="none" stroke="#0E7490" strokeWidth="9.5" strokeLinecap="round" strokeLinejoin="round" />
         <circle cx="-43" cy="-87" r="5" fill="#8A5230" />
         <rect x="-5.5" y="-117" width="11" height="14" fill="#7A4627" />
         <ellipse cx="0" cy="-128" rx="14.5" ry="16.5" fill="#8A5230" />
-        <path
-          d="M-15.5 -127q-1 -20 15 -20q17 0 16 20q-8 -3 -10 -11q-8 8 -21 11z"
-          fill="#1A1420"
-        />
-        <path
-          d="M-5 -121q5 3.5 10 0"
-          stroke="#FCEBDD"
-          strokeWidth="2"
-          fill="none"
-          strokeLinecap="round"
-        />
-        <path
-          d="M17 -94L29 -92L18 -120"
-          fill="none"
-          stroke="#0E7490"
-          strokeWidth="9.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        <path d="M-15.5 -127q-1 -20 15 -20q17 0 16 20q-8 -3 -10 -11q-8 8 -21 11z" fill="#1A1420" />
+        <path d="M-5 -121q5 3.5 10 0" stroke="#FCEBDD" strokeWidth="2" fill="none" strokeLinecap="round" />
+        <path d="M17 -94L29 -92L18 -120" fill="none" stroke="#0E7490" strokeWidth="9.5" strokeLinecap="round" strokeLinejoin="round" />
         <rect x="12" y="-138" width="7" height="19" rx="2" fill="#0B1D3A" />
         <circle cx="17" cy="-124" r="5.5" fill="#8A5230" />
       </g>
 
-      {/* Person 3 on Earn tower */}
+      {/* Person 3 */}
       <g transform="translate(1282 252) scale(1.12)">
         <path d="M-9 -2V-58M9 -2V-58" stroke="#1E3A74" strokeWidth="15" />
-        <path
-          d="M-19 0h16M4 0h16"
-          stroke="#0B1D3A"
-          strokeWidth="6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M-21 -54L-22 -98q1 -9 12 -11h20q11 2 12 11L21 -54z"
-          fill="#A9BDE8"
-        />
+        <path d="M-19 0h16M4 0h16" stroke="#0B1D3A" strokeWidth="6" strokeLinecap="round" />
+        <path d="M-21 -54L-22 -98q1 -9 12 -11h20q11 2 12 11L21 -54z" fill="#A9BDE8" />
         <path d="M-8 -109L0 -72L8 -109z" fill="#fff" />
-        <path
-          d="M-3 -107h6l1.5 8L0 -78L-4.5 -99z"
-          fill="#C99A2E"
-        />
-        <path
-          d="M-8 -109L-13 -92L0 -70L13 -92L8 -109"
-          fill="none"
-          stroke="#7F98CF"
-          strokeWidth="2.5"
-        />
-        <path
-          d="M-19 -96L-28 -70L-12 -58"
-          fill="none"
-          stroke="#94ABDD"
-          strokeWidth="10"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        <path d="M-3 -107h6l1.5 8L0 -78L-4.5 -99z" fill="#C99A2E" />
+        <path d="M-8 -109L-13 -92L0 -70L13 -92L8 -109" fill="none" stroke="#7F98CF" strokeWidth="2.5" />
+        <path d="M-19 -96L-28 -70L-12 -58" fill="none" stroke="#94ABDD" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
         <rect x="-18" y="-78" width="24" height="30" rx="2" fill="#FFF8E8" />
-        <path
-          d="M-13 -70h14M-13 -64h14M-13 -58h9"
-          stroke="#A87A18"
-          strokeWidth="2"
-        />
+        <path d="M-13 -70h14M-13 -64h14M-13 -58h9" stroke="#A87A18" strokeWidth="2" />
         <circle cx="-13" cy="-57" r="5" fill="#8A5230" />
-        <path
-          d="M19 -96L27 -72L25 -50"
-          fill="none"
-          stroke="#94ABDD"
-          strokeWidth="10"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        <path d="M19 -96L27 -72L25 -50" fill="none" stroke="#94ABDD" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
         <circle cx="25" cy="-45" r="5" fill="#8A5230" />
         <rect x="-5.5" y="-119" width="11" height="14" fill="#7A4627" />
         <ellipse cx="0" cy="-130" rx="14.5" ry="16.5" fill="#8A5230" />
-        <path
-          d="M-15.5 -131q-2 -19 15 -19.5q18 0 16 20q-3 -3 -4 -9q-12 1 -20 -2q-5 3 -7 10.5z"
-          fill="#1A1420"
-        />
-        <path
-          d="M-5 -123q5 3.5 10 0"
-          stroke="#FCEBDD"
-          strokeWidth="2"
-          fill="none"
-          strokeLinecap="round"
-        />
+        <path d="M-15.5 -131q-2 -19 15 -19.5q18 0 16 20q-3 -3 -4 -9q-12 1 -20 -2q-5 3 -7 10.5z" fill="#1A1420" />
+        <path d="M-5 -123q5 3.5 10 0" stroke="#FCEBDD" strokeWidth="2" fill="none" strokeLinecap="round" />
       </g>
     </svg>
   );
@@ -326,13 +210,7 @@ export function WorkshopIllustrationSvg({ className = "" }: { className?: string
   return (
     <svg viewBox="8 -4 104 72" className={className} aria-hidden="true">
       <rect x="20" y="0" width="80" height="38" rx="4" fill="#F0D898" />
-      <path
-        d="M32 26l12-10 12 7 18-14"
-        stroke="#0B1D3A"
-        strokeWidth="4"
-        fill="none"
-        strokeLinecap="round"
-      />
+      <path d="M32 26l12-10 12 7 18-14" stroke="#0B1D3A" strokeWidth="4" fill="none" strokeLinecap="round" />
       {[24, 48, 72, 96].map((cx) => (
         <g key={cx}>
           <circle cx={cx} cy="50" r="6.5" fill="#A9BDE8" />
@@ -561,9 +439,23 @@ export function AudienceIllustrationSvg({
   );
 }
 
-export function EcosystemLinesSvg({ className = "" }: { className?: string }) {
+export function EcosystemLinesSvg({
+  activeRole = null,
+  className = "",
+}: {
+  activeRole?: PlanTabKey | null;
+  className?: string;
+}) {
+  const spokes: Array<{ role: PlanTabKey; d: string; cx: number; cy: number }> = [
+    { role: "companies", d: "M561 323Q486 228 394 203", cx: 493, cy: 254 },
+    { role: "trainers", d: "M561 513Q486 608 394 633", cx: 493, cy: 582 },
+    { role: "professionals", d: "M751 323Q826 228 918 203", cx: 819, cy: 254 },
+    { role: "experts", d: "M751 513Q826 608 918 633", cx: 819, cy: 582 },
+  ];
+
   return (
     <svg className={className} viewBox="0 0 1312 836" aria-hidden="true">
+      {/* Outer golden loop + flowing pulse */}
       <rect
         x="220"
         y="70"
@@ -572,9 +464,23 @@ export function EcosystemLinesSvg({ className = "" }: { className?: string }) {
         rx="150"
         fill="none"
         stroke="#C99A2E"
-        strokeWidth="3"
-        opacity="0.7"
+        strokeWidth="2.5"
+        opacity="0.35"
       />
+      <rect
+        x="220"
+        y="70"
+        width="872"
+        height="696"
+        rx="150"
+        fill="none"
+        stroke="#D5AA45"
+        strokeWidth="2.5"
+        className="h3-flow"
+        opacity="0.85"
+      />
+
+      {/* Inner orbital ellipse */}
       <ellipse
         cx="656"
         cy="418"
@@ -583,27 +489,37 @@ export function EcosystemLinesSvg({ className = "" }: { className?: string }) {
         fill="none"
         stroke="#A87A18"
         strokeWidth="2"
-        strokeDasharray="3 10"
+        className="h3-flow-reverse"
         strokeLinecap="round"
-        opacity="0.65"
+        opacity="0.55"
       />
-      <g fill="none" stroke="#C99A2E" strokeWidth="4.5" opacity="0.85">
-        <path d="M561 323Q486 228 394 203" />
-        <path d="M561 513Q486 608 394 633" />
-        <path d="M751 323Q826 228 918 203" />
-        <path d="M751 513Q826 608 918 633" />
-      </g>
-      {[
-        { cx: 493, cy: 254 },
-        { cx: 493, cy: 582 },
-        { cx: 819, cy: 254 },
-        { cx: 819, cy: 582 },
-      ].map((pt, i) => (
-        <g key={i}>
-          <circle cx={pt.cx} cy={pt.cy} r="15" fill="#D5AA45" opacity="0.3" />
-          <circle cx={pt.cx} cy={pt.cy} r="7.5" fill="#C99A2E" />
-        </g>
-      ))}
+
+      {/* 4 Spokes with active highlight */}
+      {spokes.map((s) => {
+        const isOn = activeRole === null || activeRole === s.role;
+        const isHi = activeRole === s.role;
+        return (
+          <g key={s.role} style={{ transition: "opacity 250ms ease", opacity: isOn ? 1 : 0.25 }}>
+            <path
+              d={s.d}
+              fill="none"
+              stroke={isHi ? "#E2C068" : "#C99A2E"}
+              strokeWidth={isHi ? 6.5 : 4.5}
+              opacity={isHi ? 1 : 0.75}
+            />
+            <path
+              d={s.d}
+              fill="none"
+              stroke="#FFF8E8"
+              strokeWidth="2.5"
+              className="h3-flow"
+              opacity={isHi ? 0.95 : 0.45}
+            />
+            <circle cx={s.cx} cy={s.cy} r={isHi ? 20 : 15} fill="#D5AA45" opacity={isHi ? 0.45 : 0.25} />
+            <circle cx={s.cx} cy={s.cy} r={isHi ? 9 : 7.5} fill="#C99A2E" />
+          </g>
+        );
+      })}
     </svg>
   );
 }
@@ -612,7 +528,7 @@ export function EcosystemCardSceneSvg({
   role,
   className = "",
 }: {
-  role: "companies" | "professionals" | "trainers" | "experts";
+  role: PlanTabKey;
   className?: string;
 }) {
   if (role === "companies") {
@@ -670,20 +586,8 @@ export function EcosystemCardSceneSvg({
             <g key={idx}>
               <rect x="226" y={y} width="144" height="36" rx="6" fill="#fff" />
               <circle cx="244" cy={y + 18} r="9" fill="#D5AA45" />
-              <path
-                d={`M262 ${y + 13}h62M262 ${y + 23}h42`}
-                stroke="#102B63"
-                strokeWidth="4"
-                strokeLinecap="round"
-              />
-              <path
-                d={`M344 ${y + 18}l5 5l9 -10`}
-                fill="none"
-                stroke="#10B981"
-                strokeWidth="4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+              <path d={`M262 ${y + 13}h62M262 ${y + 23}h42`} stroke="#102B63" strokeWidth="4" strokeLinecap="round" />
+              <path d={`M344 ${y + 18}l5 5l9 -10`} fill="none" stroke="#10B981" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
             </g>
           ))}
         </g>
@@ -747,10 +651,7 @@ export function EcosystemCardSceneSvg({
     <svg aria-hidden="true" viewBox="0 0 440 176" className={className}>
       <circle cx="120" cy="112" r="92" fill="#16316A" />
       <g transform="translate(0 18)">
-        <path
-          d="M232 34h124q8 0 8 8v52q0 8 -8 8h-96l-22 20v-20h-6q-8 0 -8 -8v-52q0 -8 8 -8z"
-          fill="#fff"
-        />
+        <path d="M232 34h124q8 0 8 8v52q0 8 -8 8h-96l-22 20v-20h-6q-8 0 -8 -8v-52q0 -8 8 -8z" fill="#fff" />
         <g transform="translate(294 66)">
           <path d="M0 -24a17 17 0 0 1 9 31v7h-18v-7a17 17 0 0 1 9 -31z" fill="#D5AA45" />
           <path d="M-7 19h14M-5 25h10" stroke="#A87A18" strokeWidth="3.5" strokeLinecap="round" />

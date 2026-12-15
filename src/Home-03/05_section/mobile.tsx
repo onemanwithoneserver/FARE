@@ -1,11 +1,19 @@
-import { motion } from "motion/react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
 import EventNoteRoundedIcon from "@mui/icons-material/EventNoteRounded";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { useLanguage } from "../../context/LanguageContext";
-import logoTrimmed from "../../Components/FARE_Logo/SVG/Primary Logo Trimmed.svg";
-import { GoldBar, VIEWPORT, fadeUp } from "../../Practice/ui";
-import { FARE_LINKS, type PlanTabKey } from "../shared/types";
-import { EcosystemCardSceneSvg } from "../shared/illustrations";
+import { FARE_LINKS, type PlanTabKey } from "../common/types";
+import { ClosingQaIllustrationSvg } from "../common/illustrations";
+import {
+  AmbientBackdrop,
+  Eyebrow,
+  GlassButton,
+  GoldButton,
+  GoldText,
+  GoldUnderline,
+} from "../common/primitives";
+import { BG_NAVY } from "../common/tokens";
 import { getData } from "./data";
 
 interface MobileProps {
@@ -15,128 +23,95 @@ interface MobileProps {
 export default function Mobile({ onOpenPlan }: MobileProps) {
   const { language } = useLanguage();
   const data = getData(language);
-  const orderedCards = [...data.cards].sort(
-    (a, b) => a.mobileOrder - b.mobileOrder
-  );
+  const [qaIdx, setQaIdx] = useState(0);
+  const activeQa = data.exchanges[qaIdx] || data.exchanges[0];
 
   return (
     <section
-      id="join"
       aria-label={`${data.headlineLead}${data.headlineAccent}`}
-      className="w-full py-12 px-5 bg-white font-['Outfit']"
+      className="w-full pt-12 pb-0 px-5 text-white relative overflow-hidden font-['Outfit']"
+      style={{ background: BG_NAVY }}
     >
-      <motion.div
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={VIEWPORT}
-        className="mb-6"
-      >
+      <AmbientBackdrop dark grid mobile arcs={false} />
+
+      <div className="relative z-10">
+        <Eyebrow dark telugu={language === "te"}>
+          {data.eyebrow}
+        </Eyebrow>
+
         <h2
-          className={`font-black text-[#0B1D3A] tracking-[-0.025em] ${
+          className={`font-extrabold text-white tracking-[-0.03em] ${
             language === "te"
-              ? "text-[1.65rem] leading-[1.32]"
-              : "text-[1.95rem] leading-[1.1]"
+              ? "text-[1.7rem] leading-[1.34]"
+              : "text-[1.95rem] leading-[1.12]"
           }`}
         >
           {data.headlineLead}
-          <span className="gold-gradient-text">{data.headlineAccent}</span>
+          <span className="relative inline-block">
+            <GoldText light>{data.headlineAccent}</GoldText>
+            <GoldUnderline width="60%" />
+          </span>
         </h2>
-        <div className="mt-2.5 mb-3">
-          <GoldBar center={false} mobile />
-        </div>
-        <p className="text-[15px] font-medium text-[#475569] leading-relaxed">
+
+        <p className="text-[15px] font-medium text-white/75 leading-relaxed mt-3.5">
           {data.subtitle}
         </p>
-      </motion.div>
 
-      {/* Central FARE Hub Orb */}
-      <div className="flex flex-col items-center mb-6">
-        <div
-          className="w-[152px] h-[152px] rounded-full border-[4px] border-[#C99A2E] flex items-center justify-center my-3"
-          style={{
-            background:
-              "linear-gradient(135deg, #071A49 0%, #0B1D3A 55%, #0D2654 100%)",
-            boxShadow: "0 0 0 10px rgba(201,154,46,0.16)",
-          }}
-        >
-          <img
-            src={logoTrimmed}
-            alt="FARE"
-            className="w-[108px] h-auto brightness-0 invert"
-          />
-        </div>
-
-        <div className="flex flex-wrap justify-center gap-1.5 mt-3">
-          {data.connectors.map((label, idx) => (
-            <span
-              key={idx}
-              className="px-2.5 py-1 rounded-full bg-[#FBF5E7] border border-[#E4C46A]/50 text-[#8A5A00] text-[11.5px] font-bold"
-            >
-              {label.text}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Role Cards Stack */}
-      <div className="flex flex-col gap-5">
-        {orderedCards.map((card) => (
-          <article
-            key={card.id}
-            id={card.id}
-            className="bg-white border border-[#E6EBF3] rounded-[16px] overflow-hidden shadow-sm scroll-mt-[84px]"
+        <div className="mt-6 flex flex-col gap-3">
+          <GoldButton href={FARE_LINKS.quiz} mobile full>
+            {data.ctaLabel}
+          </GoldButton>
+          <GlassButton
+            dark
+            mobile
+            full
+            onClick={() => onOpenPlan("professionals")}
+            icon={<EventNoteRoundedIcon sx={{ fontSize: 15 }} />}
           >
-            <div
-              className="w-full overflow-hidden"
-              style={{
-                background:
-                  "linear-gradient(135deg, #071A49 0%, #0B1D3A 55%, #0D2654 100%)",
-              }}
-            >
-              <EcosystemCardSceneSvg
-                role={card.id}
-                className="w-full h-auto block"
-              />
+            {data.planCtaLabel}
+          </GlassButton>
+        </div>
+
+        {/* Scenario Switcher */}
+        <div className="mt-7 flex justify-center">
+          <div className="inline-flex items-center gap-1 bg-white/10 border border-white/15 rounded-full p-1">
+            {data.exchanges.map((ex, idx) => (
+              <button
+                key={ex.label}
+                type="button"
+                onClick={() => setQaIdx(idx)}
+                className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
+                  qaIdx === idx ? "bg-[#E4C46A] text-[#0B1D3A]" : "text-white/80"
+                }`}
+              >
+                {ex.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={qaIdx}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.2 }}
+            className="mt-4 flex flex-col gap-2.5"
+          >
+            <div className="self-start max-w-[82%] bg-white text-[#0B1D3A] rounded-[12px] rounded-bl-[3px] px-3.5 py-2.5 font-bold text-[13.5px] leading-snug shadow-md">
+              {activeQa.questionBubble}
             </div>
-
-            <div className="p-5">
-              <h3 className="text-[20px] font-black text-[#0B1D3A] leading-tight">
-                {card.title}
-              </h3>
-              <p className="text-[14.5px] font-medium text-[#475569] leading-relaxed mt-1.5 mb-4">
-                {card.description}
-              </p>
-
-              <div className="flex flex-col gap-2.5">
-                <a
-                  href={FARE_LINKS[card.id]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-[8px] font-bold text-[14.5px] text-white"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, #16316A 0%, #0B1D3A 100%)",
-                  }}
-                >
-                  <span>{card.primaryCta}</span>
-                  <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => onOpenPlan(card.id)}
-                  className="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-[8px] bg-white border border-[#CBD5E1] text-[#0B1D3A] font-bold text-[14.5px] cursor-pointer active:bg-[#FBF5E7]"
-                >
-                  <EventNoteRoundedIcon
-                    sx={{ fontSize: 16, color: "#C99A2E" }}
-                  />
-                  <span>{card.secondaryCta}</span>
-                </button>
-              </div>
+            <div className="self-end max-w-[84%] bg-[#E4C46A] text-[#0B1D3A] rounded-[12px] rounded-br-[3px] px-3.5 py-2.5 font-extrabold text-[13.5px] leading-snug shadow-md flex items-start gap-1.5">
+              <VerifiedRoundedIcon sx={{ fontSize: 17, marginTop: "1px" }} />
+              <span>{activeQa.answerBubble}</span>
             </div>
-          </article>
-        ))}
+          </motion.div>
+        </AnimatePresence>
+
+        <div className="w-full max-w-[350px] mx-auto mt-3">
+          <ClosingQaIllustrationSvg className="w-full h-auto block" />
+        </div>
       </div>
     </section>
   );

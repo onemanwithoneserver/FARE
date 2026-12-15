@@ -111,9 +111,13 @@ export default function Desktop() {
                           section: { heading: string; items: string[] },
                           idx: number,
                         ) => {
+                          const hasWideSibling =
+                            activeContent.sections.length === 2 &&
+                            activeContent.sections.some((s: { items: string[] }) => s.items.length > 4);
                           const isWideSection =
                             activeContent.sections.length === 1 ||
-                            section.items.length > 4;
+                            section.items.length > 4 ||
+                            hasWideSibling;
                           const isMultiColumnList =
                             isWideSection || section.items.length > 3;
                           return (

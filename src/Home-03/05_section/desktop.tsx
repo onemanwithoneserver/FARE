@@ -1,15 +1,20 @@
-import { motion } from "motion/react";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
 import EventNoteRoundedIcon from "@mui/icons-material/EventNoteRounded";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { useLanguage } from "../../context/LanguageContext";
-import logoTrimmed from "../../Components/FARE_Logo/SVG/Primary Logo Trimmed.svg";
-import { GoldBar, VIEWPORT, fadeUp } from "../../Practice/ui";
-import { FARE_LINKS, type PlanTabKey } from "../shared/types";
+import { FARE_LINKS, type PlanTabKey } from "../common/types";
+import { ClosingQaIllustrationSvg } from "../common/illustrations";
 import {
-  EcosystemCardSceneSvg,
-  EcosystemLinesSvg,
-} from "../shared/illustrations";
-import { getData, type EcosystemCardData } from "./data";
+  AmbientBackdrop,
+  Eyebrow,
+  GlassButton,
+  GoldButton,
+  GoldText,
+  GoldUnderline,
+} from "../common/primitives";
+import { BG_NAVY, IN_VIEW, reveal, sequence } from "../common/tokens";
+import { getData } from "./data";
 
 interface DesktopProps {
   onOpenPlan: (tab: PlanTabKey) => void;
@@ -18,178 +23,115 @@ interface DesktopProps {
 export default function Desktop({ onOpenPlan }: DesktopProps) {
   const { language } = useLanguage();
   const data = getData(language);
-
-  const renderCard = (card: EcosystemCardData, absolutePositioned: boolean) => (
-    <article
-      key={card.id}
-      id={card.id}
-      className={`${
-        absolutePositioned
-          ? `absolute w-[440px] h-[366px] ${card.positionClass}`
-          : "w-full"
-      } bg-white border border-[#E6EBF3] rounded-[16px] overflow-hidden shadow-[0_8px_28px_rgba(11,29,58,0.08)] hover:shadow-[0_20px_44px_-16px_rgba(11,29,58,0.2)] transition-all duration-300 flex flex-col scroll-mt-[110px]`}
-    >
-      <div
-        className="h-[176px] overflow-hidden shrink-0"
-        style={{
-          background:
-            "linear-gradient(135deg, #071A49 0%, #0B1D3A 55%, #0D2654 100%)",
-        }}
-      >
-        <EcosystemCardSceneSvg
-          role={card.id}
-          className="w-full h-full object-cover"
-        />
-      </div>
-
-      <div className="p-5 flex flex-col flex-1 justify-between">
-        <div>
-          <h3 className="text-[23px] font-black text-[#0B1D3A] leading-tight">
-            {card.title}
-          </h3>
-          <p className="mt-1.5 text-[15.5px] font-medium text-[#475569] leading-[1.45] min-h-[2.85em]">
-            {card.description}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap xl:flex-nowrap gap-2 mt-3.5">
-          <a
-            href={FARE_LINKS[card.id]}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-[8px] font-bold text-[14.5px] text-white whitespace-nowrap shadow-[0_6px_16px_-6px_rgba(11,29,58,0.45)] transition-all hover:brightness-110"
-            style={{
-              background: "linear-gradient(135deg, #16316A 0%, #0B1D3A 100%)",
-            }}
-          >
-            <span>{card.primaryCta}</span>
-            <ArrowForwardRoundedIcon sx={{ fontSize: 16 }} />
-          </a>
-
-          <button
-            type="button"
-            onClick={() => onOpenPlan(card.id)}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-[8px] bg-white border border-[#CBD5E1] hover:border-[#C99A2E] hover:bg-[#FBF5E7] text-[#0B1D3A] hover:text-[#8A5A00] font-bold text-[14.5px] whitespace-nowrap transition-all cursor-pointer"
-          >
-            <EventNoteRoundedIcon sx={{ fontSize: 16, color: "#C99A2E" }} />
-            <span>{card.secondaryCta}</span>
-          </button>
-        </div>
-      </div>
-    </article>
-  );
+  const reduce = useReducedMotion();
+  const [qaIdx, setQaIdx] = useState(0);
+  const activeQa = data.exchanges[qaIdx] || data.exchanges[0];
 
   return (
     <section
-      id="join"
       aria-label={`${data.headlineLead}${data.headlineAccent}`}
-      className="w-full py-20 lg:py-24 bg-white relative overflow-hidden font-['Outfit']"
+      className="w-full pt-16 lg:pt-22 pb-0 text-white relative overflow-hidden font-['Outfit']"
+      style={{ background: BG_NAVY }}
     >
-      <div className="max-w-[1360px] mx-auto px-6 lg:px-10 relative z-10">
-        {/* Split Header */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
-        >
-          <div className="max-w-[760px]">
-            <h2
-              className={`font-black text-[#0B1D3A] tracking-[-0.03em] ${
-                language === "te"
-                  ? "text-[2rem] lg:text-[2.85rem] leading-[1.3]"
-                  : "text-[2.4rem] lg:text-[3.4rem] leading-[1.08]"
-              }`}
-            >
-              {data.headlineLead}
-              <span className="gold-gradient-text">{data.headlineAccent}</span>
-            </h2>
-            <div className="mt-3">
-              <GoldBar center={false} />
-            </div>
-          </div>
+      <AmbientBackdrop dark grid arcs />
 
-          <p className="text-[19px] lg:text-[21px] font-medium text-[#475569] leading-relaxed max-w-[440px]">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 xl:px-14 relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] gap-10 items-end">
+        {/* Left Copy */}
+        <motion.div
+          variants={sequence}
+          initial="hidden"
+          whileInView="visible"
+          viewport={IN_VIEW}
+          className="self-center pb-14 lg:pb-20"
+        >
+          <Eyebrow dark telugu={language === "te"}>
+            {data.eyebrow}
+          </Eyebrow>
+
+          <motion.h2
+            variants={reveal}
+            className={`font-extrabold text-white tracking-[-0.04em] ${
+              language === "te"
+                ? "text-[2.1rem] lg:text-[2.95rem] leading-[1.32]"
+                : "text-[2.45rem] lg:text-[3.4rem] leading-[1.08]"
+            }`}
+          >
+            {data.headlineLead}
+            <span className="relative inline-block">
+              <GoldText light>{data.headlineAccent}</GoldText>
+              <GoldUnderline width="60%" />
+            </span>
+          </motion.h2>
+
+          <motion.p
+            variants={reveal}
+            className="text-[18px] lg:text-[20px] font-medium text-white/75 leading-[1.68] max-w-[500px] mt-5"
+          >
             {data.subtitle}
-          </p>
+          </motion.p>
+
+          <motion.div variants={reveal} className="flex flex-wrap items-center gap-4 mt-8">
+            <GoldButton href={FARE_LINKS.quiz}>{data.ctaLabel}</GoldButton>
+            <GlassButton
+              dark
+              onClick={() => onOpenPlan("professionals")}
+              icon={<EventNoteRoundedIcon sx={{ fontSize: 16 }} />}
+            >
+              {data.planCtaLabel}
+            </GlassButton>
+          </motion.div>
         </motion.div>
 
-        {/* Large Desktop Radial Hub-and-Spoke Layout (xl+) */}
-        <div className="hidden xl:flex justify-center">
-          <div className="relative w-[1312px] h-[836px] shrink-0 origin-top xl:scale-[0.9] 2xl:scale-100 xl:-mb-[84px] 2xl:mb-0">
-            <EcosystemLinesSvg className="absolute inset-0 w-full h-full pointer-events-none" />
+        {/* Right Interactive Q&A Illustration */}
+        <div className="relative pt-28">
+          {/* Scenario Switcher Pills */}
+          <div className="absolute top-0 right-0 flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/15 rounded-full p-1 z-20">
+            {data.exchanges.map((ex, idx) => (
+              <button
+                key={ex.label}
+                type="button"
+                onClick={() => setQaIdx(idx)}
+                className={`px-3 py-1 rounded-full text-[11.5px] font-bold transition-colors cursor-pointer ${
+                  qaIdx === idx
+                    ? "bg-[#E4C46A] text-[#0B1D3A]"
+                    : "text-white/80 hover:text-white"
+                }`}
+              >
+                {ex.label}
+              </button>
+            ))}
+          </div>
 
-            {/* Central FARE Hub Orb */}
+          <AnimatePresence mode="wait">
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={VIEWPORT}
-              transition={{ duration: 0.6 }}
-              className="absolute left-[518px] top-[280px] w-[276px] h-[276px] rounded-full border-[5px] border-[#C99A2E] flex items-center justify-center z-10"
-              style={{
-                background:
-                  "linear-gradient(135deg, #071A49 0%, #0B1D3A 55%, #0D2654 100%)",
-                boxShadow:
-                  "0 0 0 18px rgba(201,154,46,0.16), 0 24px 60px -12px rgba(7,26,73,0.45)",
-              }}
+              key={qaIdx}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22 }}
             >
-              <img
-                src={logoTrimmed}
-                alt="FARE"
-                className="w-[196px] h-auto brightness-0 invert"
-              />
+              <motion.div
+                animate={reduce ? undefined : { y: [0, -4, 0] }}
+                transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute left-[2%] top-6 max-w-[48%] bg-white text-[#0B1D3A] rounded-[14px] rounded-bl-[3px] px-4 py-3 font-bold text-[15.5px] lg:text-[17.5px] leading-snug shadow-[0_14px_32px_rgba(7,26,73,0.4)] z-10"
+              >
+                {activeQa.questionBubble}
+              </motion.div>
+
+              <motion.div
+                animate={reduce ? undefined : { y: [0, -5, 0] }}
+                transition={{ duration: 6, delay: 0.7, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute right-[1%] top-16 max-w-[49%] bg-[#E4C46A] text-[#0B1D3A] rounded-[14px] rounded-br-[3px] px-4 py-3 font-extrabold text-[15.5px] lg:text-[17.5px] leading-snug shadow-[0_14px_32px_rgba(7,26,73,0.4)] z-10 flex items-start gap-2"
+              >
+                <VerifiedRoundedIcon
+                  sx={{ fontSize: 20, color: "#0B1D3A", marginTop: "2px" }}
+                />
+                <span>{activeQa.answerBubble}</span>
+              </motion.div>
             </motion.div>
+          </AnimatePresence>
 
-            {/* 4 Corner Role Cards */}
-            {data.cards.map((card) => renderCard(card, true))}
-
-            {/* 4 Floating Relationship Labels */}
-            {data.connectors.map((label, idx) => (
-              <span
-                key={idx}
-                style={{ left: label.left, top: label.top }}
-                className="absolute -translate-x-1/2 -translate-y-1/2 bg-white border border-[#E4C46A]/50 shadow-sm rounded-full px-4 py-1.5 text-[#8A5A00] font-bold text-[16px] whitespace-nowrap z-20"
-              >
-                {label.text}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Tablet / Medium Desktop Fallback Grid (< xl) */}
-        <div className="xl:hidden flex flex-col items-center gap-6">
-          <div
-            className="w-[184px] h-[184px] rounded-full border-[4px] border-[#C99A2E] flex items-center justify-center my-2"
-            style={{
-              background:
-                "linear-gradient(135deg, #071A49 0%, #0B1D3A 55%, #0D2654 100%)",
-              boxShadow: "0 0 0 12px rgba(201,154,46,0.16)",
-            }}
-          >
-            <img
-              src={logoTrimmed}
-              alt="FARE"
-              className="w-[132px] h-auto brightness-0 invert"
-            />
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-2">
-            {data.connectors.map((label, idx) => (
-              <span
-                key={idx}
-                className="px-3.5 py-1 rounded-full bg-[#FBF5E7] border border-[#E4C46A]/50 text-[#8A5A00] text-[13.5px] font-bold"
-              >
-                {label.text}
-              </span>
-            ))}
-          </div>
-
-          <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[...data.cards]
-              .sort((a, b) => a.mobileOrder - b.mobileOrder)
-              .map((card) => renderCard(card, false))}
-          </div>
+          <ClosingQaIllustrationSvg className="w-full h-auto block" />
         </div>
       </div>
     </section>

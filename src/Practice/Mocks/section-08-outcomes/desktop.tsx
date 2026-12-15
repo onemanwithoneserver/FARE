@@ -35,11 +35,12 @@ export default function Desktop() {
         >
           {sectionData.items.map((item, index) => {
             const a = accentAt(index);
+            const isSingleLast = index === sectionData.items.length - 1 && sectionData.items.length % 2 === 1;
             return (
               <motion.div
                 key={index}
                 variants={fadeUp}
-                className="flex items-start gap-5 group"
+                className={`flex items-start gap-5 group ${isSingleLast ? "md:col-span-2" : ""}`}
               >
                 <div className="mt-1 shrink-0">
                   <IconBadge icon={CheckCircle2} accent={a} size="sm" interactive={false} />

@@ -1,181 +1,343 @@
 import { useState } from "react";
-import { motion } from "motion/react";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
-import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
+import { AnimatePresence, motion } from "motion/react";
+import MenuBookRoundedIcon from "@mui/icons-material/MenuBookRounded";
+import HomeWorkRoundedIcon from "@mui/icons-material/HomeWorkRounded";
+import LocationOnRoundedIcon from "@mui/icons-material/LocationOnRounded";
+import ApartmentRoundedIcon from "@mui/icons-material/ApartmentRounded";
+import ParkRoundedIcon from "@mui/icons-material/ParkRounded";
+import PieChartRoundedIcon from "@mui/icons-material/PieChartRounded";
+import TrendingUpRoundedIcon from "@mui/icons-material/TrendingUpRounded";
+import TrackChangesRoundedIcon from "@mui/icons-material/TrackChangesRounded";
+import GroupsRoundedIcon from "@mui/icons-material/GroupsRounded";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
-import PlayCircleOutlineRoundedIcon from "@mui/icons-material/PlayCircleOutlineRounded";
+import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
+import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
 import { useLanguage } from "../../context/LanguageContext";
-import { fadeUp, staggerContainer } from "../../Practice/ui";
-import { FARE_LINKS, scrollToSection } from "../shared/types";
-import { HeroTowersSvg } from "../shared/illustrations";
-import { getData } from "./data";
+import {
+  ExpertAvatarSvg,
+  WorkshopIllustrationSvg,
+} from "../common/illustrations";
+import { ConicFrame, SectionHeading } from "../common/primitives";
+import { BG_NAVY, BG_SOFT } from "../common/tokens";
+import { getData, type SegmentIconKey } from "./data";
+
+const SEGMENT_ICONS: Record<SegmentIconKey, typeof HomeWorkRoundedIcon> = {
+  residential: HomeWorkRoundedIcon,
+  plotted: LocationOnRoundedIcon,
+  commercial: ApartmentRoundedIcon,
+  farm: ParkRoundedIcon,
+  fractional: PieChartRoundedIcon,
+  reits: TrendingUpRoundedIcon,
+};
 
 export default function Mobile() {
   const { language } = useLanguage();
   const data = getData(language);
-  const [selectedQuizIdx, setSelectedQuizIdx] = useState<number>(
-    data.floatingQuiz.correctIndex
+  const [activeSegIdx, setActiveSegIdx] = useState(0);
+  const [activeStageIdx, setActiveStageIdx] = useState(5);
+  const [selectedReraIdx, setSelectedReraIdx] = useState<number>(
+    data.toolsCard.quiz.correctIndex
   );
+  const [mockIdx, setMockIdx] = useState(0);
+
+  const activeSegment = data.contentCard.segments[activeSegIdx] || data.contentCard.segments[0];
+  const activeStage = data.contentCard.funnelStages[activeStageIdx] || data.contentCard.funnelStages[0];
+  const isReraCorrect = selectedReraIdx === data.toolsCard.quiz.correctIndex;
+  const activeMock = data.toolsCard.mock.scenarios[mockIdx] || data.toolsCard.mock.scenarios[0];
 
   return (
     <section
-      id="top"
-      aria-label={data.headlineLines.join(" ")}
-      className="w-full relative overflow-hidden bg-[#FAFBFF] fare-noise-overlay font-['Outfit'] pt-8 pb-0 px-5"
+      id="how"
+      aria-label={`${data.headlineLead}${data.headlineAccent}`}
+      className="w-full py-12 px-5 font-['Outfit']"
+      style={{ background: BG_SOFT }}
     >
-      <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-        <div
-          className="absolute top-[4%] right-[-15%] w-[300px] h-[300px] rounded-full blur-[90px] animate-pulse-glow"
-          style={{ background: "rgba(129,140,248,0.16)" }}
-        />
-        <div
-          className="absolute bottom-[15%] left-[-15%] w-[260px] h-[260px] rounded-full blur-[80px] animate-pulse-glow"
-          style={{ background: "rgba(201,154,46,0.12)", animationDelay: "1s" }}
-        />
+      <SectionHeading
+        eyebrow={data.eyebrow}
+        lead={data.headlineLead}
+        accent={data.headlineAccent}
+        subtitle={data.intro}
+        telugu={language === "te"}
+        mobile
+      />
+
+      {/* Content Card */}
+      <div className="bg-white/95 rounded-[16px] border border-white shadow-[0_12px_32px_-8px_rgba(11,29,58,0.1)] p-5">
+        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#EEF4FF] font-bold text-[13px] text-[#0B1D3A]">
+          <span
+            className="w-6 h-6 rounded-[7px] inline-flex items-center justify-center text-white"
+            style={{ background: "linear-gradient(135deg, #2563EB, #1D4ED8)" }}
+          >
+            <MenuBookRoundedIcon sx={{ fontSize: 15 }} />
+          </span>
+          <span>{data.contentCard.kicker}</span>
+        </div>
+        <h3 className="text-[20px] font-extrabold text-[#0B1D3A] leading-snug mt-3 mb-2">
+          {data.contentCard.title}
+        </h3>
+        <p className="text-[14px] text-[#546175] leading-relaxed mb-4">
+          {data.contentCard.description}
+        </p>
+
+        {/* Interactive 3x2 Segment Grid */}
+        <ul className="grid grid-cols-3 gap-2">
+          {data.contentCard.segments.map((seg, idx) => {
+            const Icon = SEGMENT_ICONS[seg.key];
+            const isActive = activeSegIdx === idx;
+            return (
+              <li key={seg.key}>
+                <button
+                  type="button"
+                  onClick={() => setActiveSegIdx(idx)}
+                  className={`w-full flex flex-col items-center text-center p-2 rounded-[12px] border cursor-pointer transition-all ${
+                    isActive
+                      ? "bg-[#F4F7FB] border-[#C99A2E]/60 shadow-xs"
+                      : "bg-transparent border-transparent"
+                  }`}
+                >
+                  <span
+                    className="w-12 h-12 rounded-[12px] inline-flex items-center justify-center text-white mb-1.5"
+                    style={{
+                      background: seg.gradient,
+                      boxShadow: `0 6px 14px -4px ${seg.glow}`,
+                    }}
+                  >
+                    <Icon sx={{ fontSize: 23 }} />
+                  </span>
+                  <b className="text-[11.5px] font-bold text-[#0B1D3A] leading-tight">
+                    {seg.label}
+                  </b>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="mt-3 px-3 py-2 rounded-[10px] bg-[#FAFBFF] border border-[#0B1D3A]/[0.08] flex items-start gap-2 text-[12.5px]">
+          <AutoAwesomeRoundedIcon sx={{ fontSize: 15, color: "#C99A2E", marginTop: "2px" }} />
+          <p className="text-[#546175] leading-snug">
+            <b className="text-[#0B1D3A]">{activeSegment.label}: </b>
+            {activeSegment.preview}
+          </p>
+        </div>
+
+        {/* Interactive Vertical Funnel */}
+        <p className="text-[13.5px] font-bold text-[#AA7A20] mt-5 mb-2.5">
+          {data.contentCard.funnelLabel}
+        </p>
+        <ol className="flex flex-col items-center gap-1.5">
+          {data.contentCard.funnelStages.map((stage, i) => {
+            const selected = activeStageIdx === i;
+            return (
+              <li key={i} style={{ width: `${stage.mobileWidthPercent}%` }}>
+                <button
+                  type="button"
+                  onClick={() => setActiveStageIdx(i)}
+                  style={{ backgroundColor: stage.color }}
+                  className={`w-full min-h-[38px] rounded-[7px] text-white font-bold text-[13px] flex items-center justify-center text-center px-3 py-1.5 cursor-pointer transition-all ${
+                    selected ? "ring-2 ring-[#E4C46A] scale-[1.02]" : "opacity-90"
+                  }`}
+                >
+                  {stage.label}
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="mt-2.5 px-3 py-2 rounded-[8px] bg-[#FBF5E7] text-[12.5px] font-medium text-[#546175]">
+          <b className="text-[#0B1D3A]">{activeStage.label}: </b>
+          {activeStage.tip}
+        </p>
+
+        <div className="flex flex-wrap items-center gap-1.5 mt-4">
+          <b className="text-[12.5px] font-extrabold text-[#0B1D3A] mr-1">
+            {data.contentCard.plusLabel}
+          </b>
+          {data.contentCard.plusTopics.map((topic) => (
+            <span
+              key={topic}
+              className="px-2.5 py-1 rounded-full bg-[#F4F7FB] border border-[#0B1D3A]/10 text-[11.5px] font-semibold text-[#0B1D3A]"
+            >
+              {topic}
+            </span>
+          ))}
+        </div>
       </div>
 
-      <motion.div
-        variants={staggerContainer(0.06, 0.05)}
-        initial="hidden"
-        animate="show"
-        className="relative z-10 flex flex-col items-start text-left"
+      {/* Tools Card (Navy) */}
+      <div
+        className="rounded-[16px] p-5 text-white mt-5 shadow-[0_18px_40px_-10px_rgba(7,26,73,0.4)]"
+        style={{ background: BG_NAVY }}
       >
-        <motion.div
-          variants={fadeUp}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E6EBF3] shadow-sm mb-4"
-        >
-          <span className="w-4 h-[2px] rounded-full bg-[#C99A2E] shrink-0" />
+        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 font-bold text-[13px]">
           <span
-            className={`font-bold text-[#0B1D3A]/80 leading-snug ${
-              language === "te"
-                ? "text-[12.5px]"
-                : "text-[10.5px] uppercase tracking-[0.11em]"
-            }`}
+            className="w-6 h-6 rounded-[7px] inline-flex items-center justify-center text-white"
+            style={{ background: "linear-gradient(135deg, #8B5CF6, #6D28D9)" }}
           >
-            {data.eyebrow}
+            <TrackChangesRoundedIcon sx={{ fontSize: 15 }} />
           </span>
-        </motion.div>
+          <span>{data.toolsCard.kicker}</span>
+        </div>
+        <h3 className="text-[20px] font-extrabold text-white leading-snug mt-3 mb-4">
+          {data.toolsCard.title}
+        </h3>
 
-        <motion.h1
-          variants={fadeUp}
-          className={`font-black text-[#0B1D3A] tracking-[-0.03em] ${
-            language === "te"
-              ? "text-[1.95rem] leading-[1.34]"
-              : "text-[2.35rem] leading-[1.08]"
-          }`}
-        >
-          <span className="block">{data.headlineLines[0]}</span>
-          <span className="block">{data.headlineLines[1]}</span>
-          <span className="block gold-gradient-text pb-0.5">
-            {data.headlineLines[2]}
-          </span>
-        </motion.h1>
-
-        <motion.p
-          variants={fadeUp}
-          className="text-[19px] font-extrabold text-[#0B1D3A] mt-4 mb-1.5 leading-snug"
-        >
-          {data.subheadline}
-        </motion.p>
-
-        <motion.p
-          variants={fadeUp}
-          className="text-[15px] font-medium text-[#475569] leading-[1.62]"
-        >
-          {data.lead}
-        </motion.p>
-
-        <motion.div
-          variants={fadeUp}
-          className="w-full flex flex-col items-stretch gap-3 mt-6"
-        >
-          <a
-            href={FARE_LINKS.quiz}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[10px] font-bold text-[15.5px] text-white shadow-[0_10px_24px_-8px_rgba(11,29,58,0.5)]"
-            style={{
-              background: "linear-gradient(135deg, #16316A 0%, #0B1D3A 100%)",
-            }}
-          >
-            <span>{data.primaryCta}</span>
-            <ArrowForwardRoundedIcon sx={{ fontSize: 19 }} />
-          </a>
-
-          <a
-            href="#how"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection("how");
-            }}
-            className="inline-flex items-center justify-center gap-1.5 py-2 font-bold text-[15px] text-[#0B1D3A] underline decoration-[#C99A2E] decoration-2 underline-offset-4"
-          >
-            <PlayCircleOutlineRoundedIcon
-              sx={{ fontSize: 18, color: "#C99A2E" }}
-            />
-            <span>{data.secondaryCta}</span>
-          </a>
-        </motion.div>
-
-        {/* Compact interactive preview strip on mobile */}
-        <motion.div
-          variants={fadeUp}
-          className="w-full grid grid-cols-1 gap-2.5 mt-6"
-        >
-          <div className="bg-white rounded-[12px] border border-[#E6EBF3] p-3.5 shadow-sm">
-            <p className="font-bold text-[13px] text-[#0B1D3A]">
-              {data.floatingQuiz.question}
-            </p>
-            <div className="flex gap-2 mt-2">
-              {data.floatingQuiz.options.map((opt, idx) => {
-                const isSelected = selectedQuizIdx === idx;
-                const isCorrect = idx === data.floatingQuiz.correctIndex;
+        <div className="flex flex-col gap-3">
+          {/* Quiz */}
+          <div className="bg-white/[0.08] border border-white/15 rounded-[12px] p-4">
+            <strong className="block text-[13.5px] font-bold leading-snug text-white mb-2">
+              {data.toolsCard.quiz.question}
+            </strong>
+            <div className="flex gap-1.5 mb-2">
+              {data.toolsCard.quiz.options.map((opt, idx) => {
+                const chosen = selectedReraIdx === idx;
+                const right = idx === data.toolsCard.quiz.correctIndex;
                 return (
                   <button
                     key={opt}
                     type="button"
-                    onClick={() => setSelectedQuizIdx(idx)}
-                    className={`flex-1 inline-flex items-center justify-center gap-1 rounded-[6px] py-1.5 text-[12.5px] font-bold border cursor-pointer ${
-                      isSelected && isCorrect
-                        ? "bg-[#059669] border-[#059669] text-white"
-                        : isSelected
-                          ? "bg-[#E11D48]/10 border-[#E11D48] text-[#BE123C]"
-                          : "bg-white border-[#CBD5E1] text-[#0B1D3A]"
+                    onClick={() => setSelectedReraIdx(idx)}
+                    className={`flex-1 inline-flex items-center justify-center gap-0.5 py-1.5 rounded-[7px] text-[12.5px] font-extrabold cursor-pointer ${
+                      chosen && right
+                        ? "bg-[#34D399] text-[#0B1D3A] flex-[1.3]"
+                        : chosen
+                          ? "bg-[#FB7185] text-white"
+                          : "bg-white text-[#0B1D3A]"
                     }`}
                   >
                     <span>{opt}</span>
-                    {isSelected && isCorrect && (
-                      <CheckRoundedIcon sx={{ fontSize: 14 }} />
-                    )}
+                    {chosen && right && <CheckRoundedIcon sx={{ fontSize: 13 }} />}
                   </button>
                 );
               })}
             </div>
+            <p className={`text-[11.5px] font-semibold mb-2 ${isReraCorrect ? "text-[#34D399]" : "text-[#FDA4AF]"}`}>
+              {isReraCorrect ? data.toolsCard.quiz.correctNote : data.toolsCard.quiz.wrongNote}
+            </p>
+            <small className="block text-[11.5px] font-bold text-[#E4C46A]">{data.toolsCard.quiz.tag}</small>
+            <b className="block text-[16px] font-extrabold">{data.toolsCard.quiz.title}</b>
+            <p className="text-[13px] text-white/75">{data.toolsCard.quiz.desc}</p>
           </div>
 
-          <div className="flex items-center justify-between gap-2 bg-white rounded-[12px] border border-[#E6EBF3] px-3.5 py-2.5 shadow-sm">
-            <div>
-              <div className="flex items-center gap-1 font-extrabold text-[13px] text-[#0B1D3A]">
-                <span>{data.floatingApplication.title}</span>
-                <CheckCircleRoundedIcon
-                  sx={{ fontSize: 15, color: "#059669" }}
-                />
+          {/* Mock Sim */}
+          <div className="bg-white/[0.08] border border-white/15 rounded-[12px] p-4">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#E4C46A]">
+                Objection
+              </span>
+              <div className="flex gap-1">
+                {data.toolsCard.mock.scenarios.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setMockIdx(idx)}
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold cursor-pointer ${
+                      mockIdx === idx ? "bg-[#E4C46A] text-[#0B1D3A]" : "bg-white/15 text-white/80"
+                    }`}
+                  >
+                    #{idx + 1}
+                  </button>
+                ))}
               </div>
-              <p className="text-[12px] text-[#475569] font-medium">
-                {data.floatingApplication.subtitle}
-              </p>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-[#FBF5E7] text-[#8A5A00] text-[11px] font-bold">
-              FARE
-            </span>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={mockIdx}
+                initial={{ opacity: 0, y: 5 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -3 }}
+                className="flex flex-col gap-2 mb-3"
+              >
+                <span className="text-[13px] font-semibold text-[#0B1D3A] bg-white rounded-[10px] rounded-bl-[2px] px-3 py-1.5 mr-4">
+                  {activeMock.customerMsg}
+                </span>
+                <span className="text-[13px] font-bold text-[#0B1D3A] bg-[#E4C46A] rounded-[10px] rounded-br-[2px] px-3 py-1.5 ml-4">
+                  {activeMock.agentMsg}
+                </span>
+              </motion.div>
+            </AnimatePresence>
+            <small className="block text-[11.5px] font-bold text-[#E4C46A]">{data.toolsCard.mock.tag}</small>
+            <b className="block text-[16px] font-extrabold">{data.toolsCard.mock.title}</b>
+            <p className="text-[13px] text-white/75">{data.toolsCard.mock.desc}</p>
           </div>
-        </motion.div>
 
-        {/* Bottom-aligned Hero Towers illustration */}
-        <div className="w-full max-w-[380px] mx-auto mt-4">
-          <HeroTowersSvg language={language} className="w-full h-auto block" />
+          {/* Workshops */}
+          <div className="bg-white/[0.08] border border-white/15 rounded-t-[12px] p-4">
+            <div className="flex flex-col items-center py-1 mb-2 gap-1.5">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#10B981]/20 text-[#34D399] text-[10px] font-extrabold">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#34D399] animate-pulse" />
+                {data.toolsCard.workshops.liveBadge}
+              </span>
+              <WorkshopIllustrationSvg className="w-[120px] h-auto" />
+            </div>
+            <small className="block text-[11.5px] font-bold text-[#E4C46A]">{data.toolsCard.workshops.tag}</small>
+            <b className="block text-[16px] font-extrabold">{data.toolsCard.workshops.title}</b>
+            <p className="text-[13px] text-white/75">{data.toolsCard.workshops.desc}</p>
+          </div>
         </div>
-      </motion.div>
+
+        <div
+          className="rounded-b-[12px] px-4 py-3 text-[#0B1D3A]"
+          style={{ background: "linear-gradient(90deg, #D5AA45, #E8CA74)" }}
+        >
+          <b className="block text-[16.5px] font-black">{data.toolsCard.lmsBanner.title}</b>
+          <span className="block text-[13px] font-bold">{data.toolsCard.lmsBanner.subtitle}</span>
+        </div>
+      </div>
+
+      {/* Experts Card */}
+      <div className="bg-white/95 rounded-[16px] border border-white shadow-[0_12px_32px_-8px_rgba(11,29,58,0.1)] p-5 mt-5">
+        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#E9FBF3] font-bold text-[13px] text-[#0B1D3A]">
+          <span
+            className="w-6 h-6 rounded-[7px] inline-flex items-center justify-center text-white"
+            style={{ background: "linear-gradient(135deg, #10B981, #047857)" }}
+          >
+            <GroupsRoundedIcon sx={{ fontSize: 15 }} />
+          </span>
+          <span>{data.expertsCard.kicker}</span>
+        </div>
+        <h3 className="text-[20px] font-extrabold text-[#0B1D3A] leading-snug mt-3 mb-4">
+          {data.expertsCard.title}
+        </h3>
+
+        <ul className="flex flex-col gap-3">
+          {data.expertsCard.items.map((item) => (
+            <li
+              key={item.variant}
+              className="flex items-center gap-3.5 bg-[#F8FAFD] border border-[#0B1D3A]/[0.07] rounded-[12px] min-h-[96px] overflow-hidden pr-3.5"
+            >
+              <ExpertAvatarSvg
+                variant={item.variant}
+                className="w-[80px] h-[116px] shrink-0 self-end -mb-[20px]"
+              />
+              <div className="py-2">
+                <span className="block text-[9px] font-extrabold tracking-[0.14em] uppercase text-[#AA7A20]">
+                  {item.tag}
+                </span>
+                <b className="block text-[16.5px] font-extrabold text-[#0B1D3A] leading-snug">
+                  {item.title}
+                </b>
+                <p className="text-[13px] font-medium text-[#546175] leading-snug mt-0.5">
+                  {item.description}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-5">
+        <ConicFrame
+          radius={12}
+          duration={7}
+          innerClassName="bg-white/95 px-4 py-3.5 flex items-center gap-2.5"
+        >
+          <VerifiedRoundedIcon sx={{ fontSize: 20, color: "#C99A2E" }} />
+          <p className="text-[16.5px] font-extrabold text-[#0B1D3A] leading-snug">
+            {data.closingLine}
+          </p>
+        </ConicFrame>
+      </div>
     </section>
   );
 }

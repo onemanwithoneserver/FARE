@@ -17,12 +17,12 @@ export default function Desktop() {
         initial="hidden"
         whileInView="show"
         viewport={VIEWPORT}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1200px] mx-auto mb-10"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5 max-w-[1360px] mx-auto mb-10"
       >
         {data.steps.map((step: any, i: number) => {
           const a = accentAt(i);
           return (
-            <motion.div key={i} variants={fadeUp} className={`${CARD_BASE} ${CARD_HOVER} p-6`}>
+            <motion.div key={i} variants={fadeUp} className={`${CARD_BASE} ${CARD_HOVER} p-5 xl:p-6`}>
               <AccentHairline accent={a} />
               <HoverGlow accent={a} />
               <div className="flex items-center justify-between mb-4">
