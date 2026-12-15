@@ -1,10 +1,11 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import HubRoundedIcon from "@mui/icons-material/HubRounded";
 import { motion, useReducedMotion } from "motion/react";
 import { useLanguage } from "../../context/LanguageContext";
 import logoTrimmed from "../../Components/FARE_Logo/SVG/Primary Logo Trimmed.svg";
 import { FARE_LINKS } from "../common/types";
 import { EcosystemCardSceneSvg } from "../common/illustrations";
-import { AccentHairline, HoverArrow, SectionHeading } from "../common/primitives";
+import { AccentHairline, SectionHeading } from "../common/primitives";
 import { BG_SOFT, IN_VIEW } from "../common/tokens";
 import { getData } from "./data";
 
@@ -15,6 +16,24 @@ export default function Mobile() {
   const orderedCards = [...data.cards].sort(
     (a, b) => a.mobileOrder - b.mobileOrder
   );
+  const railRef = useRef<HTMLDivElement>(null);
+  const lastNodeRef = useRef<HTMLDivElement>(null);
+  const [railHeight, setRailHeight] = useState<number | null>(null);
+
+  useLayoutEffect(() => {
+    const rail = railRef.current;
+    const node = lastNodeRef.current;
+    if (!rail || !node) return;
+    const measure = () => {
+      const railTop = rail.getBoundingClientRect().top;
+      const nodeRect = node.getBoundingClientRect();
+      setRailHeight(nodeRect.top + nodeRect.height / 2 - railTop);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(rail);
+    return () => observer.disconnect();
+  }, [language]);
 
   return (
     <section
@@ -84,13 +103,13 @@ export default function Mobile() {
         </motion.div>
 
         <svg
-          className="w-full h-8 pointer-events-none"
-          viewBox="0 0 360 32"
+          className="w-full h-16 pointer-events-none"
+          viewBox="0 0 360 64"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
           <path
-            d="M180 0 V9 C180 22 8 14 8 32"
+            d="M180 0 V18 C180 44 8 28 8 64"
             fill="none"
             stroke="#CBD5E1"
             strokeWidth="2"
@@ -98,7 +117,7 @@ export default function Mobile() {
           {!reduce && (
             <>
               <path
-                d="M180 0 V9 C180 22 8 14 8 32"
+                d="M180 0 V18 C180 44 8 28 8 64"
                 fill="none"
                 stroke="#C99A2E"
                 strokeWidth="2"
@@ -109,7 +128,7 @@ export default function Mobile() {
                 <animateMotion
                   dur="2.8s"
                   repeatCount="indefinite"
-                  path="M180 0 V9 C180 22 8 14 8 32"
+                  path="M180 0 V18 C180 44 8 28 8 64"
                 />
               </circle>
             </>
@@ -118,9 +137,10 @@ export default function Mobile() {
       </div>
 
 
-      <div className="relative">
+      <div ref={railRef} className="relative">
         <svg
-          className="absolute left-[4px] top-0 bottom-0 w-2 h-full pointer-events-none"
+          className="absolute left-[4px] top-0 w-2 pointer-events-none"
+          style={railHeight === null ? { bottom: 12 } : { height: railHeight }}
           viewBox="0 0 8 100"
           preserveAspectRatio="none"
           aria-hidden="true"
@@ -149,28 +169,6 @@ export default function Mobile() {
         <div className="relative flex flex-col gap-5 pl-7">
         {orderedCards.map((card, idx) => (
           <div key={card.id} className="relative">
-            <div className="relative flex min-h-6 flex-wrap items-center gap-1.5 mb-2">
-              <span
-                aria-hidden="true"
-                className="absolute -left-[25px] top-1/2 w-2.5 h-2.5 -translate-y-1/2 rounded-full bg-[#C99A2E] border-2 border-white shadow-[0_0_0_1px_rgba(201,154,46,0.5)]"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -left-[17px] top-1/2 h-[2px] w-[17px] -translate-y-1/2 bg-[#C99A2E]/70"
-              />
-              {card.connectedLabels.map((labelIdx) => (
-                <motion.span
-                  key={labelIdx}
-                  initial={reduce ? false : { opacity: 0, x: -8 }}
-                  whileInView={reduce ? undefined : { opacity: 1, x: 0 }}
-                  viewport={IN_VIEW}
-                  transition={{ duration: 0.35, delay: idx * 0.08 }}
-                  className="relative z-10 rounded-full border border-[#C99A2E]/45 bg-white px-2.5 py-1 text-[10px] font-bold text-[#8A5A00] shadow-xs"
-                >
-                  {data.connectors[labelIdx]?.text}
-                </motion.span>
-              ))}
-            </div>
             <motion.article
               id={card.id}
               initial={reduce ? false : { opacity: 0, y: 24 }}
@@ -207,20 +205,36 @@ export default function Mobile() {
                 <p className="text-[13px] font-medium text-[#546175] leading-relaxed mt-1 mb-3">
                   {card.description}
                 </p>
-
-                <div className="mt-3 flex justify-end">
-                  <a
-                    href={FARE_LINKS[card.id]}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group w-fit inline-flex items-center justify-center gap-1.5 h-[38px] px-4 rounded-[4px] bg-gradient-to-br from-[#16316A] to-[#0B1D3A] text-white font-semibold text-[12.5px] whitespace-nowrap shadow-xs"
-                  >
-                    <span>{card.primaryCta}</span>
-                    <HoverArrow size={14} />
-                  </a>
-                </div>
               </div>
             </motion.article>
+            <div
+              ref={idx === orderedCards.length - 1 ? lastNodeRef : undefined}
+              className="relative mt-2 flex min-h-6 flex-wrap items-center gap-1.5"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute -left-[25px] top-1/2 w-2.5 h-2.5 -translate-y-1/2 rounded-full bg-[#C99A2E] border-2 border-white shadow-[0_0_0_1px_rgba(201,154,46,0.5)]"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute -left-[17px] top-1/2 h-[2px] w-[17px] -translate-y-1/2 bg-[#C99A2E]/70"
+              />
+              {card.connectedLabels.map((labelIdx) => (
+                <motion.a
+                  key={labelIdx}
+                  href={FARE_LINKS[card.id]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={reduce ? false : { opacity: 0, x: -8 }}
+                  whileInView={reduce ? undefined : { opacity: 1, x: 0 }}
+                  viewport={IN_VIEW}
+                  transition={{ duration: 0.35, delay: idx * 0.08 }}
+                  className="relative z-10 rounded-full border border-[#C99A2E]/45 bg-white px-2.5 py-1 text-[10px] font-bold text-[#8A5A00] shadow-xs transition-colors hover:border-[#C99A2E] hover:bg-[#FBF5E7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                >
+                  {data.connectors[labelIdx]?.text}
+                </motion.a>
+              ))}
+            </div>
           </div>
         ))}
         </div>
