@@ -180,22 +180,23 @@ export default function Desktop() {
                         key={idx}
                         onClick={() => handleNavigation(link.path)}
                         whileHover={{ x: 4 }}
-                        className="relative group text-left text-[14px] font-medium cursor-pointer w-fit"
+                        className="relative group text-left text-[14px] font-medium cursor-pointer w-fit pb-1"
                       >
                         <span
-                          className={`relative z-10 transition-all duration-300 ${
+                          className={`relative z-10 inline-block leading-snug transition-colors duration-300 ${
                             isSelected
                               ? "text-white font-semibold"
-                              : "text-white/50 group-hover:text-white"
+                              : "text-white/55 group-hover:text-white"
                           }`}
                         >
                           {link.label}
                         </span>
                         <span
-                          className={`absolute left-0 -bottom-[2px] h-[1.5px] transition-all duration-400 ease-out ${
+                          aria-hidden="true"
+                          className={`absolute left-0 bottom-0 h-[2px] rounded-full transition-all duration-300 ease-out ${
                             isSelected
-                              ? "w-full bg-gradient-to-r from-[#C99A2E] to-[#D5AA45]"
-                              : "w-0 bg-gradient-to-r from-[#C99A2E]/60 to-transparent group-hover:w-full"
+                              ? "w-8 bg-gradient-to-r from-[#E2C068] via-[#C99A2E] to-transparent shadow-[0_0_8px_rgba(201,154,46,0.5)] opacity-100"
+                              : "w-0 bg-gradient-to-r from-[#C99A2E]/75 to-transparent opacity-0 group-hover:w-5 group-hover:opacity-100"
                           }`}
                         />
                       </motion.button>

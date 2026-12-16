@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import type { Variants } from "motion/react";
+import type { LucideIcon } from "lucide-react";
 import {
   TrendingUp,
   MessageCircle,
@@ -11,228 +11,182 @@ import {
   Database,
   Settings,
   Sparkles,
-  ChevronDown } from "lucide-react";
+} from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
 import { getData } from "./data";
 import Modal from "../../Components/Forms/Modal";
 import RETrainersForm from "../../Components/Forms/Mobile/RETrainersForm";
-const NAVY = "#0B1D3A";
-const GOLD = "#C99A2E";
+import {
+  ACCENTS,
+  AccentHairline,
+  CARD_BASE,
+  Chip,
+  EASE,
+  FOCUS_RING,
+  IconBadge,
+  PrimaryButton,
+  Section,
+  SectionHeader,
+  accentAt,
+  accentGradient,
+} from "../../Practice/ui";
+
+const ICON_MAP: Record<string, LucideIcon> = {
+  TrendingUp,
+  MessageCircle,
+  Monitor,
+  Shield,
+  Heart,
+  Megaphone,
+  Database,
+  Settings,
+};
+
 export default function Mobile() {
   const { language } = useLanguage();
   const data = getData(language);
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const toggleAccordion = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-  const container: Variants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.1 } } };
-  const item: Variants = {
-    hidden: { opacity: 0, y: 15 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } } };
-  const categoryIcons = {
-    TrendingUp: <TrendingUp size={20} className="text-white relative z-10" />,
-    MessageCircle: (
-      <MessageCircle size={20} className="text-white relative z-10" />
-    ),
-    Monitor: <Monitor size={20} className="text-white relative z-10" />,
-    Shield: <Shield size={20} className="text-white relative z-10" />,
-    Heart: <Heart size={20} className="text-white relative z-10" />,
-    Megaphone: <Megaphone size={20} className="text-white relative z-10" />,
-    Database: <Database size={20} className="text-white relative z-10" />,
-    Settings: <Settings size={20} className="text-white relative z-10" /> };
+
+  const safeIdx = activeIdx < data.categories.length ? activeIdx : 0;
+  const activeCategory = data.categories[safeIdx];
+  const activeAccent = accentAt(safeIdx + 1);
+  const ActiveIcon = ICON_MAP[activeCategory.icon] ?? Sparkles;
+
   return (
-    <section className="w-full py-10 bg-[#F8FAFD] relative font-['Outfit'] overflow-hidden fare-noise-overlay">
-      <motion.div
-        animate={{ opacity: [0.3, 0.7, 0.3], scale: [1, 1.05, 1] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-0 right-[-100px] w-[300px] h-[300px] bg-gradient-radial from-[#C99A2E]/[0.08] to-transparent rounded-full blur-[60px] pointer-events-none"
-      ></motion.div>
-      <div className="px-5 relative z-10">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: false, margin: "-50px" }}
-          className="flex flex-col items-center text-center mb-8"
+    <Section tone="white" ariaLabel={data.title} mobile>
+      <SectionHeader
+        eyebrow={data.overline}
+        icon={Sparkles}
+        accent={ACCENTS[2]}
+        title={data.headline}
+        description={data.subtitle}
+        mobile
+      />
+
+      <div className="flex flex-col gap-6">
+        <div
+          role="tablist"
+          aria-label={data.title}
+          className="grid grid-cols-2 gap-2 p-1.5 rounded-[14px] bg-[#F8FAFD] border border-[#E6EBF3]"
         >
-          <motion.div variants={item} className="mb-4">
-            <span
-              className="inline-flex items-center px-3.5 py-1.5 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase border border-[#C99A2E]/20 bg-[#C99A2E]/[0.05]"
-              style={{ color: GOLD }}
-            >
-              {data.overline}
-            </span>
-          </motion.div>
-          <motion.h2 variants={item} className="text-[#0B1D3A] text-[2rem] leading-[1.12] font-black tracking-[-0.02em] mb-4" style={{ color: NAVY }} >
-            {data.headline.split(" ").map((word, i, arr) => (
-              <span
-                key={i}
-                className={i >= arr.length - 2 ? "text-[#C99A2E]" : ""}
-              >
-                {word}{" "}
-              </span>
-            ))}
-          </motion.h2>
-          <motion.p
-            variants={item}
-            className="text-[14.5px] font-medium leading-[1.65] text-[#475569]"
-          >
-            {data.subtitle}
-          </motion.p>
-        </motion.div>
-        <div className="flex flex-col gap-6 mb-10">
-          {data.categories.map((category, index) => {
-            const isOpen = openIndex === index;
+          {data.categories.map((cat, idx) => {
+            const Icon = ICON_MAP[cat.icon] ?? Sparkles;
+            const a = accentAt(idx + 1);
+            const isSelected = safeIdx === idx;
             return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: 0 }}
-                className="bg-white border border-[#0B1D3A]/[0.06] rounded-[4px] luxury-shadow-sm hover:luxury-shadow-float transition-all duration-400 relative overflow-hidden"
+              <button
+                key={idx}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActiveIdx(idx)}
+                className={`flex items-center gap-2 px-2.5 py-2.5 rounded-[10px] text-left cursor-pointer transition-all duration-200 ${FOCUS_RING} ${
+                  isSelected
+                    ? "bg-[#0B1D3A] text-white shadow-sm"
+                    : "bg-white text-[#0B1D3A]/80 border border-[#E6EBF3]"
+                }`}
               >
-                <motion.div
-                  animate={{ opacity: [0.3, 0.7, 0.3], scale: [1, 1.05, 1] }}
-                  transition={{
-                    duration: 7,
-                    repeat: Infinity,
-                    ease: "easeInOut" }}
-                  className="absolute top-0 right-0 w-32 h-32 opacity-[0.05] blur-[30px] rounded-bl-full pointer-events-none"
-                  style={{ background: category.color }}
-                ></motion.div>
-                <button
-                  onClick={() => toggleAccordion(index)}
-                  className="w-full text-left p-6 flex items-center justify-between relative z-10 focus:outline-none"
+                <span
+                  aria-hidden="true"
+                  className="w-6 h-6 rounded-[6px] inline-flex items-center justify-center shrink-0"
+                  style={{
+                    background: isSelected ? accentGradient(a) : a.soft,
+                    color: isSelected ? "#FFFFFF" : a.ink,
+                  }}
                 >
-                  <div className="flex items-center gap-4">
-                    <div
-                      className="w-14 h-14 rounded-[4px] flex items-center justify-center luxury-shadow-sm hover:luxury-shadow-float transition-all duration-400 shrink-0 transition-transform duration-300"
-                      style={{
-                        backgroundColor: category.color,
-                        transform: isOpen ? "scale(1.05)" : "scale(1)" }}
-                    >
-                      {
-                        categoryIcons[
-                          category.icon as keyof typeof categoryIcons
-                        ]
-                      }
-                    </div>
-                    <h3
-                      className="text-[18px] font-bold"
-                      style={{ color: NAVY }}
-                    >
-                      {category.title}
-                    </h3>
-                  </div>
-                  <motion.div
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="shrink-0 ml-4 w-8 h-8 rounded-full border border-[#0B1D3A]/10 flex items-center justify-center bg-[#F8FAFD]"
-                  >
-                    <ChevronDown size={18} className="text-[#0B1D3A]/60" />
-                  </motion.div>
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-6 pb-6 flex flex-col gap-5 relative z-10 border-t border-[#0B1D3A]/[0.03] pt-4">
-                        {category.subcategories.map((sub, idx) => (
-                          <div
-                            key={idx}
-                            className="bg-[#F8FAFD]/50 rounded-[4px] p-4 border border-[#0B1D3A]/[0.03]"
-                          >
-                            {sub.label && (
-                              <h4
-                                className="text-[11px] font-bold uppercase tracking-[0.15em] mb-3 flex items-center gap-2"
-                                style={{ color: category.color }}
-                              >
-                                <div
-                                  className="w-1.5 h-1.5 rounded-full"
-                                  style={{ backgroundColor: category.color }}
-                                ></div>
-                                {sub.label}
-                              </h4>
-                            )}
-                            <div className="flex flex-wrap gap-2">
-                              {sub.skills.map((skill, sIdx) => (
-                                <span
-                                  key={sIdx}
-                                  className="bg-white border border-[#0B1D3A]/[0.06] px-3 py-1.5 rounded-[4px] text-[13px] font-medium text-[#3A4A63] luxury-shadow-sm hover:luxury-shadow-float transition-all duration-400 hover:shadow transition-shadow duration-300"
-                                >
-                                  {skill}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
+                  <Icon size={13} strokeWidth={2.2} />
+                </span>
+                <span className="text-[11.5px] font-bold leading-tight truncate">
+                  {cat.title}
+                </span>
+              </button>
             );
           })}
         </div>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false }}
-          transition={{ duration: 0.6 }}
-        >
-          <div
-            className="rounded-[4px] p-8 text-center relative overflow-hidden luxury-shadow-float border border-[#C99A2E]/30"
-            style={{
-              background: `linear-gradient(135deg, ${NAVY} 0%, #0F2751 50%, #132D5F 100%)` }}
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={safeIdx}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25, ease: EASE }}
+            className={`${CARD_BASE} p-5 overflow-hidden`}
           >
-            <motion.div
-              animate={{ opacity: [0.25, 0.5, 0.25], scale: [1, 1.05, 1] }}
-              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-0 right-0 w-36 h-36 bg-[#C99A2E]/15 rounded-full blur-[40px] pointer-events-none"
-            ></motion.div>
-            <motion.div
-              animate={{ opacity: [0.2, 0.45, 0.2], scale: [1, 1.05, 1] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute bottom-0 left-0 w-36 h-36 bg-[#3B82F6]/15 rounded-full blur-[40px] pointer-events-none"
-            ></motion.div>
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-[1px] bg-gradient-to-r from-transparent via-[#C99A2E]/50 to-transparent"></div>
-            <div className="relative z-10 flex flex-col items-center">
-              <h3 className="text-[20px] font-bold text-white mb-3 flex items-center justify-center gap-2.5">
-                {data.footerLine1}{" "}
-                <Sparkles size={18} className="text-[#C99A2E]" />
+            <AccentHairline accent={activeAccent} />
+
+            <div className="flex items-center gap-3 pb-4 mb-4 border-b border-[#E6EBF3]">
+              <IconBadge
+                icon={ActiveIcon}
+                accent={activeAccent}
+                size="sm"
+                interactive={false}
+              />
+              <h3 className="text-[18px] font-black text-[#0B1D3A] leading-snug">
+                {activeCategory.title}
               </h3>
-              <p className="text-[13px] font-bold text-[#CBD5E1] mb-6 uppercase tracking-[0.16em]">
-                {data.footerLine2}
-              </p>
-              <button
-                onClick={() => setIsModalOpen(true)}
-                className="bg-white/[0.06] backdrop-blur-md border border-white/10 py-4 px-5 rounded-[4px] w-full luxury-shadow-float hover:bg-white/[0.1] hover:scale-[1.02] active:scale-[0.98] transition-all"
-              >
-                <p className="text-[15px] font-semibold text-white/95 leading-snug">
-                  {data.footerCta}
-                </p>
-              </button>
             </div>
-          </div>
-        </motion.div>
+
+            <div className="flex flex-col gap-4">
+              {activeCategory.subcategories.map((sub, sIdx) => (
+                <div key={sIdx}>
+                  {sub.label && (
+                    <h4
+                      className="text-[10.5px] font-bold uppercase tracking-[0.15em] mb-2.5 flex items-center gap-1.5"
+                      style={{ color: activeAccent.ink }}
+                    >
+                      <span
+                        className="w-1.5 h-1.5 rounded-full"
+                        style={{ background: activeAccent.to }}
+                      />
+                      {sub.label}
+                    </h4>
+                  )}
+                  <div className="flex flex-wrap gap-1.5">
+                    {sub.skills.map((skill, kIdx) => (
+                      <Chip key={kIdx} accent={activeAccent} mobile>
+                        {skill}
+                      </Chip>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        <div
+          className="rounded-[14px] p-6 text-white text-center relative overflow-hidden"
+          style={{
+            background:
+              "radial-gradient(ellipse at 18% 20%, rgba(99,102,241,0.22), transparent 55%), radial-gradient(ellipse at 85% 80%, rgba(201,154,46,0.22), transparent 55%), linear-gradient(150deg, #0D2654 0%, #0B1D3A 55%, #071A49 100%)",
+          }}
+        >
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#E4C46A] mb-2">
+            <Sparkles size={12} strokeWidth={2.4} />
+            <span>{data.footerLine1}</span>
+          </span>
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/65 mb-3">
+            {data.footerLine2}
+          </p>
+          <p className="text-[15px] font-semibold text-white/95 leading-relaxed mb-5">
+            {data.footerCta}
+          </p>
+          <PrimaryButton
+            variant="gold"
+            mobile
+            full
+            onClick={() => setIsModalOpen(true)}
+          >
+            {data.title}
+          </PrimaryButton>
+        </div>
       </div>
+
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
         {isModalOpen && <RETrainersForm />}
       </Modal>
-    </section>
+    </Section>
   );
 }

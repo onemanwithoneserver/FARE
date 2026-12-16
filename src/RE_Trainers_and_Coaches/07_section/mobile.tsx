@@ -1,170 +1,154 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import type { Variants } from "motion/react";
-import { Rocket, BookOpen, Target, PenTool, CheckCircle2 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import {
+  Compass,
+  Rocket,
+  BookOpen,
+  Target,
+  PenTool,
+  CheckCircle2,
+} from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
 import { getData } from "./data";
-const NAVY = "#0B1D3A";
-const GOLD = "#C99A2E";
+import {
+  ACCENTS,
+  EASE,
+  FOCUS_RING,
+  IconBadge,
+  Section,
+  SectionHeader,
+  accentAt,
+  accentGradient,
+} from "../../Practice/ui";
+
+const ICON_MAP: Record<string, LucideIcon> = {
+  Rocket,
+  BookOpen,
+  Target,
+  PenTool,
+};
+
 export default function Mobile() {
   const { language } = useLanguage();
   const data = getData(language);
-  const [activeTab, setActiveTab] = useState(data.tabs[0].id);
-  const container: Variants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.1 } } };
-  const item: Variants = {
-    hidden: { opacity: 0, y: 15 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } } };
-  const tabIcons = {
-    Rocket: <Rocket size={20} strokeWidth={2.2} />,
-    BookOpen: <BookOpen size={20} strokeWidth={2.2} />,
-    Target: <Target size={20} strokeWidth={2.2} />,
-    PenTool: <PenTool size={20} strokeWidth={2.2} /> };
-  const activeTabData =
-    data.tabs.find((t) => t.id === activeTab) || data.tabs[0];
+  const [activeTabId, setActiveTabId] = useState(data.tabs[0].id);
+
+  const activeIndex = Math.max(
+    0,
+    data.tabs.findIndex((t) => t.id === activeTabId),
+  );
+  const activeTab = data.tabs[activeIndex];
+  const activeAccent = accentAt(activeIndex + 1);
+  const ActiveIcon = ICON_MAP[activeTab.icon] ?? Rocket;
+
   return (
-    <section className="w-full py-10 bg-[#F8FAFD] relative font-['Outfit'] overflow-hidden fare-noise-overlay">
-      <motion.div
-        animate={{ opacity: [0.3, 0.7, 0.3], scale: [1, 1.05, 1] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-0 right-[-100px] w-[300px] h-[300px] bg-gradient-radial from-[#C99A2E]/[0.05] to-transparent rounded-full blur-[60px] pointer-events-none"
-      ></motion.div>
-      <div className="px-5 relative z-10">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: false, margin: "-50px" }}
-          className="flex flex-col items-center text-center mb-12"
-        >
-          <motion.div variants={item} className="mb-4">
-            <span
-              className="inline-flex items-center px-3.5 py-1.5 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase border border-[#C99A2E]/20 bg-[#C99A2E]/[0.05]"
-              style={{ color: GOLD }}
+    <Section tone="navy" orbs ariaLabel={data.title} mobile>
+      <SectionHeader
+        eyebrow={data.overline}
+        icon={Compass}
+        accent={ACCENTS[1]}
+        title={data.headline}
+        description={data.title}
+        dark
+        mobile
+      />
+
+      <div
+        role="tablist"
+        aria-label={data.title}
+        className="grid grid-cols-2 gap-2 mb-5 p-1.5 rounded-[14px] bg-white/[0.06] border border-white/12"
+      >
+        {data.tabs.map((tab, idx) => {
+          const TabIcon = ICON_MAP[tab.icon] ?? Rocket;
+          const tabAccent = accentAt(idx + 1);
+          const isSelected = tab.id === activeTab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              onClick={() => setActiveTabId(tab.id)}
+              className={`flex items-center gap-2 px-3 py-2.5 rounded-[10px] text-left cursor-pointer transition-all duration-200 ${FOCUS_RING} ${
+                isSelected
+                  ? "bg-gradient-to-r from-[#E4C46A] to-[#C99A2E] text-[#0B1D3A] shadow-sm"
+                  : "bg-white/[0.04] text-white/80"
+              }`}
             >
-              {data.overline}
-            </span>
-          </motion.div>
-          <motion.h2 variants={item} className="text-[#0B1D3A] text-[2rem] leading-[1.12] font-black tracking-[-0.02em] mb-4" style={{ color: NAVY }} >
-            {data.headline.split(" ").map((word, i, arr) => (
               <span
-                key={i}
-                className={i >= arr.length - 3 ? "text-[#C99A2E]" : ""}
+                aria-hidden="true"
+                className="w-7 h-7 rounded-[8px] inline-flex items-center justify-center shrink-0"
+                style={{
+                  background: isSelected ? "#0B1D3A" : accentGradient(tabAccent),
+                  color: isSelected ? "#E4C46A" : "#FFFFFF",
+                }}
               >
-                {word}{" "}
+                <TabIcon size={14} strokeWidth={2.2} />
               </span>
-            ))}
-          </motion.h2>
-        </motion.div>
-        <div className="flex flex-col gap-6">
-          <div className="flex overflow-x-auto gap-3 pb-4 -mx-5 px-5 snap-x hide-scrollbar relative z-20">
-            {data.tabs.map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`relative px-5 py-4 rounded-[4px] flex flex-col items-center justify-center gap-3 text-center transition-all duration-300 min-w-[130px] shrink-0 snap-start overflow-hidden ${
-                    isActive
-                      ? "bg-gradient-to-br from-[#0B1D3A] to-[#132D5F] luxury-shadow-float border border-transparent scale-[1.02]"
-                      : "bg-white border border-[#0B1D3A]/[0.06] hover:bg-[#F1F5FB] luxury-shadow-sm hover:luxury-shadow-float transition-all duration-400"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.div
-                      animate={{
-                        opacity: [0.3, 0.7, 0.3],
-                        scale: [1, 1.05, 1] }}
-                      transition={{
-                        duration: 7,
-                        repeat: Infinity,
-                        ease: "easeInOut" }}
-                      className="absolute top-0 right-0 w-20 h-20 opacity-20 blur-[20px] rounded-bl-full"
-                      style={{ background: tab.color }}
-                    ></motion.div>
-                  )}
-                  <div
-                    className={`w-12 h-12 rounded-[4px] flex items-center justify-center transition-all duration-300 relative z-10 ${
-                      isActive
-                        ? "text-white luxury-shadow-sm hover:luxury-shadow-float transition-all duration-400 scale-110"
-                        : "bg-[#F8FAFD] text-[#0B1D3A]/40"
-                    }`}
-                    style={isActive ? { backgroundColor: tab.color } : {}}
-                  >
-                    {isActive && (
-                      <div className="absolute inset-0 bg-white/20 rounded-[4px]"></div>
-                    )}
-                    {tabIcons[tab.icon as keyof typeof tabIcons]}
-                  </div>
-                  <span
-                    className={`text-[13px] font-bold leading-tight transition-colors duration-300 relative z-10 ${isActive ? "text-white" : "text-[#0B1D3A]"}`}
-                  >
-                    {tab.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          <div className="bg-white border border-[#0B1D3A]/[0.06] rounded-[4px] p-6 relative overflow-hidden luxury-shadow-float">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTab}
-                initial={{ opacity: 0, x: 20, filter: "blur(5px)" }}
-                animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, x: -20, filter: "blur(5px)" }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
-                className="relative z-10"
-              >
-                <motion.div
-                  animate={{ opacity: [0.3, 0.7, 0.3], scale: [1, 1.05, 1] }}
-                  transition={{
-                    duration: 5,
-                    repeat: Infinity,
-                    ease: "easeInOut" }}
-                  className="absolute -top-10 -right-10 w-40 h-40 opacity-[0.08] blur-[40px] pointer-events-none rounded-full"
-                  style={{ background: activeTabData.color }}
-                ></motion.div>
-                <h3
-                  className="text-[24px] font-black mb-4 leading-tight"
-                  style={{ color: NAVY }}
-                >
-                  {activeTabData.title}
-                </h3>
-                <p className="text-[15px] font-medium text-[#475569] leading-relaxed mb-8">
-                  {activeTabData.desc}
-                </p>
-                <div className="flex flex-col gap-4">
-                  {activeTabData.features.map((feature, idx) => (
-                    <motion.div
-                      key={idx}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3, delay: idx * 0.1 }}
-                      className="bg-[#F8FAFD] p-4 rounded-[4px] border border-[#0B1D3A]/[0.03] flex items-start gap-3.5"
-                    >
-                      <div
-                        className="mt-0.5 shrink-0 p-1 rounded-[4px] luxury-shadow-sm hover:luxury-shadow-float transition-all duration-400 text-white"
-                        style={{ backgroundColor: activeTabData.color }}
-                      >
-                        <CheckCircle2 size={16} strokeWidth={3} />
-                      </div>
-                      <span className="text-[14px] font-bold text-[#0B1D3A] leading-snug">
-                        {feature}
-                      </span>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
+              <span className="text-[12px] font-bold leading-tight">
+                {tab.label}
+              </span>
+            </button>
+          );
+        })}
       </div>
-    </section>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeTab.id}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.28, ease: EASE }}
+          className="relative overflow-hidden rounded-[16px] bg-white/[0.06] border border-white/12 backdrop-blur-xl p-5"
+        >
+          <div
+            aria-hidden="true"
+            className="absolute top-0 left-5 right-5 h-[2px] rounded-b-full"
+            style={{ background: accentGradient(ACCENTS[1], 90) }}
+          />
+
+          <div className="flex items-center gap-3 mb-4">
+            <IconBadge
+              icon={ActiveIcon}
+              accent={activeAccent}
+              size="sm"
+              interactive={false}
+            />
+            <div>
+              <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#E4C46A]">
+                0{activeIndex + 1} · {activeTab.label}
+              </span>
+              <h3 className="text-[20px] font-black text-white leading-snug">
+                {activeTab.title}
+              </h3>
+            </div>
+          </div>
+
+          <p className="text-[14px] text-white/75 font-medium leading-relaxed mb-5">
+            {activeTab.desc}
+          </p>
+
+          <div className="flex flex-col gap-2.5">
+            {activeTab.features.map((feat, idx) => (
+              <div
+                key={idx}
+                className="rounded-[10px] bg-white/[0.05] border border-white/10 p-3.5 flex items-start gap-2.5"
+              >
+                <CheckCircle2
+                  size={16}
+                  strokeWidth={2.3}
+                  className="text-[#E4C46A] shrink-0 mt-0.5"
+                />
+                <span className="text-[13.5px] font-semibold text-white/95 leading-snug">
+                  {feat}
+                </span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      </AnimatePresence>
+    </Section>
   );
 }

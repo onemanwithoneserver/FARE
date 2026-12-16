@@ -1,7 +1,8 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { useInView } from "react-intersection-observer";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import type { Variants } from "motion/react";
+import WorkspacePremiumRoundedIcon from "@mui/icons-material/WorkspacePremiumRounded";
 import Header from "../Home/00_header";
 import Footer from "../Home/05_section";
 import SidebarFilters, { emptyFilters } from "./SidebarFilters";
@@ -12,11 +13,7 @@ import { trainersData } from "./listing_data";
 import type { Trainer } from "./listing_data";
 import {
   Search,
-  Sparkles,
-  Users,
   Award,
-  Layers,
-  MonitorPlay,
   SlidersHorizontal,
   X,
   SearchX,
@@ -26,6 +23,15 @@ import trainersHero from "../assets/re_trainers_hero.jpg";
 import { CustomSelect } from "./section-17-corporate-request-form/FormControls";
 import { useLanguage } from "../context/LanguageContext";
 import { translateDirectoryText } from "./translations";
+import {
+  AccentHairline,
+  AmbientBackdrop,
+  Eyebrow,
+  GoldBar,
+  GoldText,
+  PointerGlowSection,
+} from "../Home-03/common/primitives";
+import { BG_HERO, IN_VIEW } from "../Home-03/common/tokens";
 
 const NAVY = "#0B1D3A";
 const GOLD = "#C99A2E";
@@ -58,6 +64,7 @@ const matchesText = (trainer: Trainer, q: string, language: "en" | "te") => {
 export default function TrainerDirectory({ isMobile }: TrainerDirectoryProps) {
   const { language } = useLanguage();
   const t = (text: string) => translateDirectoryText(text, language);
+  const reduce = useReducedMotion();
   const [selectedTrainerId, setSelectedTrainerId] = useState<string | null>(null);
   const profileContainerRef = useRef<HTMLDivElement>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -160,13 +167,6 @@ export default function TrainerDirectory({ isMobile }: TrainerDirectoryProps) {
     },
   };
 
-  const stats = [
-    { icon: <Users size={18} strokeWidth={2.2} />, value: "40+", label: "Verified Trainers", color: "#3B82F6", bg: "linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%)" },
-    { icon: <Award size={18} strokeWidth={2.2} />, value: "12+", label: "Expertise Areas", color: GOLD, bg: `linear-gradient(135deg, ${GOLD_MID} 0%, ${GOLD} 100%)` },
-    { icon: <Layers size={18} strokeWidth={2.2} />, value: "4", label: "RE Segments", color: "#10B981", bg: "linear-gradient(135deg, #10B981 0%, #059669 100%)" },
-    { icon: <MonitorPlay size={18} strokeWidth={2.2} />, value: "9+", label: "Training Formats", color: "#8B5CF6", bg: "linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%)" },
-  ];
-
   if (selectedTrainerId) {
     return (
       <div ref={profileContainerRef} className="w-full flex flex-col min-h-screen shrink-0 bg-[#F8FAFD] font-['Outfit']">
@@ -181,77 +181,76 @@ export default function TrainerDirectory({ isMobile }: TrainerDirectoryProps) {
     <div className="w-full min-h-screen shrink-0 bg-[#F8FAFD] flex flex-col font-['Outfit']">
       <Header isMobile={isMobile} />
 
-      <section
-        className="w-full relative overflow-hidden flex items-center justify-between font-['Outfit'] fare-noise-overlay"
-        style={{
-          background: "linear-gradient(135deg, #FFFFFF 0%, #F8FAFD 50%, #EEF4FF 100%)",
-        }}
+      <PointerGlowSection
+        ariaLabel={t("Trainer Directory")}
+        className="w-full relative overflow-hidden font-['Outfit'] text-[#0B1D3A]"
+        style={{ background: BG_HERO }}
       >
-        <div className="absolute top-1/4 right-[15%] w-[500px] h-[500px] bg-gradient-radial from-[#DDEAFF]/50 to-transparent rounded-full blur-[100px] pointer-events-none z-0" />
-        <div className="absolute bottom-0 left-[10%] w-[400px] h-[400px] bg-gradient-radial from-[#C99A2E]/[0.05] to-transparent rounded-full blur-[80px] pointer-events-none z-0" />
-        <svg
-          className="absolute top-8 right-[8%] w-[280px] h-[280px] opacity-[0.04] pointer-events-none z-0"
-          viewBox="0 0 300 300"
-          fill="none"
-        >
-          <circle cx="150" cy="150" r="140" stroke={GOLD} strokeWidth="0.8" fill="none" />
-        </svg>
+        <AmbientBackdrop grid mobile={isMobile} arcs={false} />
 
         <div
-          className={`w-full flex relative z-10 max-w-[1400px] mx-auto ${
+          className={`w-full max-w-[1440px] mx-auto relative z-10 ${
             isMobile
-              ? "flex-col justify-start pt-8 pb-8 px-5"
-              : "flex-row justify-between overflow-hidden lg:overflow-visible pt-10 pb-8 lg:pt-16 lg:pb-16 px-6 sm:px-10 lg:pl-14 xl:pl-20 min-h-[480px] lg:min-h-0"
+              ? "px-5 pt-7 pb-10 flex flex-col"
+              : "px-6 sm:px-10 xl:px-14 pt-12 pb-16 lg:pt-14 lg:pb-20 grid grid-cols-1 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] items-center gap-10 xl:gap-14"
           }`}
         >
           <motion.div
             variants={containerVariants}
-            initial="hidden"
+            initial={reduce ? false : "hidden"}
             whileInView="show"
-            viewport={{ once: false }}
-            className={`flex flex-col items-start text-left z-10 relative ${
-              isMobile ? "w-full" : "w-full lg:w-[48%] xl:w-[46%]"
-            }`}
+            viewport={IN_VIEW}
+            className="flex flex-col items-start text-left relative z-10"
           >
-            <motion.div variants={itemVariants} className={isMobile ? "mb-3" : "mb-3 lg:mb-4"}>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 lg:px-4 rounded-full border border-[#C99A2E]/30 bg-[#C99A2E]/[0.08] luxury-shadow-sm hover:luxury-shadow-float transition-all duration-400 backdrop-blur-md">
-                <Sparkles size={13} className="text-[#C99A2E] animate-pulse" strokeWidth={2.5} />
-                <span className="font-bold text-[10px] lg:text-[11px] tracking-[0.15em] uppercase text-[#C99A2E]">
-                  {t("Trainer Directory")}
-                </span>
-              </div>
+            <motion.div variants={itemVariants} className={isMobile ? "mb-3" : "mb-4"}>
+              <Eyebrow
+                icon={<WorkspacePremiumRoundedIcon sx={{ fontSize: isMobile ? 12 : 13 }} />}
+                telugu={language === "te"}
+                mobile={isMobile}
+              >
+                {t("Trainer Directory")}
+              </Eyebrow>
             </motion.div>
 
             <motion.h1
               variants={itemVariants}
-              className={`font-black leading-[1.05] tracking-tight ${
+              className={`font-black text-[#0B1D3A] tracking-[-0.03em] ${
                 isMobile
-                  ? "text-[1.45rem] mb-2 leading-[1.12] w-full max-w-[320px]"
-                  : "text-[2.2rem] sm:text-[clamp(1.5rem,3.4vw,2.8rem)] mb-2 lg:mb-4 w-[280px] sm:w-[80%] lg:w-full max-w-full"
+                  ? language === "te"
+                    ? "text-[1.65rem] leading-[1.32]"
+                    : "text-[2rem] leading-[1.1]"
+                  : language === "te"
+                    ? "text-[2.15rem] xl:text-[2.8rem] leading-[1.3]"
+                    : "text-[2.35rem] sm:text-[2.85rem] xl:text-[3.35rem] leading-[1.08]"
               }`}
-              style={{ color: NAVY }}
             >
               {language === "te" ? (
                 <>
-                  <span className="block whitespace-nowrap">మీ రియల్ ఎస్టేట్ బృందం కోసం</span>
-                  <span className="block whitespace-nowrap text-[#C99A2E] underline decoration-[#C99A2E] decoration-2 underline-offset-4">సరైన ట్రైనర్‌ను కనుగొనండి</span>
+                  <span className="block">మీ రియల్ ఎస్టేట్ బృందం కోసం</span>
+                  <span className="block mt-1">
+                    <GoldText>సరైన ట్రైనర్‌ను కనుగొనండి</GoldText>
+                  </span>
                 </>
               ) : (
                 <>
-                  <span className="block whitespace-nowrap">
-                    Find the <span className="text-[#C99A2E] underline decoration-[#C99A2E] decoration-2 underline-offset-4">Right Trainer</span>
+                  <span className="block">
+                    Find the <GoldText>Right Trainer</GoldText>
                   </span>
-                  <span className="block whitespace-nowrap">for Your Real Estate Team</span>
+                  <span className="block mt-1">for Your Real Estate Team</span>
                 </>
               )}
             </motion.h1>
 
+            <div className={isMobile ? "mt-3 mb-3.5" : "mt-4 mb-5"}>
+              <GoldBar center={false} mobile={isMobile} />
+            </div>
+
             <motion.p
               variants={itemVariants}
-              className={`font-medium leading-[1.5] text-[#5A6B82] relative z-10 ${
+              className={`font-medium text-[#475569] leading-[1.68] ${
                 isMobile
-                  ? "text-[14px] w-full max-w-[320px] mb-5"
-                  : "text-[14px] sm:text-[16px] xl:text-[17px] w-[300px] sm:w-[85%] lg:max-w-[520px] mb-5 lg:mb-7"
+                  ? "text-[14px] max-w-[360px] mb-5"
+                  : "text-[15.5px] xl:text-[16.5px] max-w-[530px] mb-6"
               }`}
             >
               {t("Discover trainers by expertise, real estate segment, training format, delivery mode and experience.")}
@@ -260,124 +259,178 @@ export default function TrainerDirectory({ isMobile }: TrainerDirectoryProps) {
             {isMobile && (
               <motion.div
                 variants={itemVariants}
-                className="w-full rounded-[8px] overflow-hidden luxury-shadow-float mb-6"
+                className="relative w-full rounded-[4px] border border-[#DCE5F2] bg-white p-1.5 shadow-[0_14px_34px_-10px_rgba(11,29,58,0.16)] mb-5 overflow-hidden"
               >
-                <img
-                  src={trainersHero}
-                  alt={t("Trainer Directory")}
-                  className="w-full h-[200px] object-cover object-[center_38%]"
-                />
+                <AccentHairline />
+                <div className="relative h-[196px] rounded-[4px] overflow-hidden">
+                  <img
+                    src={trainersHero}
+                    alt={t("Trainer Directory")}
+                    className="w-full h-full object-cover object-[center_35%]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1D3A]/85 via-[#0B1D3A]/15 to-transparent" />
+                  <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-white">
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] bg-[#C99A2E] text-[#0B1D3A] text-[9.5px] font-extrabold uppercase tracking-[0.12em]">
+                      40+ {t("Verified Trainers")}
+                    </span>
+                    <span className="text-[10.5px] font-semibold text-white/90 truncate">
+                      {t("Workshops")} · {t("Mocks")}
+                    </span>
+                  </div>
+                </div>
               </motion.div>
             )}
 
-            <motion.div variants={itemVariants} className="relative w-full max-w-[520px] mb-5 lg:mb-6">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
-                <Search size={18} className="text-[#7B8DAA]" strokeWidth={2.2} />
+            <motion.div
+              variants={itemVariants}
+              className="relative w-full max-w-[540px] mb-4"
+            >
+              <div className="flex items-center bg-white border border-[#DCE5F2] focus-within:border-[#C99A2E] focus-within:ring-2 focus-within:ring-[#C99A2E]/20 rounded-[4px] shadow-[0_12px_28px_-10px_rgba(11,29,58,0.12)] transition-all duration-200">
+                <span className="pl-3.5 pr-2 text-[#7B8DAA] flex items-center shrink-0">
+                  <Search size={17} strokeWidth={2.2} />
+                </span>
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={t("Search trainers, expertise or training areas...")}
+                  className="w-full py-3 pr-2 bg-transparent text-[13.5px] lg:text-[14.5px] text-[#0B1D3A] font-medium outline-none placeholder:text-[#7B8DAA]"
+                />
+                {searchQuery.trim() !== "" && (
+                  <button
+                    type="button"
+                    aria-label={t("Clear")}
+                    onClick={() => setSearchQuery("")}
+                    className="mr-1.5 p-1 rounded-[2px] text-[#7B8DAA] hover:text-[#0B1D3A] hover:bg-[#F4F7FC] transition-colors cursor-pointer"
+                  >
+                    <X size={14} strokeWidth={2.5} />
+                  </button>
+                )}
+                {!isMobile && (
+                  <span className="mr-2 px-2.5 py-1 rounded-[2px] bg-[#F4F7FC] border border-[#DCE5F2] text-[11px] font-bold text-[#0B1D3A]/80 tabular-nums whitespace-nowrap shrink-0">
+                    {filteredTrainers.length} {t("Available")}
+                  </span>
+                )}
               </div>
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t("Search trainers, expertise or training areas...")}
-                className="w-full pl-11 pr-4 py-3.5 bg-white/90 backdrop-blur-xl border border-[#E2E8F0] rounded-[8px] text-[14px] lg:text-[15px] text-[#0B1D3A] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E]/50 focus:border-[#C99A2E] transition-all duration-300 ease-out placeholder:text-[#7B8DAA]"
-                style={{
-                  boxShadow: "0 2px 8px -2px rgba(11, 29, 58, 0.05), 0 4px 12px -4px rgba(11, 29, 58, 0.03)",
-                }}
-              />
             </motion.div>
 
-            <motion.div variants={itemVariants} className="flex flex-wrap gap-2 max-w-[520px] relative z-20">
-              {quickTags.map(tag => (
-                <button
-                  key={tag}
-                  onClick={() => setActiveTag(activeTag === tag ? null : tag)}
-                  className={`px-3 py-1 lg:px-3.5 lg:py-1.5 rounded-full text-[11px] lg:text-[12px] font-semibold transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E]/50 border ${
-                    activeTag === tag
-                      ? "bg-[#0B1D3A] text-white border-[#0B1D3A] luxury-shadow-sm hover:luxury-shadow-float transition-all duration-400"
-                      : "bg-white/90 backdrop-blur-sm border-[#0B1D3A]/[0.06] text-[#0B1D3A]/70 hover:border-[#0B1D3A]/20 hover:text-[#0B1D3A] hover:luxury-shadow-sm hover:luxury-shadow-float transition-all duration-400"
-                  }`}
-                >
-                  {activeTag === tag && (
-                    <span className="inline-flex items-center gap-1">
-                      {t(tag)}
-                      <X size={11} strokeWidth={3} />
-                    </span>
-                  )}
-                  {activeTag !== tag && (
-                    <span className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full" style={{ background: GOLD }} />
-                      {t(tag)}
-                    </span>
-                  )}
-                </button>
-              ))}
+            <motion.div
+              variants={itemVariants}
+              className="flex flex-wrap gap-2 max-w-[540px] relative z-20"
+            >
+              {quickTags.map((tag) => {
+                const isSelected = activeTag === tag;
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => setActiveTag(isSelected ? null : tag)}
+                    className={`px-3 py-1 lg:px-3.5 lg:py-1.5 rounded-full text-[11px] lg:text-[12px] font-semibold transition-all duration-200 cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E]/50 ${
+                      isSelected
+                        ? "bg-[#0B1D3A] text-white border-[#C99A2E] shadow-[0_6px_16px_-4px_rgba(11,29,58,0.3)]"
+                        : "bg-white border-[#DCE5F2] text-[#0B1D3A]/80 hover:border-[#C99A2E]/70 hover:text-[#0B1D3A] hover:bg-[#FBF5E7]/45"
+                    }`}
+                  >
+                    {isSelected ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        {t(tag)}
+                        <X size={11} strokeWidth={3} className="text-[#E2C068]" />
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#C99A2E]" />
+                        {t(tag)}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </motion.div>
           </motion.div>
 
           {!isMobile && (
             <motion.div
-              initial={{ opacity: 0, x: 40, scale: 0.96 }}
-              whileInView={{ opacity: 1, x: 0, scale: 1 }}
-              viewport={{ once: false }}
-              transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:relative w-[65%] sm:w-[50%] lg:w-[52%] xl:w-[54%] h-[260px] sm:h-[360px] lg:h-auto flex items-end lg:items-center justify-end z-0"
-              style={{ marginRight: "calc(50% - 50vw)" }}
+              initial={reduce ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={IN_VIEW}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-full max-w-[540px] ml-auto"
             >
-              <div className="relative w-full h-full lg:h-[480px] xl:h-[510px] rounded-tl-[160px] lg:rounded-tl-[220px] xl:rounded-tl-[260px] lg:rounded-bl-[90px] xl:rounded-bl-[100px] overflow-hidden luxury-shadow-float lg:luxury-shadow-float border-l border-t lg:border-b border-white/80">
-                <motion.img
-                  animate={{ scale: [1, 1.04, 1] }}
-                  transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-                  src={trainersHero}
-                  alt={t("Trainer Directory")}
-                  className="w-full h-full object-cover object-[center_38%]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-white/10 to-transparent lg:hidden" />
-                <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-[#F8FAFD]/60 lg:hidden" />
+              <div className="relative rounded-[4px] bg-white shadow-[0_24px_56px_-14px_rgba(11,29,58,0.16)] overflow-hidden">
+                <AccentHairline />
+                <div className="relative h-[340px] xl:h-[372px] rounded-[4px] overflow-hidden">
+                  <motion.img
+                    animate={reduce ? undefined : { scale: [1, 1.035, 1] }}
+                    transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+                    src={trainersHero}
+                    alt={t("Trainer Directory")}
+                    className="w-full h-full object-cover object-[center_32%]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1D3A]/88 via-[#0B1D3A]/15 to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[2px] bg-[#C99A2E] text-[#0B1D3A] text-[9.5px] font-extrabold uppercase tracking-[0.14em]">
+                        {t("Verified Trainers")}
+                      </span>
+                      <p className="text-white text-[14px] font-bold mt-1.5 leading-snug">
+                        {t("Residential")} · {t("Plotted")} · {t("Commercial")}
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
+
+              <motion.div
+                initial={reduce ? false : { opacity: 0, y: 12 }}
+                whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+                viewport={IN_VIEW}
+                transition={{
+                  opacity: { delay: 0.25, duration: 0.45 },
+                  y: { delay: 0.8, duration: 5.4, repeat: Infinity, ease: "easeInOut" },
+                }}
+                className="absolute -top-4 -right-2 xl:-right-4 bg-white rounded-[4px] border border-[#DCE5F2] shadow-[0_16px_36px_-8px_rgba(11,29,58,0.18)] px-3.5 py-2.5 flex items-center gap-2.5 z-20"
+              >
+                <div className="w-8 h-8 rounded-[4px] bg-[#0B1D3A] text-[#E2C068] flex items-center justify-center shrink-0">
+                  <Award size={16} strokeWidth={2.2} />
+                </div>
+                <div>
+                  <div className="text-[14px] font-black text-[#0B1D3A] leading-none">
+                    40+
+                  </div>
+                  <div className="text-[10.5px] font-semibold text-[#5A6B82] mt-0.5 whitespace-nowrap">
+                    {t("Verified Trainers")}
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={reduce ? false : { opacity: 0, y: 12 }}
+                whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -4, 0] }}
+                viewport={IN_VIEW}
+                transition={{
+                  opacity: { delay: 0.4, duration: 0.45 },
+                  y: { delay: 1.6, duration: 6, repeat: Infinity, ease: "easeInOut" },
+                }}
+                className="hidden sm:block absolute -bottom-4 -left-3 xl:-left-5 bg-white rounded-[4px] border border-[#DCE5F2] shadow-[0_16px_36px_-8px_rgba(11,29,58,0.18)] px-3.5 py-2.5 z-20"
+              >
+                <div className="flex items-center gap-1.5 text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-[#047857]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
+                  <span>
+                    {t("Online")} · {t("Offline")} · {t("Blended")}
+                  </span>
+                </div>
+                <p className="text-[12px] font-bold text-[#0B1D3A] mt-0.5 whitespace-nowrap">
+                  {t("Workshops")} · {t("Mocks")} · {t("Bootcamps")}
+                </p>
+              </motion.div>
             </motion.div>
           )}
         </div>
-      </section>
-
-      <section className="w-full relative z-10 fare-noise-overlay">
-        <div className={`max-w-[1400px] mx-auto w-full ${isMobile ? "px-5 -mt-2" : "px-6 lg:px-12 xl:px-16 -mt-6"}`}>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className={`grid ${isMobile ? "grid-cols-2 gap-2.5" : "grid-cols-4 gap-4"}`}
-          >
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className={`group flex items-center bg-white rounded-[8px] border border-[#E2E8F0] luxury-shadow-sm hover:luxury-shadow-float transition-all duration-400 hover:-translate-y-1 hover:border-[#C99A2E]/50 hover:luxury-shadow-sm hover:luxury-shadow-float transition-all duration-400 transition-all duration-300 ${
-                  isMobile ? "gap-2.5 p-3" : "gap-4 p-5"
-                }`}
-              >
-                <div
-                  className={`${isMobile ? "w-9 h-9" : "w-12 h-12"} shrink-0 rounded-[8px] flex items-center justify-center text-white luxury-shadow-sm hover:luxury-shadow-float transition-all duration-400 transition-transform duration-500 group-hover:scale-110`}
-                  style={{ background: stat.bg }}
-                >
-                  {stat.icon}
-                </div>
-                <div className="min-w-0">
-                  <div className={`${isMobile ? "text-[18px]" : "text-[26px]"} font-black leading-none`} style={{ color: NAVY }}>
-                    {stat.value}
-                  </div>
-                  <div className={`${isMobile ? "text-[10.5px]" : "text-[12.5px]"} font-semibold text-[#5A6B82] mt-1 truncate`}>
-                    {t(stat.label)}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+      </PointerGlowSection>
 
       <div
         className={`flex-1 w-full max-w-[1400px] mx-auto flex ${
-          isMobile ? "flex-col px-5 pt-6 pb-4 gap-4" : "flex-row items-start gap-7 px-6 lg:px-12 xl:px-16 pt-10 pb-8"
+          isMobile ? "flex-col px-5 pt-2 pb-4 gap-4" : "flex-row items-start gap-7 px-6  pt-2  pb-8"
         }`}
       >
         <SidebarFilters

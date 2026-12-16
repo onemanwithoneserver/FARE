@@ -61,20 +61,40 @@ export default function Desktop() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={VIEWPORT}
-        transition={{ duration: 0.6, delay: 0.3 }}
-        className="text-center"
+        viewport={{ once: false, amount: 0.2 }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        className="max-w-4xl mx-auto"
       >
-        <div className="relative inline-flex flex-col items-center justify-center bg-[#0B1D3A] px-12 py-8 rounded-[16px] border border-[#1A3668] luxury-shadow-lg overflow-hidden group hover:-translate-y-1 transition-all duration-300 cursor-pointer">
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#C99A2E] via-[#F3E1A0] to-[#C99A2E] opacity-90" />
-          <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-          
-          <h4 className="text-[11px] font-bold tracking-[0.25em] uppercase text-[#94A3B8] mb-4 relative z-10 group-hover:text-white transition-colors duration-300">
-            {data.more.title}
-          </h4>
-          <p className="text-[16px] font-bold text-white relative z-10 text-center leading-relaxed" style={{ wordSpacing: "0.2em", letterSpacing: "0.025em" }}>
-            {data.more.text}
-          </p>
+        <div className="relative flex flex-col items-center justify-center bg-[#0B1D3A] px-8 py-7 lg:px-10 lg:py-8 rounded-[16px] border border-[#1A3668] luxury-shadow-lg overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#C99A2E]" />
+
+          <div className="inline-flex items-center gap-2 mb-5 relative z-10">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E4C46A]" />
+            <h4 className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#E4C46A]">
+              {data.more.title}
+            </h4>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E4C46A]" />
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2.5 relative z-10 max-w-[740px]">
+            {data.more.text
+              .split("·")
+              .map((seg) => seg.trim())
+              .filter(Boolean)
+              .map((segment, idx) => (
+                <motion.span
+                  key={segment}
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false }}
+                  transition={{ duration: 0.35, delay: idx * 0.04 }}
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[4px] bg-white/[0.06] border border-white/12 hover:border-[#C99A2E]/65 hover:bg-white/[0.11] text-[13.5px] font-semibold text-white/95 transition-all duration-200 hover:-translate-y-0.5 cursor-default"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C99A2E] shrink-0" />
+                  <span>{segment}</span>
+                </motion.span>
+              ))}
+          </div>
         </div>
       </motion.div>
     </Section>

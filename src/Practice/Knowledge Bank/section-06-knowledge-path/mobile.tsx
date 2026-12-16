@@ -54,19 +54,35 @@ export default function Mobile() {
       <motion.div
         initial={{ opacity: 0, y: 15 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={VIEWPORT}
-        transition={{ duration: 0.6 }}
-        className="text-center"
+        viewport={{ once: false, amount: 0.2 }}
+        transition={{ duration: 0.55 }}
       >
-        <div className="relative flex flex-col items-center justify-center bg-[#0B1D3A] px-8 py-7 rounded-[12px] border border-[#1A3668] shadow-lg overflow-hidden active:scale-[0.98] transition-transform duration-300">
-          <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-[#C99A2E] via-[#F3E1A0] to-[#C99A2E] opacity-90" />
-          
-          <h4 className="text-[10px] font-bold tracking-[0.25em] uppercase text-[#94A3B8] mb-3.5 relative z-10">
-            {data.more.title}
-          </h4>
-          <p className="text-[14px] font-bold text-white leading-relaxed relative z-10 text-center" style={{ wordSpacing: "0.15em", letterSpacing: "0.02em" }}>
-            {data.more.text}
-          </p>
+        <div className="relative flex flex-col items-center justify-center bg-[#0B1D3A] px-5 py-6 rounded-[12px] border border-[#1A3668] shadow-lg overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#C99A2E]" />
+
+          <div className="inline-flex items-center gap-2 mb-4 relative z-10">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E4C46A]" />
+            <h4 className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#E4C46A] text-center">
+              {data.more.title}
+            </h4>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E4C46A]" />
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2 relative z-10">
+            {data.more.text
+              .split("·")
+              .map((seg) => seg.trim())
+              .filter(Boolean)
+              .map((segment) => (
+                <span
+                  key={segment}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-white/[0.06] border border-white/12 text-[12px] font-semibold text-white/95"
+                >
+                  <span className="w-1 h-1 rounded-full bg-[#C99A2E] shrink-0" />
+                  <span>{segment}</span>
+                </span>
+              ))}
+          </div>
         </div>
       </motion.div>
     </Section>

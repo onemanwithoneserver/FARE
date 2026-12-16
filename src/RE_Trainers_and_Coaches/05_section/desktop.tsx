@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { motion } from "motion/react";
-import type { Variants } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
+import type { LucideIcon } from "lucide-react";
 import {
   TrendingUp,
   MessageCircle,
@@ -10,204 +10,212 @@ import {
   Megaphone,
   Database,
   Settings,
-  Sparkles } from "lucide-react";
+  Sparkles,
+} from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
 import { getData } from "./data";
 import Modal from "../../Components/Forms/Modal";
 import RETrainersForm from "../../Components/Forms/Desktop/RETrainersForm";
-const NAVY = "#0B1D3A";
-const GOLD = "#C99A2E";
+import {
+  ACCENTS,
+  AccentHairline,
+  CARD_BASE,
+  Chip,
+  EASE,
+  FOCUS_RING,
+  HoverGlow,
+  IconBadge,
+  PrimaryButton,
+  Section,
+  SectionHeader,
+  accentAt,
+  accentGradient,
+} from "../../Practice/ui";
+
+const ICON_MAP: Record<string, LucideIcon> = {
+  TrendingUp,
+  MessageCircle,
+  Monitor,
+  Shield,
+  Heart,
+  Megaphone,
+  Database,
+  Settings,
+};
+
 export default function Desktop() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const { language } = useLanguage();
   const data = getData(language);
-  const container: Variants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.2 } } };
-  const item: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } } };
-  const categoryIcons = {
-    TrendingUp: <TrendingUp size={24} className="text-white relative z-10" />,
-    MessageCircle: (
-      <MessageCircle size={24} className="text-white relative z-10" />
-    ),
-    Monitor: <Monitor size={24} className="text-white relative z-10" />,
-    Shield: <Shield size={24} className="text-white relative z-10" />,
-    Heart: <Heart size={24} className="text-white relative z-10" />,
-    Megaphone: <Megaphone size={24} className="text-white relative z-10" />,
-    Database: <Database size={24} className="text-white relative z-10" />,
-    Settings: <Settings size={24} className="text-white relative z-10" /> };
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const safeIdx = activeIdx < data.categories.length ? activeIdx : 0;
+  const activeCategory = data.categories[safeIdx];
+  const activeAccent = accentAt(safeIdx + 1);
+  const ActiveIcon = ICON_MAP[activeCategory.icon] ?? Sparkles;
+
   return (
-    <section className="w-full py-16 bg-[#F8FAFD] relative font-['Outfit'] overflow-hidden fare-noise-overlay">
-      <motion.div
-        animate={{ opacity: [0.3, 0.7, 0.3], scale: [1, 1.05, 1] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[10%] left-[-10%] w-[800px] h-[800px] bg-gradient-radial from-[#C99A2E]/[0.05] to-transparent rounded-full blur-[100px] pointer-events-none"
-      ></motion.div>
-      <motion.div
-        animate={{ opacity: [0.3, 0.7, 0.3], scale: [1, 1.05, 1] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-[10%] right-[-10%] w-[600px] h-[600px] bg-gradient-radial from-[#3B82F6]/[0.05] to-transparent rounded-full blur-[100px] pointer-events-none"
-      ></motion.div>
-      <div className="max-w-[1320px] mx-auto px-12 relative z-10">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: false, margin: "-100px" }}
-          className="flex flex-col items-center text-center mb-12"
-        >
-          <motion.div variants={item} className="mb-6">
-            <span
-              className="inline-flex items-center px-4 py-1.5 rounded-full text-[11px] font-bold tracking-[0.2em] uppercase border border-[#C99A2E]/20 bg-[#C99A2E]/[0.05]"
-              style={{ color: GOLD }}
-            >
-              {data.overline}
-            </span>
-          </motion.div>
-          <motion.h2 variants={item} className=" text-[#0B1D3A] text-[3rem] lg:text-[3.5rem] leading-[1.08] font-black tracking-[-0.02em] mb-6 max-w-[950px]" style={{ color: NAVY }}>
-            {data.headline.split(" ").map((word, i, arr) => (
-              <span
-                key={i}
-                className={i >= arr.length - 2 ? "text-[#C99A2E]" : ""}
-              >
-                {word}{" "}
-              </span>
-            ))}
-          </motion.h2>
-          <motion.p
-            variants={item}
-            className="text-[18px] font-medium leading-[1.65] max-w-[750px] text-[#475569]"
+    <Section tone="white" ariaLabel={data.title} mobile={false}>
+      <SectionHeader
+        eyebrow={data.overline}
+        icon={Sparkles}
+        accent={ACCENTS[2]}
+        title={data.headline}
+        description={data.subtitle}
+      />
+
+      <div className="max-w-[1200px] mx-auto flex flex-col gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)] gap-6 items-start">
+          <div
+            role="tablist"
+            aria-label={data.title}
+            className="flex flex-col gap-1.5 p-2 rounded-[16px] bg-[#F8FAFD] border border-[#E6EBF3]"
           >
-            {data.subtitle}
-          </motion.p>
-        </motion.div>
-        <div className="columns-1 md:columns-2 gap-8 space-y-8 mb-12">
-          {data.categories.map((category, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.1,
-                ease: [0.16, 1, 0.3, 1] }}
-              className="bg-white border border-[#0B1D3A]/[0.06] rounded-[4px] p-10 luxury-shadow-float hover:luxury-shadow-sm hover:luxury-shadow-float transition-all duration-400 transition-all duration-400 break-inside-avoid relative overflow-hidden group cursor-default"
-            >
-              <motion.div
-                animate={{ opacity: [0.3, 0.7, 0.3], scale: [1, 1.05, 1] }}
-                transition={{
-                  duration: 7,
-                  repeat: Infinity,
-                  ease: "easeInOut" }}
-                className="absolute top-0 right-0 w-48 h-48 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity duration-500 blur-[40px] rounded-bl-full pointer-events-none"
-                style={{ background: category.color }}
-              ></motion.div>
-              <div
-                className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-500 ease-out"
-                style={{ background: category.color }}
-              ></div>
-              <div className="flex items-center gap-5 mb-8 relative z-10">
-                <div
-                  className="w-16 h-16 rounded-[4px] flex items-center justify-center luxury-shadow-sm hover:luxury-shadow-float transition-all duration-400 shrink-0 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-500 relative overflow-hidden"
-                  style={{ backgroundColor: category.color }}
+            {data.categories.map((cat, idx) => {
+              const Icon = ICON_MAP[cat.icon] ?? Sparkles;
+              const a = accentAt(idx + 1);
+              const isSelected = safeIdx === idx;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveIdx(idx)}
+                  className={`relative flex items-center gap-3 px-3.5 py-3 rounded-[12px] text-left cursor-pointer transition-colors duration-200 ${FOCUS_RING} ${
+                    isSelected
+                      ? "text-white"
+                      : "text-[#0B1D3A]/80 hover:bg-white hover:text-[#0B1D3A]"
+                  }`}
                 >
-                  <div className="absolute inset-0 bg-white/0 translate-y-[100%] group-hover:translate-y-[0%] transition-transform duration-500"></div>
-                  {categoryIcons[category.icon as keyof typeof categoryIcons]}
-                </div>
-                <h3 className=" text-[22px] font-bold" style={{ color: NAVY }}>
-                  {category.title}
-                </h3>
-              </div>
-              <div className="flex flex-col gap-6 relative z-10">
-                {category.subcategories.map((sub, idx) => (
-                  <div
-                    key={idx}
-                    className="bg-[#F8FAFD]/50 rounded-[4px] p-5 border border-[#0B1D3A]/[0.03]"
+                  {isSelected && (
+                    <motion.span
+                      layoutId="trainers05ActiveCat"
+                      transition={{
+                        type: "spring",
+                        stiffness: 320,
+                        damping: 30,
+                      }}
+                      className="absolute inset-0 rounded-[12px]"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, #16316A 0%, #0B1D3A 100%)",
+                        boxShadow: "0 10px 22px -10px rgba(11,29,58,0.45)",
+                      }}
+                    />
+                  )}
+                  <span
+                    aria-hidden="true"
+                    className="relative z-10 w-8 h-8 rounded-[8px] inline-flex items-center justify-center shrink-0"
+                    style={{
+                      background: isSelected ? accentGradient(a) : a.soft,
+                      color: isSelected ? "#FFFFFF" : a.ink,
+                    }}
                   >
-                    {sub.label && (
-                      <h4 className=" text-[12px] font-bold uppercase tracking-[0.15em] mb-4 flex items-center gap-2" style={{ color: category.color }}>
-                        <div
-                          className="w-1.5 h-1.5 rounded-full"
-                          style={{ backgroundColor: category.color }}
-                        ></div>
-                        {sub.label}
-                      </h4>
-                    )}
-                    <div className="flex flex-wrap gap-2.5">
-                      {sub.skills.map((skill, sIdx) => (
-                        <span
-                          key={sIdx}
-                          className="bg-white border border-[#0B1D3A]/[0.06] px-3.5 py-1.5 rounded-[4px] text-[14px] font-medium text-[#3A4A63] hover:border-[#C99A2E]/40 hover:text-[#C99A2E] hover:luxury-shadow-sm hover:luxury-shadow-float transition-all duration-400 transition-all duration-300 luxury-shadow-sm hover:luxury-shadow-float transition-all duration-400 cursor-default"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
+                    <Icon size={15} strokeWidth={2.2} />
+                  </span>
+                  <span className="relative z-10 text-[14px] font-bold leading-snug">
+                    {cat.title}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={safeIdx}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3, ease: EASE }}
+              className={`${CARD_BASE} p-8 lg:p-9 overflow-hidden min-h-[380px] flex flex-col justify-between`}
+            >
+              <AccentHairline accent={activeAccent} />
+              <HoverGlow accent={activeAccent} />
+
+              <div className="relative z-10">
+                <div className="flex items-center gap-4 pb-6 mb-6 border-b border-[#E6EBF3]">
+                  <IconBadge
+                    icon={ActiveIcon}
+                    accent={activeAccent}
+                    size="md"
+                    interactive={false}
+                  />
+                  <div>
+                    <span
+                      className="block text-[11px] font-bold uppercase tracking-[0.16em] mb-1"
+                      style={{ color: activeAccent.ink }}
+                    >
+                      {data.overline}
+                    </span>
+                    <h3 className="text-[24px] lg:text-[28px] font-black text-[#0B1D3A] leading-tight">
+                      {activeCategory.title}
+                    </h3>
                   </div>
-                ))}
+                </div>
+
+                <div className="flex flex-col gap-6">
+                  {activeCategory.subcategories.map((sub, sIdx) => (
+                    <div key={sIdx}>
+                      {sub.label && (
+                        <h4
+                          className="text-[11.5px] font-bold uppercase tracking-[0.16em] mb-3 flex items-center gap-2"
+                          style={{ color: activeAccent.ink }}
+                        >
+                          <span
+                            className="w-2 h-2 rounded-full"
+                            style={{ background: activeAccent.to }}
+                          />
+                          {sub.label}
+                        </h4>
+                      )}
+                      <div className="flex flex-wrap gap-2.5">
+                        {sub.skills.map((skill, kIdx) => (
+                          <Chip key={kIdx} accent={activeAccent}>
+                            {skill}
+                          </Chip>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </motion.div>
-          ))}
+          </AnimatePresence>
         </div>
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-[950px] mx-auto relative group"
+
+        <div
+          className="rounded-[16px] p-8 lg:p-10 text-white text-center relative overflow-hidden"
+          style={{
+            background:
+              "radial-gradient(ellipse at 18% 20%, rgba(99,102,241,0.22), transparent 55%), radial-gradient(ellipse at 85% 80%, rgba(201,154,46,0.22), transparent 55%), linear-gradient(150deg, #0D2654 0%, #0B1D3A 55%, #071A49 100%)",
+          }}
         >
-          <motion.div
-            animate={{ opacity: [0.3, 0.7, 0.3], scale: [1, 1.05, 1] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-0 bg-gradient-to-r from-[#C99A2E]/25 via-transparent to-[#3B82F6]/25 blur-[35px] opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-          ></motion.div>
-          <div
-            className="rounded-[4px] p-16 text-center relative overflow-hidden luxury-shadow-float border border-[#C99A2E]/30"
-            style={{
-              background: `linear-gradient(135deg, ${NAVY} 0%, #0F2751 50%, #132D5F 100%)` }}
-          >
-            <motion.div
-              animate={{ opacity: [0.25, 0.5, 0.25], scale: [1, 1.05, 1] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-0 right-0 w-72 h-72 bg-[#C99A2E]/15 rounded-full blur-[65px] pointer-events-none"
-            ></motion.div>
-            <motion.div
-              animate={{ opacity: [0.2, 0.45, 0.2], scale: [1, 1.05, 1] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute bottom-0 left-0 w-72 h-72 bg-[#3B82F6]/15 rounded-full blur-[65px] pointer-events-none"
-            ></motion.div>
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-[1px] bg-gradient-to-r from-transparent via-[#C99A2E]/50 to-transparent"></div>
-            <div className="relative z-10 flex flex-col items-center">
-              <h3 className=" text-[28px] lg:text-[32px] font-bold text-white mb-4 flex items-center justify-center gap-3">
-                {data.footerLine1}{" "}
-                <Sparkles size={26} className="text-[#C99A2E]" />
-              </h3>
-              <p className="text-[16px] lg:text-[17px] font-bold text-[#CBD5E1] mb-10 uppercase tracking-[0.2em]">
-                {data.footerLine2}
-              </p>
-              <button
-                onClick={() => setIsModalOpen(true)}
-                className="bg-white/[0.06] backdrop-blur-md border border-white/10 py-5 px-10 rounded-[4px] luxury-shadow-float hover:bg-white/[0.1] hover:border-[#C99A2E]/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 max-w-[850px] cursor-pointer group"
-              >
-                <p className="text-[20px] font-semibold text-white/95 leading-relaxed group-hover:text-white transition-colors">
-                  {data.footerCta}
-                </p>
-              </button>
-            </div>
+          <div className="relative z-10 max-w-[780px] mx-auto flex flex-col items-center">
+            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#E4C46A] mb-3">
+              <Sparkles size={13} strokeWidth={2.4} />
+              <span>{data.footerLine1}</span>
+            </span>
+            <p className="text-[14px] font-bold uppercase tracking-[0.16em] text-white/65 mb-4">
+              {data.footerLine2}
+            </p>
+            <h3 className="text-[20px] lg:text-[23px] font-bold text-white leading-relaxed mb-7">
+              {data.footerCta}
+            </h3>
+            <PrimaryButton
+              variant="gold"
+              onClick={() => setIsModalOpen(true)}
+            >
+              {data.title}
+            </PrimaryButton>
           </div>
-        </motion.div>
+        </div>
       </div>
+
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
         {isModalOpen && <RETrainersForm />}
       </Modal>
-    </section>
+    </Section>
   );
 }
