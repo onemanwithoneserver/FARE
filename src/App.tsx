@@ -28,6 +28,7 @@ import TrainerDirectory from "./Trainer Directory";
 import Courses from "./Courses";
 import Dashboard from "./Dashboard";
 import CompanyProfile from "./Dashboard/company-profile";
+import YardStackRegistrationHireREAdvisors from "./YardStack_Registration_Hire_RE_Advisors";
 
 function CompanyProfileRoute({
   isMobile,
@@ -300,6 +301,15 @@ export default function App() {
               element={<Navigate to={`/${defaultInitialMode}/home-03`} replace />}
             />
             <Route
+              path="/yardstack-registration-hire-re-advisors"
+              element={
+                <Navigate
+                  to={`/${defaultInitialMode}/yardstack-registration-hire-re-advisors`}
+                  replace
+                />
+              }
+            />
+            <Route
               path="/company-profile"
               element={<Navigate to={`/${defaultInitialMode}/company-profile`} replace />}
             />
@@ -315,6 +325,10 @@ export default function App() {
             <Route
               path="/:mode/home-03"
               element={<Home03 isMobile={isMobile} />}
+            />
+            <Route
+              path="/:mode/yardstack-registration-hire-re-advisors"
+              element={<YardStackRegistrationHireREAdvisors isMobile={isMobile} />}
             />
             <Route
               path="/:mode/open-plots"

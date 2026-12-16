@@ -20,6 +20,7 @@ export default function Header({
     { value: "home", label: "Home" },
     { value: "home-02", label: "Home-02" },
     { value: "home-03", label: "Home-03" },
+    { value: "yardstack-registration-hire-re-advisors", label: "YardStack Registration" },
     { value: "re-companies", label: "Residential & Commercial" },
     { value: "open-plots", label: "Open Plots" },
     { value: "re-trainers-coaches", label: "For Trainers" },
