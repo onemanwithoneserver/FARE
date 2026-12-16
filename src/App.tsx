@@ -116,25 +116,46 @@ function CompanyProfileRoute({
 
 export default function App() {
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+  const [viewportWidth, setViewportWidth] = useState<number>(() =>
+    typeof window !== "undefined" ? window.innerWidth : 1280,
+  );
   const navigate = useNavigate();
   const location = useLocation();
-  const isSmallScreen =
-    typeof window !== "undefined" && window.innerWidth < 768;
+  useEffect(() => {
+    const handleResize = () => setViewportWidth(window.innerWidth);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+  const isSmallScreen = viewportWidth < 1024;
   const defaultInitialMode: ViewMode = isSmallScreen ? "mobile" : "desktop";
   const pathSegments = location.pathname.split("/").filter(Boolean);
-  const currentModeFromUrl: ViewMode =
-    pathSegments[0] === "mobile"
+  const currentModeFromUrl: ViewMode = isSmallScreen
+    ? "mobile"
+    : pathSegments[0] === "mobile"
       ? "mobile"
       : pathSegments[0] === "desktop"
         ? "desktop"
         : defaultInitialMode;
   const currentViewFromUrl =
     pathSegments[0] === "mobile" || pathSegments[0] === "desktop"
-      ? pathSegments[1] || "home"
-      : pathSegments[0] || "home";
+      ? pathSegments.slice(1).join("/") || "home"
+      : pathSegments.join("/") || "home";
   const viewMode: ViewMode = currentModeFromUrl;
   const isMobile = viewMode === "mobile";
   const view = currentViewFromUrl;
+  useEffect(() => {
+    if (isSmallScreen && pathSegments[0] === "desktop") {
+      navigate(`/mobile/${currentViewFromUrl}${location.search}`, {
+        replace: true,
+      });
+    }
+  }, [
+    isSmallScreen,
+    pathSegments,
+    currentViewFromUrl,
+    location.search,
+    navigate,
+  ]);
 
   const isCompanyProfilePath = location.pathname.includes("company-profile");
   const isStandaloneWindow =
@@ -190,7 +211,7 @@ export default function App() {
     navigate(`/${viewMode}/${newView}`);
   };
   return (
-    <div className="flex flex-col h-screen w-full bg-[#eef2f6] font-sans relative">
+    <div className="flex flex-col h-screen supports-[height:100dvh]:h-dvh w-full bg-[#eef2f6] font-sans relative">
       {isHeaderVisible && !isStandaloneWindow && (
         <Header
           viewMode={viewMode}

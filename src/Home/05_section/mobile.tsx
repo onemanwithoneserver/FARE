@@ -152,46 +152,94 @@ export default function Mobile() {
             </div>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-x-5 gap-y-8">
-            {data.footerGroups.map((group, gIdx) => (
-              <motion.div key={gIdx} variants={itemVariants} className="flex min-w-0 flex-col">
-                <h4 className="text-[16px] font-serif mb-4 tracking-wide" style={{ color: "#E2C068" }}>
-                  {group.title}
-                </h4>
-                <div className="flex flex-col gap-3">
-                  {group.links.map((link, idx) => {
-                    const isSelected = activeNavPath !== null && link.path === activeNavPath;
-                    return (
-                      <motion.button
-                        key={idx}
-                        onClick={() => handleNavigation(link.path)}
-                        whileTap={{ scale: 0.98, x: 2 }}
-                        className="relative group max-w-full text-left text-[13.5px] font-medium cursor-pointer w-fit pb-1"
-                      >
-                        <span
-                          className={`relative z-10 inline-block leading-snug transition-colors duration-300 ${
-                            isSelected
-                              ? "text-white font-semibold"
-                              : "text-white/55 group-hover:text-white"
-                          }`}
-                        >
-                          {link.label}
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className={`absolute left-0 bottom-0 h-[2px] rounded-full transition-all duration-300 ease-out ${
-                            isSelected
-                              ? "w-7 bg-gradient-to-r from-[#E2C068] via-[#C99A2E] to-transparent shadow-[0_0_8px_rgba(201,154,46,0.5)] opacity-100"
-                              : "w-0 bg-gradient-to-r from-[#C99A2E]/75 to-transparent opacity-0 group-hover:w-5 group-hover:opacity-100"
-                          }`}
-                        />
-                      </motion.button>
-                    );
-                  })}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          {(() => {
+            const learnersGroup = data.footerGroups[0];
+            const remainingGroups = data.footerGroups.slice(1);
+            const renderFooterLink = (
+              link: (typeof data.footerGroups)[0]["links"][0],
+              idx: number,
+            ) => {
+              const isSelected =
+                activeNavPath !== null && link.path === activeNavPath;
+              return (
+                <motion.button
+                  key={idx}
+                  onClick={() => handleNavigation(link.path)}
+                  whileTap={{ scale: 0.98, x: 2 }}
+                  className="relative group max-w-full text-left text-[13.5px] font-medium cursor-pointer w-fit pb-1"
+                >
+                  <span
+                    className={`relative z-10 inline-block leading-snug transition-colors duration-300 ${
+                      isSelected
+                        ? "text-white font-semibold"
+                        : "text-white/55 group-hover:text-white"
+                    }`}
+                  >
+                    {link.label}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 bottom-0 h-[2px] rounded-full transition-all duration-300 ease-out ${
+                      isSelected
+                        ? "w-7 bg-gradient-to-r from-[#E2C068] via-[#C99A2E] to-transparent shadow-[0_0_8px_rgba(201,154,46,0.5)] opacity-100"
+                        : "w-0 bg-gradient-to-r from-[#C99A2E]/75 to-transparent opacity-0 group-hover:w-5 group-hover:opacity-100"
+                    }`}
+                  />
+                </motion.button>
+              );
+            };
+            const half = Math.ceil((learnersGroup?.links.length ?? 0) / 2);
+            const leftLearners = learnersGroup?.links.slice(0, half) ?? [];
+            const rightLearners = learnersGroup?.links.slice(half) ?? [];
+            return (
+              <div className="grid grid-cols-2 gap-x-5 gap-y-8">
+                {learnersGroup && (
+                  <motion.div
+                    variants={itemVariants}
+                    className="col-span-2 flex min-w-0 flex-col pb-2 border-b border-white/[0.08]"
+                  >
+                    <h4
+                      className="text-[16px] font-serif mb-4 tracking-wide"
+                      style={{ color: "#E2C068" }}
+                    >
+                      {learnersGroup.title}
+                    </h4>
+                    <div className="grid grid-cols-2 gap-x-5">
+                      <div className="flex flex-col gap-3 min-w-0">
+                        {leftLearners.map((link, idx) =>
+                          renderFooterLink(link, idx),
+                        )}
+                      </div>
+                      <div className="flex flex-col gap-3 min-w-0">
+                        {rightLearners.map((link, idx) =>
+                          renderFooterLink(link, idx + half),
+                        )}
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+                {remainingGroups.map((group, gIdx) => (
+                  <motion.div
+                    key={gIdx}
+                    variants={itemVariants}
+                    className="flex min-w-0 flex-col"
+                  >
+                    <h4
+                      className="text-[16px] font-serif mb-4 tracking-wide"
+                      style={{ color: "#E2C068" }}
+                    >
+                      {group.title}
+                    </h4>
+                    <div className="flex flex-col gap-3">
+                      {group.links.map((link, idx) =>
+                        renderFooterLink(link, idx),
+                      )}
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            );
+          })()}
         </motion.div>
 
         <motion.div 

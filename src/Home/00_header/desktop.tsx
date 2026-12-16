@@ -558,21 +558,23 @@ export default function Desktop() {
             const rightNavLinks = data.navLinks.slice(4);
             return isScrolled ? (
               <>
-                <div className="hidden md:flex flex-1 items-center justify-start gap-2.5 lg:gap-3.5 xl:gap-5">
+                <div className="hidden lg:flex flex-1 items-center justify-start gap-2.5 lg:gap-3.5 xl:gap-5">
                   {leftNavLinks.map((link, idx) => renderNavLink(link, idx))}
                 </div>
                 <div className="flex items-center justify-center shrink-0 px-2 lg:px-5">
                   {LogoElement}
                 </div>
                 <div className="flex-1 flex items-center justify-end gap-2.5 lg:gap-3.5 xl:gap-5">
-                  {rightNavLinks.map((link, idx) => renderNavLink(link, idx + 4))}
+                  <div className="hidden lg:flex items-center gap-2.5 lg:gap-3.5 xl:gap-5">
+                    {rightNavLinks.map((link, idx) => renderNavLink(link, idx + 4))}
+                  </div>
                   {RightControls}
                 </div>
               </>
             ) : (
               <>
                 <div className="flex items-center shrink-0">{LogoElement}</div>
-                <nav className="hidden md:flex items-center justify-center flex-1 gap-4 lg:gap-6 xl:gap-7.5 mx-4">
+                <nav className="hidden lg:flex items-center justify-center flex-1 gap-4 lg:gap-6 xl:gap-7.5 mx-4">
                   {data.navLinks.map((link, idx) => renderNavLink(link, idx))}
                 </nav>
                 <div className="flex items-center justify-end shrink-0">

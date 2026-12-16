@@ -50,7 +50,7 @@ export default function Header({
           FARE
         </div>
       </div>
-      <div className="flex items-center justify-center gap-2 sm:gap-4">
+      <div className="hidden lg:flex items-center justify-center gap-2 sm:gap-4">
         <div className="flex bg-[#f8fafc] p-0.5 md:p-1 rounded-[4px] border border-[#e2e8f0] shadow-sm">
           <button
             onClick={() => onViewModeChange("desktop")}
@@ -83,7 +83,7 @@ export default function Header({
           <span className="text-[10px] font-bold tracking-widest text-[#94a3b8] uppercase hidden md:block">
             View
           </span>
-          <div className="w-[170px] sm:w-[210px] md:w-[240px]">
+          <div className="w-[155px] sm:w-[210px] md:w-[240px] min-w-0">
             <Dropdown
               options={dropdownOptions}
               value={view}

@@ -30,6 +30,12 @@ function devBaseRedirect(): Plugin {
 
 export default defineConfig({
   base: '/FARE/',
+  server: {
+    host: true,
+  },
+  preview: {
+    host: true,
+  },
   plugins: [
     react(),
     tailwindcss(),

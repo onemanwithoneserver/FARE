@@ -112,7 +112,7 @@ export default function Mobile() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={IN_VIEW}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-[360px] mx-auto mt-6 pb-14"
+          className="relative w-full max-w-[396px] mx-auto mt-6 pb-16 px-1"
         >
           <HeroTowersSvg language={language} className="w-full h-auto block" />
 
@@ -125,15 +125,15 @@ export default function Mobile() {
               opacity: { delay: 0.25, duration: 0.45 },
               y: { delay: 0.7, duration: 5.2, repeat: Infinity, ease: "easeInOut" },
             }}
-            className="absolute left-0 bottom-0 w-[46%] bg-white rounded-[4px] border border-[#DCE5F2] shadow-[0_12px_26px_-4px_rgba(11,29,58,0.18)] p-3 z-20"
+            className="absolute left-1 bottom-2 w-[56%] min-w-[188px] max-w-[218px] bg-white rounded-[4px] border border-[#DCE5F2] shadow-[0_14px_30px_-6px_rgba(11,29,58,0.18)] p-3 z-20"
           >
             <div className="flex items-center justify-between mb-1.5">
-              <span className="px-1.5 py-0.5 rounded-[2px] bg-[#EEF4FF] text-[#1D4ED8] text-[8px] font-extrabold tracking-[0.1em] uppercase">
+              <span className="px-1.5 py-0.5 rounded-[2px] bg-[#EEF4FF] text-[#1D4ED8] text-[8.5px] font-extrabold tracking-[0.1em] uppercase">
                 {data.floatingQuiz.label}
               </span>
-              <span className="text-[8px] font-bold text-[#8A5A00]">Sec 13</span>
+              <span className="text-[8.5px] font-bold text-[#8A5A00]">Sec 13</span>
             </div>
-            <p className="font-extrabold text-[9.5px] leading-tight text-[#0B1D3A]">
+            <p className="font-extrabold text-[10.5px] leading-snug text-[#0B1D3A]">
               {data.floatingQuiz.question}
             </p>
             <div className="flex gap-1.5 mt-2">
@@ -145,7 +145,7 @@ export default function Mobile() {
                     key={opt}
                     type="button"
                     onClick={() => setSelectedQuizIdx(idx)}
-                    className={`flex-1 inline-flex items-center justify-center gap-0.5 rounded-[2px] py-1 text-[9.5px] font-extrabold border cursor-pointer ${
+                    className={`flex-1 inline-flex items-center justify-center gap-0.5 rounded-[2px] py-1 text-[10px] font-extrabold border cursor-pointer ${
                       chosen && right
                         ? "bg-[#059669] border-[#059669] text-white"
                         : chosen
@@ -154,13 +154,13 @@ export default function Mobile() {
                     }`}
                   >
                     <span>{opt}</span>
-                    {chosen && right && <CheckRoundedIcon sx={{ fontSize: 10 }} />}
+                    {chosen && right && <CheckRoundedIcon sx={{ fontSize: 11 }} />}
                   </button>
                 );
               })}
             </div>
             <p
-              className={`mt-1.5 text-[8px] font-bold leading-tight ${
+              className={`mt-1.5 text-[9px] font-bold leading-snug ${
                 isQuizCorrect ? "text-[#047857]" : "text-[#BE123C]"
               }`}
             >
@@ -190,7 +190,7 @@ export default function Mobile() {
                 setChatIdx((prev) => (prev + 1) % data.floatingChats.length);
               }
             }}
-            className="absolute left-0 top-[2%] w-[40%] bg-white rounded-[4px] border border-[#E6ECF5] shadow-[0_10px_24px_-4px_rgba(11,29,58,0.16)] p-1.5 z-20 cursor-pointer"
+            className="absolute left-1 top-[2%] w-[56%] min-w-[184px] max-w-[214px] bg-white rounded-[4px] border border-[#E6ECF5] shadow-[0_12px_28px_-6px_rgba(11,29,58,0.16)] p-2 z-20 cursor-pointer"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -205,7 +205,7 @@ export default function Mobile() {
                   variant="customer"
                   tail="chat-left"
                   compact
-                  className="mr-1.5 [&>div]:px-2 [&>div]:py-1 [&>div]:text-[9.5px]"
+                  className="mr-1.5 [&>div]:px-2.5 [&>div]:py-1.5 [&>div]:text-[10px]"
                 >
                   {activeChat.customer}
                 </MessageBubble>
@@ -213,7 +213,7 @@ export default function Mobile() {
                   variant="agent"
                   tail="chat-right"
                   compact
-                  className="ml-1.5 [&>div]:px-2 [&>div]:py-1 [&>div]:text-[9.5px]"
+                  className="ml-1.5 [&>div]:px-2.5 [&>div]:py-1.5 [&>div]:text-[10px]"
                 >
                   {activeChat.agent}
                 </MessageBubble>
@@ -230,13 +230,13 @@ export default function Mobile() {
               opacity: { delay: 0.5, duration: 0.45 },
               y: { delay: 2.1, duration: 6.2, repeat: Infinity, ease: "easeInOut" },
             }}
-            className="absolute right-[2%] top-[52%] w-[40%] bg-white rounded-[4px] border border-[#E6ECF5] shadow-[0_10px_24px_-4px_rgba(11,29,58,0.16)] px-2 py-1.5 z-20"
+            className="absolute right-1 top-[44%] w-fit min-w-[154px] max-w-[48%] bg-white rounded-[4px] border border-[#E6ECF5] shadow-[0_12px_28px_-6px_rgba(11,29,58,0.16)] px-3 py-2 z-20"
           >
-            <div className="flex items-center gap-0.5 font-extrabold text-[9.5px] text-[#0B1D3A]">
+            <div className="flex items-center gap-1 font-extrabold text-[10.5px] text-[#0B1D3A]">
               <span>{data.floatingApplication.title}</span>
-              <CheckRoundedIcon sx={{ fontSize: 11 }} />
+              <CheckRoundedIcon sx={{ fontSize: 12 }} />
             </div>
-            <p className="text-[9px] font-medium text-[#475569] leading-tight mt-0.5">
+            <p className="text-[9.5px] font-medium text-[#475569] leading-snug mt-0.5">
               {data.floatingApplication.subtitle}
             </p>
           </motion.div>
